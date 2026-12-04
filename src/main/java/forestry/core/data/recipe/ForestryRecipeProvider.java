@@ -37,6 +37,7 @@ import forestry.core.platform.config.Preference;
 import forestry.core.data.builder.*;
 import forestry.core.features.CoreBlocks;
 import forestry.core.features.CoreItems;
+import forestry.core.features.CoreDataComponents;
 import forestry.core.features.FluidsItems;
 import forestry.core.platform.fluids.ForestryFluids;
 import forestry.core.platform.item.FluidContainerType;
@@ -84,8 +85,7 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import forestry.api.ForestryConstants;
 import thedarkcolour.modkit.data.MKRecipeProvider;
 
@@ -107,10 +107,11 @@ public class ForestryRecipeProvider {
 
 	public static ItemStack getContainer(FluidContainerType type, Fluid fluid) {
 		ItemStack container = FluidsItems.CONTAINERS.stack(type);
-		return FluidUtil.getFluidHandler(container).map(handler -> {
-			handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE);
-			return container;
-		}).orElse(ItemStack.EMPTY);
+		// Item capabilities are not registered during datagen, so FluidUtil.getFluidHandler returns empty here
+		// and the recipes ended up with minecraft:air. Set the same data as FluidHandlerItemForestry does instead.
+		container.set(CoreDataComponents.FLUID_CONTENT, SimpleFluidContent.copyOf(new FluidStack(fluid, FluidType.BUCKET_VOLUME)));
+		container.setDamageValue(1);
+		return container;
 	}
 
 	public static void addRecipes(RecipeOutput output, MKRecipeProvider recipes) {
