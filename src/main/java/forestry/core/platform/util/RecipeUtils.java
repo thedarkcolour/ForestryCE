@@ -157,7 +157,7 @@ public class RecipeUtils {
 	}
 
 	public static boolean isCarpenterBox(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.getBox().test(stack)) != null;
+		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.box().test(stack)) != null;
 	}
 
 	// Returns true if the item is part of any squeezer recipe.
@@ -177,7 +177,7 @@ public class RecipeUtils {
 		if (!FluidHelper.isDrainableFilledContainer(stack)) {
 			return null;
 		}
-		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER_CONTAINER, recipe -> ItemStack.isSameItem(recipe.getEmptyContainer(), stack));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER_CONTAINER, recipe -> ItemStack.isSameItem(recipe.emptyContainer(), stack));
 	}
 
 	@Nullable
