@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/impregnated_casing",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 250,
-    "id": "forestry:seed_oil"
+    "ingredient": {
+      "fluid": "forestry:seed_oil"
+    }
   },
+  "processing_steps": 50,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -22,6 +25,5 @@
       "count": 1,
       "id": "forestry:impregnated_casing"
     }
-  },
-  "time": 50
+  }
 }

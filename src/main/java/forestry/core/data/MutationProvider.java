@@ -92,7 +92,7 @@ public class MutationProvider implements DataProvider {
 			String base = folder(builder.getSpeciesTypeId()) + "/" + builder.getResultId().getPath();
 			int n = counters.merge(base, 1, Integer::sum);
 			ResourceLocation id = ForestryConstants.forestry(base + "_" + n);
-			MutationRecipe recipe = builder.build(id);
+			MutationRecipe recipe = builder.build();
 			futures.add(DataProvider.saveStable(cache, registries, Recipe.CODEC, recipe, this.recipePathProvider.json(id)));
 		}
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));

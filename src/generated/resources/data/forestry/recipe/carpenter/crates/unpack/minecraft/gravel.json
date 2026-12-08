@@ -1,8 +1,9 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/crates/unpack/minecraft/gravel",
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shapeless",
     "category": "misc",
     "ingredients": [
       {
@@ -13,6 +14,5 @@
       "count": 9,
       "id": "minecraft:gravel"
     }
-  },
-  "time": 5
+  }
 }

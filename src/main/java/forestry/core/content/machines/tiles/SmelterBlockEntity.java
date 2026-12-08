@@ -38,7 +38,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyContainer, ISocketable, IItemStackDisplay {
-	private static final int STEPS_PER_RECIPE_TIME = 1;
 	private static final int ENERGY_PER_WORK_CYCLE = 2000;
 	private static final int ENERGY_PER_RECIPE_TIME = ENERGY_PER_WORK_CYCLE / 10;
 	// How often the flame and smoke plume is emitted, in game ticks. Deviation from 1.20.1: that tree
@@ -205,8 +204,8 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 		if (hasResources) {
 			hasRecipe = this.currentRecipe != null;
 			if (hasRecipe) {
-				if (!this.currentRecipe.getOutput().isEmpty()) {
-					canAdd = this.inventory.addResult(this.currentRecipe.getOutput(), false);
+				if (!this.currentRecipe.resolveResult().isEmpty()) {
+					canAdd = this.inventory.addResult(this.currentRecipe.resolveResult(), false);
 				}
 			}
 		}
@@ -231,10 +230,10 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 				this.currentRecipe = matchingRecipe;
 
 				if (this.currentRecipe != null) {
-					handleItemStackForDisplay(this.currentRecipe.getOutput());
+					handleItemStackForDisplay(this.currentRecipe.resolveResult());
 
-					int recipeTime = this.currentRecipe.getProcessingTime();
-					setStepsPerWorkCycle(recipeTime * STEPS_PER_RECIPE_TIME);
+					int recipeTime = this.currentRecipe.processingSteps();
+					setStepsPerWorkCycle(recipeTime);
 					setEnergyPerWorkCycle(recipeTime * ENERGY_PER_RECIPE_TIME);
 				} else {
 					this.craftPreviewInventory.clearContent();
@@ -253,11 +252,11 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 			return false;
 		}
 
-		if (!this.inventory.removeResources(this.currentRecipe.getInputs())) {
+		if (!this.inventory.removeResources(this.currentRecipe.ingredients())) {
 			return false;
 		}
 
-		this.inventory.addResult(this.currentRecipe.getOutput(), true);
+		this.inventory.addResult(this.currentRecipe.resolveResult(), true);
 		return true;
 	}
 

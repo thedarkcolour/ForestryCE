@@ -60,7 +60,7 @@ public class SmelterRecipeCategory extends ForestryRecipeCategory<ISmelterRecipe
 		int oX = 12;
 		int oY = 5;
 
-		for (SizedIngredient input : recipe.getInputs()) {
+		for (SizedIngredient input : recipe.ingredients()) {
 			// getItems already applies the count. Copy anyway, the array behind it is cached
 			builder.addSlot(RecipeIngredientRole.INPUT, oX + cellX, oY + cellY).addItemStacks(
 				Arrays.stream(input.getItems()).map(ItemStack::copy).toList()
@@ -74,7 +74,7 @@ public class SmelterRecipeCategory extends ForestryRecipeCategory<ISmelterRecipe
 		}
 
 		builder.addSlot(RecipeIngredientRole.OUTPUT, 130, 23)
-			.addItemStack(recipe.getOutput());
+			.addItemStack(recipe.resolveResult());
 	}
 
 	@Override

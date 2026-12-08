@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/escritoire",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 500,
-    "id": "forestry:seed_oil"
+    "ingredient": {
+      "fluid": "forestry:seed_oil"
+    }
   },
+  "processing_steps": 50,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -22,6 +25,5 @@
       "count": 1,
       "id": "forestry:escritoire"
     }
-  },
-  "time": 50
+  }
 }

@@ -6,8 +6,7 @@
     }
   ],
   "type": "forestry:smelter",
-  "id": "forestry:smelter/silicon_from_coal",
-  "inputs": [
+  "ingredients": [
     {
       "count": 3,
       "ingredient": {
@@ -21,11 +20,11 @@
       }
     }
   ],
-  "output": {
+  "processing_steps": 1200,
+  "result": {
     "count": 3,
     "ingredient": {
       "tag": "c:silicon"
     }
-  },
-  "processingTime": 1200
+  }
 }

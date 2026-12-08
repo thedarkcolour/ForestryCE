@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/amber_drone",
-  "input": {
+  "ingredient": {
     "item": "forestry:amber_drone_fossil"
   },
+  "processing_steps": 180,
   "products": [
     {
       "chance": 0.25,
@@ -152,6 +152,5 @@
       "chance": 0.8,
       "item": "forestry:amber"
     }
-  ],
-  "time": 180
+  ]
 }

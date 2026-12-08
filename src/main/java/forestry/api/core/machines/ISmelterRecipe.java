@@ -7,17 +7,19 @@ import java.util.List;
 
 public interface ISmelterRecipe extends IForestryRecipe {
 	/**
-	 * @return Number of work cycles required to alloy one set of resources
+	 * @return Recipe duration in steps. (1 step = 5 ticks, see PoweredBlockEntity#TICKS_PER_STEP)
 	 */
-	int getProcessingTime();
+	int processingSteps();
 
 	/**
 	 * @return Sized ingredients representing the required resources for one process
 	 */
-	List<SizedIngredient> getInputs();
+	List<SizedIngredient> ingredients();
 
 	/**
 	 * @return The alloy produced by one process
 	 */
-	ItemStack getOutput();
+	ItemStack resolveResult();
+
+	boolean matches(List<ItemStack> contents);
 }

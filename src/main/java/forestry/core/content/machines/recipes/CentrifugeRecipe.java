@@ -1,73 +1,32 @@
 package forestry.core.content.machines.recipes;
 
-import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import java.util.ArrayList;
-import java.util.List;
-
+import forestry.api.core.IProduct;
+import forestry.api.core.machines.ICentrifugeRecipe;
+import forestry.core.content.machines.features.FactoryRecipeTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import forestry.api.core.IProduct;
-import forestry.api.core.machines.ICentrifugeRecipe;
-import forestry.core.content.machines.features.FactoryRecipeTypes;
+import java.util.ArrayList;
+import java.util.List;
 
-public class CentrifugeRecipe implements ICentrifugeRecipe {
-	private static final MapCodec<CentrifugeRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-		ResourceLocation.CODEC.fieldOf("id").forGetter(CentrifugeRecipe::getId),
-		Codec.INT.fieldOf("time").forGetter(CentrifugeRecipe::getProcessingTime),
-		Ingredient.CODEC_NONEMPTY.fieldOf("input").forGetter(CentrifugeRecipe::getInput),
-		IProduct.LIST_CODEC.fieldOf("products").forGetter(CentrifugeRecipe::getAllProducts)
-	).apply(instance, CentrifugeRecipe::new));
-	private static final StreamCodec<RegistryFriendlyByteBuf, CentrifugeRecipe> STREAM_CODEC = StreamCodec.composite(
-		ResourceLocation.STREAM_CODEC, CentrifugeRecipe::getId,
-		ByteBufCodecs.INT, CentrifugeRecipe::getProcessingTime,
-		Ingredient.CONTENTS_STREAM_CODEC, CentrifugeRecipe::getInput,
-		IProduct.LIST_STREAM_CODEC, CentrifugeRecipe::getAllProducts,
-		CentrifugeRecipe::new
-	);
-
-	private final ResourceLocation id;
-	private final int processingTime;
-	private final Ingredient input;
-	private final List<IProduct> products;
-
-	public CentrifugeRecipe(ResourceLocation id, int processingTime, Ingredient input, List<IProduct> products) {
-		Preconditions.checkNotNull(id, "Recipe identifier cannot be null");
-
-		this.id = id;
-		this.processingTime = processingTime;
-		this.input = input;
-		this.products = products;
-	}
-
+public record CentrifugeRecipe(int processingSteps, Ingredient ingredient,
+                               List<IProduct> products) implements ICentrifugeRecipe {
 	@Override
-	public Ingredient getInput() {
-		return this.input;
-	}
-
-	@Override
-	public int getProcessingTime() {
-		return this.processingTime;
-	}
-
-	@Override
-	public List<ItemStack> getProducts(RandomSource random, double outputMult) {
+	public List<ItemStack> resolveResults(RandomSource random, double outputMultiplier) {
 		ArrayList<ItemStack> products = new ArrayList<>();
 
 		for (IProduct entry : this.products) {
-			double probability = entry.chance() * outputMult;
+			double probability = entry.chance() * outputMultiplier;
 
 			if (probability >= 1.0 || random.nextFloat() < probability) {
 				// Dynamic products (e.g. a tag that no loaded mod fills) can yield an empty stack; skip those.
@@ -82,18 +41,8 @@ public class CentrifugeRecipe implements ICentrifugeRecipe {
 	}
 
 	@Override
-	public List<IProduct> getAllProducts() {
-		return this.products;
-	}
-
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
 	}
 
 	@Override
@@ -107,6 +56,18 @@ public class CentrifugeRecipe implements ICentrifugeRecipe {
 	}
 
 	public static class Serializer implements RecipeSerializer<CentrifugeRecipe> {
+		private static final MapCodec<CentrifugeRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			Codec.INT.fieldOf("processing_steps").forGetter(CentrifugeRecipe::processingSteps),
+			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(CentrifugeRecipe::ingredient),
+			IProduct.LIST_CODEC.fieldOf("products").forGetter(CentrifugeRecipe::products)
+		).apply(instance, CentrifugeRecipe::new));
+		private static final StreamCodec<RegistryFriendlyByteBuf, CentrifugeRecipe> STREAM_CODEC = StreamCodec.composite(
+			ByteBufCodecs.INT, CentrifugeRecipe::processingSteps,
+			Ingredient.CONTENTS_STREAM_CODEC, CentrifugeRecipe::ingredient,
+			IProduct.LIST_STREAM_CODEC, CentrifugeRecipe::products,
+			CentrifugeRecipe::new
+		);
+
 		@Override
 		public MapCodec<CentrifugeRecipe> codec() {
 			return CODEC;

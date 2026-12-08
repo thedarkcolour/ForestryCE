@@ -1,8 +1,9 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/candles",
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -21,6 +22,5 @@
       "count": 4,
       "id": "minecraft:candle"
     }
-  },
-  "time": 5
+  }
 }

@@ -1,17 +1,16 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/magmatic_drop",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 100,
       "id": "forestry:honey"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "forestry:magmatic_drop"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants_chance": 0.0
 }

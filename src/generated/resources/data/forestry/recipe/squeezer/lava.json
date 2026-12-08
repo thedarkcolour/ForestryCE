@@ -1,14 +1,12 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/lava",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 500,
       "id": "minecraft:lava"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "forestry:phosphor"
     },
@@ -16,5 +14,6 @@
       "item": "minecraft:cobblestone"
     }
   ],
-  "time": 30
+  "processing_steps": 30,
+  "remnants_chance": 0.0
 }

@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/portable_analyzer",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 2000,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 100,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
       "#": {
@@ -31,6 +34,5 @@
       "count": 1,
       "id": "forestry:portable_analyzer"
     }
-  },
-  "time": 100
+  }
 }

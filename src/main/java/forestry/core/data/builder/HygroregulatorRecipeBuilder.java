@@ -4,6 +4,7 @@ import forestry.apiculture.recipes.HygroregulatorRecipe;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public class HygroregulatorRecipeBuilder {
 	private FluidStack liquid;
@@ -32,6 +33,6 @@ public class HygroregulatorRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new HygroregulatorRecipe(id, this.liquid, this.retainTime, (byte) this.humiditySteps, (byte) this.temperatureSteps), null);
+		output.accept(id, new HygroregulatorRecipe(SizedFluidIngredient.of(this.liquid), this.retainTime, (byte) this.humiditySteps, (byte) this.temperatureSteps), null);
 	}
 }

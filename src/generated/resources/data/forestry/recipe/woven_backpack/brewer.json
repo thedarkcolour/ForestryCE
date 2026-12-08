@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:woven_backpack/brewer",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 1000,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 200,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
       "T": {
@@ -28,6 +31,5 @@
       "count": 1,
       "id": "forestry:woven_brewer_backpack"
     }
-  },
-  "time": 200
+  }
 }

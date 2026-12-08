@@ -1,11 +1,12 @@
 {
   "type": "forestry:hygroregulator",
   "humidity_steps": -1,
-  "id": "forestry:hygroregulator/lava",
-  "liquid": {
+  "input_fluid": {
     "amount": 1,
-    "id": "minecraft:lava"
+    "ingredient": {
+      "fluid": "minecraft:lava"
+    }
   },
-  "temperature_steps": 1,
-  "time": 0
+  "retain_time": 0,
+  "temperature_steps": 1
 }

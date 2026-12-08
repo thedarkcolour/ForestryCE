@@ -1,17 +1,16 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/cactus",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 500,
       "id": "minecraft:water"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "minecraft:cactus"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants_chance": 0.0
 }

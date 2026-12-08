@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/dissipation_charge",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 1000,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -31,6 +34,5 @@
       "count": 1,
       "id": "forestry:dissipation_charge"
     }
-  },
-  "time": 5
+  }
 }

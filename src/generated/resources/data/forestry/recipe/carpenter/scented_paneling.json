@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/scented_paneling",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 500,
-    "id": "forestry:honey"
+    "ingredient": {
+      "fluid": "forestry:honey"
+    }
   },
+  "processing_steps": 50,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -31,6 +34,5 @@
       "count": 1,
       "id": "forestry:scented_paneling"
     }
-  },
-  "time": 50
+  }
 }

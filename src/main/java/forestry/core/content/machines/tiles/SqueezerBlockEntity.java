@@ -144,20 +144,20 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 		if (this.currentRecipe == null) {
 			return false;
 		}
-		if (!this.inventory.removeResources(this.currentRecipe.getInputs())) {
+		if (!this.inventory.removeResources(this.currentRecipe.ingredients())) {
 			return false;
 		}
 
 		// createRandomFluidStack folds in any addon-defined per-cycle randomness (variable amount / chance of nothing).
 		// It may return less than createFluidStack() (the amount reserved below) or EMPTY, in which case fill is a no-op.
-		FluidStack resultFluid = this.currentRecipe.getFluidOutput().createRandomFluidStack(this.level.random);
+		FluidStack resultFluid = this.currentRecipe.fluidProduct().createRandomFluidStack(this.level.random);
 		this.productTank.fillInternal(resultFluid, IFluidHandler.FluidAction.EXECUTE);
 
 		float roll = this.level.random.nextFloat();
-		double threshold = this.currentRecipe.getRemnantsChance() * this.outputMultiplier;
+		double threshold = this.currentRecipe.remnantsChance() * this.outputMultiplier;
 
-		if (!this.currentRecipe.getRemnants().isEmpty() && roll < threshold) {
-			ItemStack remnant = this.currentRecipe.getRemnants().copy();
+		if (!this.currentRecipe.remnants().isEmpty() && roll < threshold) {
+			ItemStack remnant = this.currentRecipe.remnants().copy();
 			this.inventory.addRemnant(remnant, true);
 		}
 
@@ -174,7 +174,7 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 
 			if (this.currentRecipe != null) {
 				Container inventory = new InventoryMapper(this, SqueezerInventory.SLOT_RESOURCE_1, SqueezerInventory.SLOTS_RESOURCE_COUNT);
-				containsSets = InventoryUtil.consumeIngredients(inventory, this.currentRecipe.getInputs(), null, false, false, false);
+				containsSets = InventoryUtil.consumeIngredients(inventory, this.currentRecipe.ingredients(), null, false, false, false);
 			}
 
 			if (this.currentRecipe != null && containsSets) {
@@ -193,7 +193,7 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 
 			// A dynamic output (e.g. an addon tag product no loaded mod fills) resolves to an empty representative
 			// stack; refuse the recipe rather than consuming the input for no fluid.
-			if (matchingRecipe != null && matchingRecipe.getFluidOutput().createFluidStack().isEmpty()) {
+			if (matchingRecipe != null && matchingRecipe.fluidProduct().createFluidStack().isEmpty()) {
 				matchingRecipe = null;
 			}
 		}
@@ -202,7 +202,7 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 			this.currentRecipe = matchingRecipe;
 
 			if (this.currentRecipe != null) {
-				int recipeTime = this.currentRecipe.getProcessingTime();
+				int recipeTime = this.currentRecipe.processingSteps();
 				setStepsPerWorkCycle(recipeTime * STEPS_PER_RECIPE_TIME);
 				setEnergyPerWorkCycle(recipeTime * ENERGY_PER_RECIPE_TIME);
 			}
@@ -226,11 +226,11 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 			if (hasRecipe) {
 				// Reserve worst-case space: createFluidStack() is the MAX amount this product can emit, so the machine
 				// only starts if the tank can hold it, even if a given cycle later produces less.
-				FluidStack resultFluid = this.currentRecipe.getFluidOutput().createFluidStack();
+				FluidStack resultFluid = this.currentRecipe.fluidProduct().createFluidStack();
 				canFill = this.productTank.fillInternal(resultFluid, IFluidHandler.FluidAction.SIMULATE) == resultFluid.getAmount();
 
-				if (!this.currentRecipe.getRemnants().isEmpty()) {
-					canAdd = this.inventory.addRemnant(this.currentRecipe.getRemnants(), false);
+				if (!this.currentRecipe.remnants().isEmpty()) {
+					canAdd = this.inventory.addRemnant(this.currentRecipe.remnants(), false);
 				}
 			}
 		}

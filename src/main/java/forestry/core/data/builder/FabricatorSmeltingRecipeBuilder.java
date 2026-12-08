@@ -7,7 +7,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class FabricatorSmeltingRecipeBuilder {
-
 	private int meltingPoint;
 	private Ingredient resource;
 	private FluidStack product;
@@ -28,6 +27,6 @@ public class FabricatorSmeltingRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new FabricatorSmeltingRecipe(id, this.resource, this.product, this.meltingPoint), null);
+		output.accept(id, new FabricatorSmeltingRecipe(this.resource, this.product, this.meltingPoint), null);
 	}
 }

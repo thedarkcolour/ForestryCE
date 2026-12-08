@@ -1,12 +1,11 @@
 {
   "type": "forestry:moistener",
-  "id": "forestry:moistener/podzol",
-  "product": {
-    "count": 1,
-    "id": "minecraft:podzol"
-  },
-  "resource": {
+  "ingredient": {
     "item": "minecraft:spruce_leaves"
   },
-  "time": 5000
+  "processing_time": 5000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:podzol"
+  }
 }

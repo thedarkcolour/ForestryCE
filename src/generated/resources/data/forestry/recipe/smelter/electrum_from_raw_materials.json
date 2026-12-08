@@ -16,8 +16,7 @@
     }
   ],
   "type": "forestry:smelter",
-  "id": "forestry:smelter/electrum_from_raw_materials",
-  "inputs": [
+  "ingredients": [
     {
       "count": 1,
       "ingredient": {
@@ -31,11 +30,11 @@
       }
     }
   ],
-  "output": {
+  "processing_steps": 40,
+  "result": {
     "count": 2,
     "ingredient": {
       "tag": "c:ingots/electrum"
     }
-  },
-  "processingTime": 40
+  }
 }

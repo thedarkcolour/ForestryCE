@@ -1,21 +1,20 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.25,
-  "id": "forestry:squeezer/fruit/coconut",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 500,
       "id": "minecraft:milk"
     }
   },
-  "remnant": {
-    "count": 1,
-    "id": "forestry:mulch"
-  },
-  "resources": [
+  "ingredients": [
     {
       "tag": "c:fruits/coconut"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants": {
+    "count": 1,
+    "id": "forestry:mulch"
+  },
+  "remnants_chance": 0.25
 }

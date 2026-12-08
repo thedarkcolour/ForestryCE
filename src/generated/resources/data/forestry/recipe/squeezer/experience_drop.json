@@ -1,17 +1,16 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/experience_drop",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 250,
       "id": "forestry:experience"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "forestry:experience_drop"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants_chance": 0.0
 }

@@ -1,12 +1,15 @@
 {
   "type": "forestry:carpenter",
   "box": [],
-  "id": "forestry:carpenter/circuits/enhanced",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 1000,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 40,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -22,18 +25,13 @@
       "R#R"
     ],
     "result": {
+      "components": {
+        "minecraft:custom_data": {
+          "T": 1
+        }
+      },
       "count": 1,
       "id": "forestry:enhanced_circuit_board"
     }
-  },
-  "result": {
-    "components": {
-      "minecraft:custom_data": {
-        "T": 1
-      }
-    },
-    "count": 1,
-    "id": "forestry:enhanced_circuit_board"
-  },
-  "time": 40
+  }
 }

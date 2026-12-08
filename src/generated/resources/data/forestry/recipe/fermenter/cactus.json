@@ -1,14 +1,15 @@
 {
   "type": "forestry:fermenter",
-  "fermentationValue": 50,
-  "fluidResource": {
+  "fermentation_value": 50,
+  "fluid_ingredient": {
     "amount": 1,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
-  "id": "forestry:fermenter/cactus",
-  "modifier": 1.0,
-  "output": "forestry:biomass",
-  "resource": {
+  "ingredient": {
     "item": "minecraft:cactus"
-  }
+  },
+  "result_amount_multiplier": 1.0,
+  "result_fluid": "forestry:biomass"
 }

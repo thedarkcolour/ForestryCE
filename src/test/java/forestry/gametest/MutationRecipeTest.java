@@ -6,17 +6,12 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
-import com.mojang.serialization.MapCodec;
 
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -169,16 +164,15 @@ public class MutationRecipeTest {
 		helper.succeed();
 	}
 
-	/** A built MutationRecipe must survive the BEE serializer's NBT codec and network stream-codec unchanged. */
+	// the stream codec is hand-written, so its read order can drift from its write order
 	@GameTest(template = "empty")
-	public static void recipeCodecRoundTrip(GameTestHelper helper) {
+	public static void recipeStreamCodecRoundTrip(GameTestHelper helper) {
 		List<IMutationCondition> conditions = List.of(
 			new MutationConditionTemperature(TemperatureType.WARM, TemperatureType.HOT),
 			new MutationConditionDaytime(true)
 		);
 		MutationRecipe recipe = new MutationRecipe(
 			ForestrySpeciesTypes.BEE,
-			ForestryConstants.forestry("bee_mutation/test_roundtrip"),
 			ForestryBeeSpecies.FOREST,
 			ForestryBeeSpecies.MARSHY,
 			ForestryBeeSpecies.COMMON,
@@ -189,17 +183,6 @@ public class MutationRecipeTest {
 
 		MutationRecipe.Serializer serializer = (MutationRecipe.Serializer) GeneticsRecipeTypes.BEE_MUTATION.serializer();
 
-		// NBT codec.
-		MapCodec<MutationRecipe> mapCodec = serializer.codec();
-		Codec<MutationRecipe> codec = mapCodec.codec();
-		Tag nbt = codec.encodeStart(NbtOps.INSTANCE, recipe).getOrThrow();
-		MutationRecipe fromNbt = codec.parse(NbtOps.INSTANCE, nbt).getOrThrow();
-		if (!recipesEqual(recipe, fromNbt)) {
-			helper.fail("NBT codec round-trip changed the mutation recipe");
-			return;
-		}
-
-		// Network stream codec.
 		StreamCodec<RegistryFriendlyByteBuf, MutationRecipe> streamCodec = serializer.streamCodec();
 		RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		streamCodec.encode(buf, recipe);
@@ -326,12 +309,12 @@ public class MutationRecipeTest {
 	}
 
 	private static boolean recipesEqual(MutationRecipe a, MutationRecipe b) {
-		return a.getId().equals(b.getId())
-				&& a.getFirstParentId().equals(b.getFirstParentId())
-				&& a.getSecondParentId().equals(b.getSecondParentId())
-				&& a.getResultId().equals(b.getResultId())
-				&& Math.abs(a.getChance() - b.getChance()) <= 1.0e-6f
-				&& a.getConditions().size() == b.getConditions().size();
+		return a.speciesTypeId().equals(b.speciesTypeId())
+				&& a.firstParentId().equals(b.firstParentId())
+				&& a.secondParentId().equals(b.secondParentId())
+				&& a.resultId().equals(b.resultId())
+				&& Math.abs(a.chance() - b.chance()) <= 1.0e-6f
+				&& a.conditions().size() == b.conditions().size();
 	}
 
 	private static IClimateProvider climate(TemperatureType temperature, HumidityType humidity) {

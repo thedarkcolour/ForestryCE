@@ -41,6 +41,6 @@ public class SmelterRecipeBuilder {
 	public void build(RecipeOutput output, ResourceLocation id) {
 		Preconditions.checkState(!this.ingredients.isEmpty(), "Empty smelter recipes are not allowed");
 		Preconditions.checkNotNull(this.output, "Smelter recipes need an output");
-		output.accept(id, new SmelterRecipe(id, this.ingredients, this.output, this.processingTime), null);
+		output.accept(id, new SmelterRecipe(this.ingredients, this.output, this.processingTime), null);
 	}
 }
