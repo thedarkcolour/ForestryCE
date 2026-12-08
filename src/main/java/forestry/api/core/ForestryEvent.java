@@ -12,7 +12,6 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.ICancellableEvent;
 import org.jetbrains.annotations.ApiStatus;
 
-// todo move to forestry.api.event
 public abstract class ForestryEvent extends Event {
 	/**
 	 * Supertype for events concerning breeding and mutation.
