@@ -1,6 +1,10 @@
 package forestry.core.content.backpacks;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
@@ -12,6 +16,8 @@ public enum BackpackMode implements StringRepresentable {
 	RESUPPLY("for.storage.backpack.mode.resupply");
 
 	public static final BackpackMode[] VALUES = values();
+	public static final Codec<BackpackMode> CODEC = StringRepresentable.fromEnum(BackpackMode::values);
+	public static final StreamCodec<FriendlyByteBuf, BackpackMode> STREAM_CODEC = NeoForgeStreamCodecs.enumCodec(BackpackMode.class);
 
 	@Nullable
 	private final String translationKey;
