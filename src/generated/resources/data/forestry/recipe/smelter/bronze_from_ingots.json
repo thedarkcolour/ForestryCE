@@ -17,8 +17,6 @@
   "processing_steps": 40,
   "result": {
     "count": 4,
-    "ingredient": {
-      "tag": "c:ingots/bronze"
-    }
+    "tag": "c:ingots/bronze"
   }
 }

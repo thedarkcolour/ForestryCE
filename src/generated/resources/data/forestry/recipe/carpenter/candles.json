@@ -1,6 +1,5 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
   "processing_steps": 5,
   "recipe": {
     "type": "minecraft:crafting_shaped",

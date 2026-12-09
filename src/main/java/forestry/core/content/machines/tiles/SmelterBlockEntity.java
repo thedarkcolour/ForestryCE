@@ -204,9 +204,7 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 		if (hasResources) {
 			hasRecipe = this.currentRecipe != null;
 			if (hasRecipe) {
-				if (!this.currentRecipe.resolveResult().isEmpty()) {
-					canAdd = this.inventory.addResult(this.currentRecipe.resolveResult(), false);
-				}
+				canAdd = this.inventory.addResult(this.currentRecipe.resolveResult(), false);
 			}
 		}
 
@@ -224,6 +222,10 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 		// Look for a recipe if the manager exists
 		if (manager != null) {
 			ISmelterRecipe matchingRecipe = RecipeUtils.getSmelterRecipe(manager, this.inventory.getResources());
+			// an emptied result tag would otherwise consume the inputs for nothing
+			if (matchingRecipe != null && matchingRecipe.resolveResult().isEmpty()) {
+				matchingRecipe = null;
+			}
 
 			// If there is a disparity between the current recipe and the found recipe, update it
 			if (this.currentRecipe != matchingRecipe) {

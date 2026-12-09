@@ -33,8 +33,6 @@
   "processing_steps": 40,
   "result": {
     "count": 2,
-    "ingredient": {
-      "tag": "c:ingots/electrum"
-    }
+    "tag": "c:ingots/electrum"
   }
 }

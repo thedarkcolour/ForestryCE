@@ -23,8 +23,6 @@
   "processing_steps": 1200,
   "result": {
     "count": 3,
-    "ingredient": {
-      "tag": "c:silicon"
-    }
+    "tag": "c:silicon"
   }
 }

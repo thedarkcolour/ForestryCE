@@ -2544,14 +2544,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.INGOTS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.INGOTS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_ingots"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.RAW_MATERIALS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.RAW_MATERIALS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_raw_materials"));
 
@@ -2559,14 +2559,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(Items.COAL), 2)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(new TagEmptyCondition(ForestryTags.Items.COAL_COKE)), id("smelter", "silicon_from_coal"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.COAL_COKE), 1)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(not(new TagEmptyCondition(ForestryTags.Items.COAL_COKE))), id("smelter", "silicon_from_coke"));
 
@@ -2602,7 +2602,7 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(base), baseCount)
 			.addIngredient(Ingredient.of(component))
-			.setOutput(Ingredient.of(alloy), count)
+			.setOutput(alloy, count)
 			.setProcessingTime(40)
 			.build(consumer.withConditions(not(new TagEmptyCondition(component)), not(new TagEmptyCondition(alloy))),
 				id("smelter", name + (raw ? "_from_raw_materials" : "_from_ingots")));

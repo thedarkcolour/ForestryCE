@@ -16,16 +16,12 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.List;
 
-public record SmelterRecipe(List<SizedIngredient> ingredients, SizedIngredient result,
+public record SmelterRecipe(List<SizedIngredient> ingredients, TagResult result,
 							int processingSteps) implements ISmelterRecipe {
 	@Override
 	public ItemStack resolveResult() {
-		// The output is an ingredient so a recipe can name an alloy by tag and let whichever mod
-		// fills that tag supply the item. A tag no loaded mod fills resolves to nothing
-		ItemStack[] items = this.result.getItems();
-		return items.length == 0 ? ItemStack.EMPTY : items[0].copyWithCount(this.result.count());
+		return this.result.resolve();
 	}
-
 
 	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
@@ -69,12 +65,12 @@ public record SmelterRecipe(List<SizedIngredient> ingredients, SizedIngredient r
 		// ingredient list [1,9] because of 3x3 grid
 		private static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.list(SizedIngredient.NESTED_CODEC, 1, 9).fieldOf("ingredients").forGetter(SmelterRecipe::ingredients),
-			SizedIngredient.NESTED_CODEC.fieldOf("result").forGetter(SmelterRecipe::result),
+			TagResult.CODEC.fieldOf("result").forGetter(SmelterRecipe::result),
 			Codec.INT.fieldOf("processing_steps").forGetter(SmelterRecipe::processingSteps)
 		).apply(instance, SmelterRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC = StreamCodec.composite(
 			SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list(9)), SmelterRecipe::ingredients,
-			SizedIngredient.STREAM_CODEC, SmelterRecipe::result,
+			TagResult.STREAM_CODEC, SmelterRecipe::result,
 			ByteBufCodecs.VAR_INT, SmelterRecipe::processingSteps,
 			SmelterRecipe::new
 		);

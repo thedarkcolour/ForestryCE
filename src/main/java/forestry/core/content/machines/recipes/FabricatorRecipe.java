@@ -18,8 +18,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-import java.util.Optional;
-
 public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngredient,
 							   CraftingRecipe recipe) implements IFabricatorRecipe {
 	@Override
@@ -44,11 +42,10 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 
 	public static class Serializer implements RecipeSerializer<FabricatorRecipe> {
 		private static final MapCodec<FabricatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			// todo is this optional item stack?
-			Ingredient.CODEC_NONEMPTY.optionalFieldOf("plan").forGetter(r -> r.plan.isEmpty() ? Optional.empty() : Optional.of(r.plan)),
+			ForestryCodecs.optionalIngredient("plan").forGetter(FabricatorRecipe::plan),
 			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(FabricatorRecipe::fluidIngredient),
 			ForestryCodecs.CRAFTING_RECIPE_CODEC.fieldOf("recipe").forGetter(FabricatorRecipe::recipe)
-		).apply(instance, (plan, molten, recipe) -> new FabricatorRecipe(plan.orElse(Ingredient.EMPTY), molten, recipe)));
+		).apply(instance, FabricatorRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, FabricatorRecipe> STREAM_CODEC = StreamCodec.composite(
 			Ingredient.CONTENTS_STREAM_CODEC, FabricatorRecipe::plan,
 			SizedFluidIngredient.STREAM_CODEC, FabricatorRecipe::fluidIngredient,

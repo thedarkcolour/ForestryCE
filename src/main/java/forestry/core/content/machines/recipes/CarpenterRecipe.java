@@ -38,8 +38,7 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 			}
 		}
 
-		Ingredient box = this.box;
-		if (!box.isEmpty() && !box.test(boxStack)) {
+		if (!this.box.test(boxStack)) {
 			return false;
 		}
 
@@ -60,7 +59,7 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 		private static final MapCodec<CarpenterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(CarpenterRecipe::processingSteps),
 			SizedFluidIngredient.NESTED_CODEC.optionalFieldOf("fluid_ingredient").forGetter(CarpenterRecipe::fluidIngredient),
-			Ingredient.CODEC.fieldOf("box").forGetter(CarpenterRecipe::box),
+			ForestryCodecs.optionalIngredient("box").forGetter(CarpenterRecipe::box),
 			ForestryCodecs.CRAFTING_RECIPE_CODEC.fieldOf("recipe").forGetter(CarpenterRecipe::recipe)
 		).apply(instance, CarpenterRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, CarpenterRecipe> STREAM_CODEC = StreamCodec.composite(

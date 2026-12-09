@@ -6,6 +6,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.UnknownNullability;
 
+import java.util.List;
+
 public class ForestryConfig {
 	private static final ModConfigSpec CLIENT_SPEC;
 	private static final ModConfigSpec SERVER_SPEC;
@@ -78,6 +80,7 @@ public class ForestryConfig {
 		// Misc
 		public final ModConfigSpec.BooleanValue enableBackpackResupply;
 		public final ModConfigSpec.BooleanValue spawnTinOre;
+		public final ModConfigSpec.ConfigValue<List<? extends String>> preferredResultNamespaces;
 		public final ModConfigSpec.BooleanValue spawnApatiteOre;
 		public final ModConfigSpec.DoubleValue escritoireBountyMultiplier;
 		// Solar Engine
@@ -161,6 +164,9 @@ public class ForestryConfig {
 			this.spawnTinOre = builder
 				.comment("Whether Tin Ore veins generate naturally in the Overworld.")
 				.define("spawn_tin_ore", true);
+			this.preferredResultNamespaces = builder
+				.comment("When a recipe result is a tag, the item is taken from the first mod in this list that has one in the tag. Otherwise, the item with the alphabetically first ID is used.")
+				.defineListAllowEmpty("preferred_result_namespaces", List.of("minecraft", "forestry"), () -> "", o -> o instanceof String);
 			this.spawnApatiteOre = builder
 				.comment("Whether Apatite Ore veins generate naturally in the Overworld.")
 				.define("spawn_apatite_ore", true);
