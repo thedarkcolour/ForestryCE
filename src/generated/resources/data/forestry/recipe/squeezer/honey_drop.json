@@ -1,21 +1,20 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.05,
-  "id": "forestry:squeezer/honey_drop",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 100,
       "id": "forestry:honey"
     }
   },
-  "remnant": {
-    "count": 1,
-    "id": "forestry:propolis"
-  },
-  "resources": [
+  "ingredients": [
     {
       "item": "forestry:honey_drop"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants": {
+    "count": 1,
+    "id": "forestry:propolis"
+  },
+  "remnants_chance": 0.05
 }

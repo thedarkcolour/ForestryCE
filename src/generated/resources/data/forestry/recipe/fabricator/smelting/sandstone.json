@@ -1,12 +1,6 @@
 {
   "type": "forestry:fabricator_smelting",
-  "id": "forestry:fabricator/smelting/sandstone",
-  "melting": 4800,
-  "product": {
-    "amount": 4000,
-    "id": "forestry:liquid_glass"
-  },
-  "resource": [
+  "ingredient": [
     {
       "item": "minecraft:sandstone"
     },
@@ -16,5 +10,10 @@
     {
       "item": "minecraft:chiseled_sandstone"
     }
-  ]
+  ],
+  "melting_point": 4800,
+  "result_fluid": {
+    "amount": 4000,
+    "id": "forestry:liquid_glass"
+  }
 }

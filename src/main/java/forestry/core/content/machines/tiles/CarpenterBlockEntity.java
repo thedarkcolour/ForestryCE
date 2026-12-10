@@ -3,6 +3,10 @@ package forestry.core.content.machines.tiles;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
 import forestry.api.core.machines.ICarpenterRecipe;
+import forestry.core.content.machines.blocks.FactoryBlock;
+import forestry.core.content.machines.features.FactoryBlockEntities;
+import forestry.core.content.machines.gui.CarpenterMenu;
+import forestry.core.content.machines.inventory.CarpenterInventory;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.fluids.FilteredTank;
 import forestry.core.platform.fluids.FluidHelper;
@@ -17,10 +21,6 @@ import forestry.core.platform.tile.ILiquidTankTile;
 import forestry.core.platform.tile.PoweredBlockEntity;
 import forestry.core.platform.util.InventoryUtil;
 import forestry.core.platform.util.RecipeUtils;
-import forestry.core.content.machines.blocks.FactoryBlock;
-import forestry.core.content.machines.features.FactoryBlockEntities;
-import forestry.core.content.machines.gui.CarpenterMenu;
-import forestry.core.content.machines.inventory.CarpenterInventory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -40,11 +40,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyContainer, ILiquidTankTile, IItemStackDisplay {
-	private static final int STEPS_PER_RECIPE_TIME = 1;
 	private static final int ENERGY_PER_WORK_CYCLE = 2040;
 	private static final int ENERGY_PER_RECIPE_TIME = ENERGY_PER_WORK_CYCLE / 10;
 
@@ -63,13 +64,13 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 	public CarpenterBlockEntity(BlockPos pos, BlockState state) {
 		super(FactoryBlockEntities.CARPENTER.tileType(), pos, state, 1100, Constants.MACHINE_MAX_ENERGY);
 		setEnergyPerWorkCycle(ENERGY_PER_WORK_CYCLE);
-        this.resourceTank = new FilteredTank(Constants.PROCESSOR_TANK_CAPACITY).setFilter(FluidRecipeFilter.CARPENTER_INPUT);
+		this.resourceTank = new FilteredTank(Constants.PROCESSOR_TANK_CAPACITY).setFilter(FluidRecipeFilter.CARPENTER_INPUT);
 
-        this.craftingInventory = new GhostCraftingInventory<>(this, 10);
-        this.craftPreviewInventory = new ResultContainer();
+		this.craftingInventory = new GhostCraftingInventory<>(this, 10);
+		this.craftPreviewInventory = new ResultContainer();
 		setInternalInventory(new CarpenterInventory(this));
 
-        this.tankManager = new TankManager(this, this.resourceTank);
+		this.tankManager = new TankManager(this, this.resourceTank);
 	}
 
 	/* LOADING & SAVING */
@@ -78,28 +79,28 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
 		super.saveAdditional(compoundNBT, registries);
 
-        this.tankManager.write(compoundNBT, registries);
-        this.craftingInventory.write(compoundNBT, registries);
+		this.tankManager.write(compoundNBT, registries);
+		this.craftingInventory.write(compoundNBT, registries);
 	}
 
 	@Override
 	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
 		super.loadAdditional(compoundNBT, registries);
-        this.tankManager.read(compoundNBT, registries);
-        this.craftingInventory.read(compoundNBT, registries);
+		this.tankManager.read(compoundNBT, registries);
+		this.craftingInventory.read(compoundNBT, registries);
 	}
 
 	@Override
 	public void writeData(RegistryFriendlyByteBuf data) {
 		super.writeData(data);
-        this.tankManager.writeData(data);
+		this.tankManager.writeData(data);
 	}
 
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void readData(RegistryFriendlyByteBuf data) {
 		super.readData(data);
-        this.tankManager.readData(data);
+		this.tankManager.readData(data);
 	}
 
 	public void checkRecipe(RegistryAccess registryAccess) {
@@ -112,14 +113,14 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			this.currentRecipe = recipe;
 
 			if (recipe != null) {
-				int recipeTime = this.currentRecipe.getPackagingTime();
-				setStepsPerWorkCycle(recipeTime * STEPS_PER_RECIPE_TIME);
+				int recipeTime = this.currentRecipe.processingSteps();
+				setStepsPerWorkCycle(recipeTime);
 				setEnergyPerWorkCycle(recipeTime * ENERGY_PER_RECIPE_TIME);
 
 				ItemStack craftingResult = this.currentRecipe.getResultItem(registryAccess);
-                this.craftPreviewInventory.setItem(0, craftingResult);
+				this.craftPreviewInventory.setItem(0, craftingResult);
 			} else {
-                this.craftPreviewInventory.setItem(0, ItemStack.EMPTY);
+				this.craftPreviewInventory.setItem(0, ItemStack.EMPTY);
 			}
 		}
 	}
@@ -169,14 +170,15 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			return true;
 		}
 
-		FluidStack fluid = this.currentRecipe.getInputFluid();
-		if (!fluid.isEmpty()) {
-			FluidStack drained = this.resourceTank.drainInternal(fluid, IFluidHandler.FluidAction.SIMULATE);
-			if (!FluidStack.matches(fluid, drained)) {
+		Optional<SizedFluidIngredient> inputFluid = this.currentRecipe.fluidIngredient();
+		if (inputFluid.isPresent()) {
+			var fluid = inputFluid.get();
+			FluidStack drained = this.resourceTank.drainInternal(fluid.amount(), IFluidHandler.FluidAction.SIMULATE);
+			if (!fluid.test(drained)) {
 				return false;
 			}
 			if (doRemove) {
-                this.resourceTank.drainInternal(fluid, IFluidHandler.FluidAction.EXECUTE);
+				this.resourceTank.drainInternal(fluid.amount(), IFluidHandler.FluidAction.EXECUTE);
 			}
 		}
 
@@ -188,7 +190,7 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			return true;
 		}
 
-		if (!this.currentRecipe.getBox().isEmpty()) {
+		if (!this.currentRecipe.box().isEmpty()) {
 			ItemStack box = getItem(CarpenterInventory.SLOT_BOX);
 			if (box.isEmpty()) {
 				return false;
@@ -199,7 +201,7 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		}
 
 		Container inventory = new InventoryMapper(getInternalInventory(), CarpenterInventory.SLOT_INVENTORY_1, CarpenterInventory.SLOT_INVENTORY_COUNT);
-		return InventoryUtil.consumeIngredients(inventory, this.currentRecipe.getCraftingGridRecipe().getIngredients(), null, true, false, doRemove);
+		return InventoryUtil.consumeIngredients(inventory, this.currentRecipe.recipe().getIngredients(), null, true, false, doRemove);
 	}
 
 	/* STATE INFORMATION */
@@ -249,7 +251,7 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 
 	@Override
 	public void handleItemStackForDisplay(ItemStack itemStack) {
-        this.craftPreviewInventory.setItem(0, itemStack);
+		this.craftPreviewInventory.setItem(0, itemStack);
 	}
 
 

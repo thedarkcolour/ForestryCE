@@ -19,6 +19,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -62,27 +63,29 @@ public class FermenterRecipeCategory extends ForestryRecipeCategory<IFermenterRe
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, IFermenterRecipe recipe, IFocusGroup focuses) {
 		IRecipeSlotBuilder ingredientInputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 51, 5)
-			.addIngredients(recipe.getInputItem());
+			.addIngredients(recipe.ingredient());
 
 		builder.addSlot(RecipeIngredientRole.INPUT, 41, 39)
 			.addItemStacks(JeiDataMaps.stacks(ForestryDataMaps.FERMENTER_FUELS));
 
-		FluidStack fluidInput = recipe.getInputFluid().copy();
-		fluidInput.setAmount(recipe.getFermentationValue());
+		// the fermenter drains one unit of fluid per unit of fermentation, not the ingredient amount
+		List<FluidStack> fluidInputs = Arrays.stream(recipe.fluidIngredient().getFluids())
+			.map(fluid -> fluid.copyWithAmount(recipe.fermentationValue()))
+			.toList();
 		builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
 			.setFluidRenderer(3000, false, 16, 58)
 			.setOverlay(this.tankOverlay, 0, 0)
-			.addFluidStack(fluidInput.getFluid(), fluidInput.getAmount());
+			.addIngredients(NeoForgeTypes.FLUID_STACK, fluidInputs);
 
-		final int baseAmount = Math.round(recipe.getFermentationValue() * recipe.getModifier());
+		final int baseAmount = Math.round(recipe.fermentationValue() * recipe.resultAmountMultiplier());
 		List<FluidStack> outputs =
-			Arrays.stream(recipe.getInputItem().getItems())
+			Arrays.stream(recipe.ingredient().getItems())
 				.map(fermentable -> {
 					int amount = baseAmount;
 					if (fermentable.getItem() instanceof IVariableFermentable variableFermentable) {
 						amount *= variableFermentable.getFermentationModifier(fermentable);
 					}
-					return new FluidStack(recipe.getOutput(), amount);
+					return new FluidStack(recipe.resultFluid(), amount);
 				})
 				.toList();
 

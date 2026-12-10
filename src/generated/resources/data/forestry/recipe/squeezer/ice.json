@@ -1,14 +1,12 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/ice",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 4000,
       "id": "forestry:crushed_ice"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "minecraft:snowball"
     },
@@ -25,5 +23,6 @@
       "item": "forestry:ice_shard"
     }
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants_chance": 0.0
 }

@@ -10,6 +10,7 @@ import forestry.core.platform.util.JeiUtil;
 import forestry.core.platform.util.RecipeUtils;
 import forestry.core.content.machines.features.FactoryBlocks;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -25,7 +26,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
 
@@ -59,7 +59,7 @@ public class CarpenterRecipeCategory extends ForestryRecipeCategory<ICarpenterRe
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, ICarpenterRecipe recipe, IFocusGroup focuses) {
-		CraftingRecipe craftingGridRecipe = recipe.getCraftingGridRecipe();
+		CraftingRecipe craftingGridRecipe = recipe.recipe();
 
 		ItemStack processingIngredient = craftingGridRecipe.getResultItem(RecipeUtils.getRegistryAccess()).copy();
 		processingIngredient.setCount(1);
@@ -74,16 +74,13 @@ public class CarpenterRecipeCategory extends ForestryRecipeCategory<ICarpenterRe
 
 		// crate comes last to match the internal inventory layout of the carpenter
 		builder.addSlot(RecipeIngredientRole.INPUT, 74, 4)
-			.addIngredients(recipe.getBox());
+			.addIngredients(recipe.box());
 
 		IRecipeSlotBuilder tankSlot = builder.addSlot(RecipeIngredientRole.INPUT, 141, 1)
 			.setFluidRenderer(10000, false, 16, 58)
 			.setOverlay(this.tankOverlay, 0, 0);
 
-		FluidStack fluidResource = recipe.getInputFluid();
-		if (!fluidResource.isEmpty()) {
-			tankSlot.addFluidStack(fluidResource.getFluid(), fluidResource.getAmount());
-		}
+		recipe.fluidIngredient().ifPresent(fluidResource -> tankSlot.addIngredients(NeoForgeTypes.FLUID_STACK, List.of(fluidResource.getFluids())));
 	}
 
 	@Override

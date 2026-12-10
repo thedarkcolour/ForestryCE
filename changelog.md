@@ -1,3 +1,8 @@
+## Forestry 3.0.0-alpha10
+- Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block
+- Removed `id` fields from all recipe types
+- Changed all recipe schemas to use new NeoForge APIs `SizedFluidIngredient`, `FluidIngredient`, and a `TagResult` borrowed from Ex Deorum. Fields with similar purpose will now have similar names (ex. `ingredient`, `fluid_ingredient`, `result`)
+
 ## Forestry 3.0.0-alpha9
 - Remove Pulsating Dust (#113)
 - Remove Honey Pot (#189)

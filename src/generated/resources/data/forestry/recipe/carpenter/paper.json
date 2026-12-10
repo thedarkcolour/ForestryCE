@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/paper",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 250,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -21,6 +23,5 @@
       "count": 1,
       "id": "minecraft:paper"
     }
-  },
-  "time": 5
+  }
 }

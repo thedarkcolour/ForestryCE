@@ -38,7 +38,6 @@ import java.util.ArrayDeque;
 import java.util.Collection;
 
 public class CentrifugeBlockEntity extends PoweredBlockEntity implements ISocketable, WorldlyContainer, IItemStackDisplay {
-	private static final int STEPS_PER_RECIPE_TIME = 1;
 	private static final int ENERGY_PER_WORK_CYCLE = 3200;
 	private static final int ENERGY_PER_RECIPE_TIME = ENERGY_PER_WORK_CYCLE / 20;
 
@@ -110,7 +109,7 @@ public class CentrifugeBlockEntity extends PoweredBlockEntity implements ISocket
 		}
 
 		// We are done, add products to queue
-		Collection<ItemStack> products = this.currentRecipe.getProducts(level.random, this.outputMultiplier);
+		Collection<ItemStack> products = this.currentRecipe.resolveResults(level.random, this.outputMultiplier);
 		this.pendingProducts.addAll(products);
 
 		//Add Item to preview slot.
@@ -130,8 +129,8 @@ public class CentrifugeBlockEntity extends PoweredBlockEntity implements ISocket
 		if (this.currentRecipe != matchingRecipe) {
 			this.currentRecipe = matchingRecipe;
 			if (this.currentRecipe != null) {
-				int recipeTime = this.currentRecipe.getProcessingTime();
-				setStepsPerWorkCycle(recipeTime * STEPS_PER_RECIPE_TIME);
+				int recipeTime = this.currentRecipe.processingSteps();
+				setStepsPerWorkCycle(recipeTime);
 				setEnergyPerWorkCycle(recipeTime * ENERGY_PER_RECIPE_TIME);
 			}
 		}

@@ -254,9 +254,9 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
             this.productionTime = 0;
             this.timePerItem = 0;
 		} else {
-            this.currentProduct = this.currentRecipe.getProduct();
-            this.productionTime = this.currentRecipe.getTimePerItem();
-            this.timePerItem = this.currentRecipe.getTimePerItem();
+            this.currentProduct = this.currentRecipe.result();
+            this.productionTime = this.currentRecipe.processingTime();
+            this.timePerItem = this.currentRecipe.processingTime();
 		}
 	}
 

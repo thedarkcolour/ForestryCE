@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
 public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity implements Container, ILiquidTankTile, IAlvearyComponent.Climatiser<AlvearyMultiblockLogic>, IAlvearyComponent.HasInventory {
 	// Both of these lived in core (FluidRecipeFilter and RecipeUtils) and named the hygroregulator
 	// recipe type, which is apiculture's. This tile is their only consumer
-	private static final FluidRecipeFilter HYGROREGULATOR_INPUT = new FluidRecipeFilter(manager -> RecipeUtils.getTargetFluidsFromStacks(manager, ApicultureRecipeTypes.HYGROREGULATOR.type(), IHygroregulatorRecipe::getInputFluid));
+	private static final FluidRecipeFilter HYGROREGULATOR_INPUT = new FluidRecipeFilter(manager -> RecipeUtils.getTargetFluidsFromIngredients(manager, ApicultureRecipeTypes.HYGROREGULATOR.type(), IHygroregulatorRecipe::fluidIngredient));
 
 	private final TankManager tankManager;
 	private final FilteredTank liquidTank;
@@ -41,6 +41,8 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 
 	@Nullable
 	private IHygroregulatorRecipe currentRecipe;
+	// the recipe input is an ingredient, so the drained fluid is what gets saved
+	private FluidStack currentLiquid = FluidStack.EMPTY;
 	// number of ticks the current temperature change lasts for
 	private int heatTicks;
 
@@ -72,7 +74,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 				this.currentRecipe = getHygroRegulatorRecipe(this.level.getRecipeManager(), fluid);
 
 				if (this.currentRecipe != null) {
-					this.liquidTank.drainInternal(this.currentRecipe.getInputFluid().getAmount(), IFluidHandler.FluidAction.EXECUTE);
+					this.currentLiquid = this.liquidTank.drainInternal(this.currentRecipe.fluidIngredient().amount(), IFluidHandler.FluidAction.EXECUTE);
 					this.heatTicks = 20;
 				}
 			}
@@ -81,8 +83,8 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 		if (this.heatTicks > 0) {
 			this.heatTicks--;
 			if (this.currentRecipe != null) {
-				climateControlled.addHumidityChange(this.currentRecipe.getHumiditySteps());
-				climateControlled.addTemperatureChange(this.currentRecipe.getTemperatureSteps());
+				climateControlled.addHumidityChange(this.currentRecipe.humiditySteps());
+				climateControlled.addTemperatureChange(this.currentRecipe.temperatureSteps());
 			} else {
 				this.heatTicks = 0;
 			}
@@ -103,8 +105,8 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
         this.heatTicks = compoundNBT.getInt("TransferTime");
 
 		if (compoundNBT.contains("CurrentLiquid")) {
-			FluidStack liquid = FluidStack.parseOptional(registries, compoundNBT.getCompound("CurrentLiquid"));
-            this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeManager(), liquid);
+			this.currentLiquid = FluidStack.parseOptional(registries, compoundNBT.getCompound("CurrentLiquid"));
+            this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeManager(), this.currentLiquid);
 		}
 	}
 
@@ -115,8 +117,8 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
         this.tankManager.write(compoundNBT, registries);
 
 		compoundNBT.putInt("TransferTime", this.heatTicks);
-		if (this.currentRecipe != null) {
-			compoundNBT.put("CurrentLiquid", this.currentRecipe.getInputFluid().save(registries));
+		if (this.currentRecipe != null && !this.currentLiquid.isEmpty()) {
+			compoundNBT.put("CurrentLiquid", this.currentLiquid.save(registries));
 		}
 	}
 
@@ -138,6 +140,6 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 
 	@Nullable
 	private static IHygroregulatorRecipe getHygroRegulatorRecipe(RecipeManager manager, FluidStack input) {
-		return RecipeUtils.getMatchingRecipe(manager, ApicultureRecipeTypes.HYGROREGULATOR, recipe -> FluidStack.isSameFluidSameComponents(input, recipe.getInputFluid()) && input.getAmount() >= recipe.getInputFluid().getAmount());
+		return RecipeUtils.getMatchingRecipe(manager, ApicultureRecipeTypes.HYGROREGULATOR, recipe -> recipe.fluidIngredient().test(input));
 	}
 }

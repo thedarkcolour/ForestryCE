@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/frozen_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:frozen_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 0.8,
@@ -21,6 +21,5 @@
       "chance": 0.2,
       "item": "forestry:crystalline_pollen_cluster"
     }
-  ],
-  "time": 20
+  ]
 }

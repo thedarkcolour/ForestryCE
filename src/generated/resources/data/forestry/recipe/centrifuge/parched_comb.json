@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/parched_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:parched_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 1.0,
@@ -13,6 +13,5 @@
       "chance": 0.9,
       "item": "forestry:honey_drop"
     }
-  ],
-  "time": 20
+  ]
 }

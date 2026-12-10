@@ -56,11 +56,11 @@ public class CentrifugeRecipeCategory extends ForestryRecipeCategory<ICentrifuge
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, ICentrifugeRecipe recipe, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.INPUT, 5, 19)
-			.addIngredients(recipe.getInput());
+			.addIngredients(recipe.ingredient());
 
 		List<IRecipeSlotBuilder> outputSlots = JeiUtil.layoutSlotGrid(builder, RecipeIngredientRole.OUTPUT, 3, 3, 101, 1, 18);
 
-		List<IProduct> sortedProducts = recipe.getAllProducts().stream()
+		List<IProduct> sortedProducts = recipe.products().stream()
 			.sorted(Comparator.comparing(IProduct::chance).reversed())
 			.toList();
 		for (int i = 0; i < sortedProducts.size() && i < outputSlots.size(); i++) {

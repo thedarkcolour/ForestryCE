@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/turf_blocks",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 100,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 20,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "X": {
@@ -21,6 +23,5 @@
       "count": 4,
       "id": "forestry:turf_block"
     }
-  },
-  "time": 20
+  }
 }

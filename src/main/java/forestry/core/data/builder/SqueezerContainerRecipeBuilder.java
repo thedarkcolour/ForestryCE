@@ -32,6 +32,6 @@ public class SqueezerContainerRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new SqueezerContainerRecipe(id, this.emptyContainer, this.processingTime, this.remnants, this.remnantsChance), null);
+		output.accept(id, new SqueezerContainerRecipe(this.emptyContainer, this.processingTime, this.remnants, this.remnantsChance), null);
 	}
 }

@@ -1,12 +1,11 @@
 {
   "type": "forestry:fabricator_smelting",
-  "id": "forestry:fabricator/smelting/glass_pane",
-  "melting": 1000,
-  "product": {
+  "ingredient": {
+    "item": "minecraft:glass_pane"
+  },
+  "melting_point": 1000,
+  "result_fluid": {
     "amount": 375,
     "id": "forestry:liquid_glass"
-  },
-  "resource": {
-    "item": "minecraft:glass_pane"
   }
 }

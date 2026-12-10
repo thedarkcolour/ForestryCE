@@ -11,27 +11,27 @@ public interface ISqueezerRecipe extends IForestryRecipe {
 	/**
 	 * @return item stacks representing the required resources for one process. Stack size will be taken into account.
 	 */
-	List<Ingredient> getInputs();
+	List<Ingredient> ingredients();
 
 	/**
 	 * @return Number of work cycles required to squeeze one set of resources.
 	 */
-	int getProcessingTime();
+	int processingSteps();
 
 	/**
 	 * @return Item stack representing the possible remnants from this recipe. (i.e. tin left over from tin cans)
 	 */
-	ItemStack getRemnants();
+	ItemStack remnants();
 
 	/**
 	 * @return Chance remnants will be produced by a single recipe cycle, from 0 to 1.
 	 */
-	float getRemnantsChance();
+	float remnantsChance();
 
 	/**
 	 * @return the {@link IFluidProduct} describing this recipe's fluid output. Call
 	 * {@link IFluidProduct#createFluidStack()} for the representative/max stack (display + buffer reservation) or
 	 * {@link IFluidProduct#createRandomFluidStack} for a single cycle's actual output.
 	 */
-	IFluidProduct getFluidOutput();
+	IFluidProduct fluidProduct();
 }

@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/letter_pulp",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 250,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 10,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -21,6 +23,5 @@
       "count": 1,
       "id": "forestry:letter_empty_fresh"
     }
-  },
-  "time": 10
+  }
 }

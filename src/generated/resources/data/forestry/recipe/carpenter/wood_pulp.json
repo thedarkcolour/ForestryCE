@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/wood_pulp",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 250,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shapeless",
     "category": "misc",
     "ingredients": [
       {
@@ -17,6 +19,5 @@
       "count": 4,
       "id": "forestry:wood_pulp"
     }
-  },
-  "time": 5
+  }
 }

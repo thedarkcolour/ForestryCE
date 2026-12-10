@@ -1,12 +1,11 @@
 {
   "type": "forestry:moistener",
-  "id": "forestry:moistener/mossy_cobblestone",
-  "product": {
-    "count": 1,
-    "id": "minecraft:mossy_cobblestone"
-  },
-  "resource": {
+  "ingredient": {
     "item": "minecraft:cobblestone"
   },
-  "time": 20000
+  "processing_time": 20000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:mossy_cobblestone"
+  }
 }

@@ -1,10 +1,15 @@
 package forestry.core.content.machines.tiles;
 
+import forestry.api.ForestryDataMaps;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
-import forestry.api.core.machines.fuels.FermenterFuel;
 import forestry.api.core.machines.IFermenterRecipe;
 import forestry.api.core.machines.IVariableFermentable;
+import forestry.api.core.machines.fuels.FermenterFuel;
+import forestry.core.content.machines.blocks.FactoryBlock;
+import forestry.core.content.machines.features.FactoryBlockEntities;
+import forestry.core.content.machines.gui.FermenterMenu;
+import forestry.core.content.machines.inventory.FermenterInventory;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.fluids.FilteredTank;
 import forestry.core.platform.fluids.FluidHelper;
@@ -14,10 +19,6 @@ import forestry.core.platform.render.TankRenderInfo;
 import forestry.core.platform.tile.ILiquidTankTile;
 import forestry.core.platform.tile.PoweredBlockEntity;
 import forestry.core.platform.util.RecipeUtils;
-import forestry.core.content.machines.blocks.FactoryBlock;
-import forestry.core.content.machines.features.FactoryBlockEntities;
-import forestry.core.content.machines.gui.FermenterMenu;
-import forestry.core.content.machines.inventory.FermenterInventory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -32,13 +33,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
-import forestry.api.ForestryDataMaps;
 
 public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyContainer, ILiquidTankTile {
 	private final FilteredTank resourceTank;
@@ -86,33 +84,32 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		compoundNBT.putInt("FuelTotalTime", this.fuelTotalTime);
 		compoundNBT.putInt("FuelCurrentFerment", this.fuelCurrentFerment);
 
-        this.tankManager.write(compoundNBT, registries);
+		this.tankManager.write(compoundNBT, registries);
 	}
 
 	@Override
 	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
 		super.loadAdditional(compoundNBT, registries);
 
-        this.fermentationTime = compoundNBT.getInt("FermentationTime");
-        this.fermentationTotalTime = compoundNBT.getInt("FermentationTotalTime");
-        this.fuelBurnTime = compoundNBT.getInt("FuelBurnTime");
-        this.fuelTotalTime = compoundNBT.getInt("FuelTotalTime");
-        this.fuelCurrentFerment = compoundNBT.getInt("FuelCurrentFerment");
+		this.fermentationTime = compoundNBT.getInt("FermentationTime");
+		this.fermentationTotalTime = compoundNBT.getInt("FermentationTotalTime");
+		this.fuelBurnTime = compoundNBT.getInt("FuelBurnTime");
+		this.fuelTotalTime = compoundNBT.getInt("FuelTotalTime");
+		this.fuelCurrentFerment = compoundNBT.getInt("FuelCurrentFerment");
 
-        this.tankManager.read(compoundNBT, registries);
+		this.tankManager.read(compoundNBT, registries);
 	}
 
 	@Override
 	public void writeData(RegistryFriendlyByteBuf data) {
 		super.writeData(data);
-        this.tankManager.writeData(data);
+		this.tankManager.writeData(data);
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public void readData(RegistryFriendlyByteBuf data) {
 		super.readData(data);
-        this.tankManager.readData(data);
+		this.tankManager.readData(data);
 	}
 
 	@Override
@@ -123,7 +120,7 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			FluidHelper.drainContainers(this.tankManager, this, FermenterInventory.SLOT_INPUT);
 
 			FluidStack fluidStack = this.productTank.getFluid();
-			if (fluidStack != null) {
+			if (!fluidStack.isEmpty()) {
 				FluidHelper.fillContainers(this.tankManager, this, FermenterInventory.SLOT_CAN_INPUT, FermenterInventory.SLOT_CAN_OUTPUT, fluidStack.getFluid(), true);
 			}
 
@@ -159,19 +156,19 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		}
 
 		int fermented = Math.min(this.fermentationTime, this.fuelCurrentFerment);
-		int productAmount = Math.round(fermented * this.currentRecipe.getModifier() * this.currentResourceModifier);
-        this.productTank.fillInternal(new FluidStack(this.currentRecipe.getOutput(), productAmount), IFluidHandler.FluidAction.EXECUTE);
+		int productAmount = Math.round(fermented * this.currentRecipe.resultAmountMultiplier() * this.currentResourceModifier);
+		this.productTank.fillInternal(new FluidStack(this.currentRecipe.resultFluid(), productAmount), IFluidHandler.FluidAction.EXECUTE);
 
-        this.fuelBurnTime--;
-        this.resourceTank.drain(fermented, IFluidHandler.FluidAction.EXECUTE);
-        this.fermentationTime -= fermented;
+		this.fuelBurnTime--;
+		this.resourceTank.drain(fermented, IFluidHandler.FluidAction.EXECUTE);
+		this.fermentationTime -= fermented;
 
 		// Not done yet
 		if (this.fermentationTime > 0) {
 			return false;
 		}
 
-        this.currentRecipe = null;
+		this.currentRecipe = null;
 		return true;
 	}
 
@@ -184,13 +181,13 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		FluidStack fluid = this.resourceTank.getFluid();
 
 		if (!fluid.isEmpty()) {
-            this.currentRecipe = RecipeUtils.getFermenterRecipe(this.level.getRecipeManager(), resource, fluid);
+			this.currentRecipe = RecipeUtils.getFermenterRecipe(this.level.getRecipeManager(), resource, fluid);
 		}
 
-        this.fermentationTotalTime = this.fermentationTime = this.currentRecipe == null ? 0 : this.currentRecipe.getFermentationValue();
+		this.fermentationTotalTime = this.fermentationTime = this.currentRecipe == null ? 0 : this.currentRecipe.fermentationValue();
 
 		if (this.currentRecipe != null) {
-            this.currentResourceModifier = determineResourceMod(resource);
+			this.currentResourceModifier = determineResourceMod(resource);
 			removeItem(FermenterInventory.SLOT_RESOURCE, 1);
 		}
 	}
@@ -201,8 +198,8 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			if (!fuel.isEmpty()) {
 				FermenterFuel fermenterFuel = fuel.getItemHolder().getData(ForestryDataMaps.FERMENTER_FUELS);
 				if (fermenterFuel != null) {
-                    this.fuelBurnTime = this.fuelTotalTime = fermenterFuel.burnDuration();
-                    this.fuelCurrentFerment = fermenterFuel.fermentPerCycle();
+					this.fuelBurnTime = this.fuelTotalTime = fermenterFuel.burnDuration();
+					this.fuelCurrentFerment = fermenterFuel.fermentPerCycle();
 
 					removeItem(FermenterInventory.SLOT_FUEL, 1);
 				}
@@ -252,8 +249,8 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		boolean hasFluidSpace = true;
 
 		if (hasRecipe) {
-			int productAmount = Math.round(fermented * this.currentRecipe.getModifier() * this.currentResourceModifier);
-			Fluid output = this.currentRecipe.getOutput();
+			int productAmount = Math.round(fermented * this.currentRecipe.resultAmountMultiplier() * this.currentResourceModifier);
+			Fluid output = this.currentRecipe.resultFluid();
 			FluidStack fluidStack = new FluidStack(output, productAmount);
 			hasFluidSpace = this.productTank.fillInternal(fluidStack, IFluidHandler.FluidAction.SIMULATE) == fluidStack.getAmount();
 		}

@@ -13,6 +13,7 @@ import forestry.api.core.circuits.ICircuit;
 import forestry.apiculture.features.ApicultureCrates;
 import forestry.apiculture.alveary.AlvearyBlock;
 import forestry.apiculture.apiary.ApicultureBlockType;
+import forestry.core.content.machines.recipes.StillRecipe;
 import forestry.core.platform.block.NaturalistChestBlockType;
 import forestry.apiculture.features.ApicultureBlocks;
 import forestry.apiculture.features.ApicultureItems;
@@ -83,6 +84,7 @@ import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -1587,8 +1589,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(20)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(basic)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.BASIC))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, basic)
 				.pattern("R R")
 				.pattern("R#R")
 				.pattern("R R")
@@ -1599,8 +1600,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(40)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(enhanced)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.ENHANCED))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, enhanced)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1611,8 +1611,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(refined)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.REFINED))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, refined)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1623,8 +1622,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(intricate)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.INTRICATE))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, intricate)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -2230,7 +2228,7 @@ public class ForestryRecipeProvider {
 			.setResource(Ingredient.of(CoreItems.HONEYDEW))
 			.setFermentationValue(500)
 			.setOutput(ForestryFluids.SHORT_MEAD.getFluid())
-			.setFluidResource(ForestryFluids.HONEY.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.HONEY.getFluid(1)))
 			.build(consumer, id("fermenter", "honeydew"));
 		// Arboriculture
 		addFermenterRecipes(consumer, "sapling", Ingredient.of(ItemTags.SAPLINGS), 250, ForestryFluids.BIOMASS);
@@ -2248,20 +2246,20 @@ public class ForestryRecipeProvider {
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(new FluidStack(Fluids.WATER, 1))
+			.setFluidResource(SizedFluidIngredient.of(Fluids.WATER, 1))
 			.setOutput(outputFluid)
 			.build(writer, id("fermenter", name));
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(ForestryFluids.JUICE.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.JUICE.getFluid(1)))
 			.setOutput(outputFluid)
 			.setModifier(1.5f)
 			.build(writer, id("fermenter", name + "_juice"));
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(ForestryFluids.HONEY.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.HONEY.getFluid(1)))
 			.setOutput(outputFluid)
 			.setModifier(1.5f)
 			.build(writer, id("fermenter", name + "_honey"));
@@ -2546,14 +2544,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.INGOTS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.INGOTS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_ingots"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.RAW_MATERIALS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.RAW_MATERIALS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_raw_materials"));
 
@@ -2561,14 +2559,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(Items.COAL), 2)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(new TagEmptyCondition(ForestryTags.Items.COAL_COKE)), id("smelter", "silicon_from_coal"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.COAL_COKE), 1)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(not(new TagEmptyCondition(ForestryTags.Items.COAL_COKE))), id("smelter", "silicon_from_coke"));
 
@@ -2604,7 +2602,7 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(base), baseCount)
 			.addIngredient(Ingredient.of(component))
-			.setOutput(Ingredient.of(alloy), count)
+			.setOutput(alloy, count)
 			.setProcessingTime(40)
 			.build(consumer.withConditions(not(new TagEmptyCondition(component)), not(new TagEmptyCondition(alloy))),
 				id("smelter", name + (raw ? "_from_raw_materials" : "_from_ingots")));
@@ -2618,10 +2616,6 @@ public class ForestryRecipeProvider {
 		FluidStack biomass = ForestryFluids.BIOMASS.getFluid(STILL_DESTILLATION_INPUT);
 		FluidStack ethanol = ForestryFluids.BIO_ETHANOL.getFluid(STILL_DESTILLATION_OUTPUT);
 
-		new StillRecipeBuilder()
-			.setTimePerUnit(STILL_DESTILLATION_DURATION)
-			.setInput(biomass)
-			.setOutput(ethanol)
-			.build(consumer, id("still", "ethanol"));
+		consumer.accept(id("still", "ethanol"), new StillRecipe(STILL_DESTILLATION_DURATION, SizedFluidIngredient.of(biomass), ethanol), null);
 	}
 }

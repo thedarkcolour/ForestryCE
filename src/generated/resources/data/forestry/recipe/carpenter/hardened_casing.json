@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/hardened_casing",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 5000,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 75,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "X": {
@@ -25,6 +27,5 @@
       "count": 1,
       "id": "forestry:hardened_casing"
     }
-  },
-  "time": 75
+  }
 }

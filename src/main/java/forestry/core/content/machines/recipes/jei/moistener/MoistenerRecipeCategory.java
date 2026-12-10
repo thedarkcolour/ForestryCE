@@ -60,19 +60,19 @@ public class MoistenerRecipeCategory extends ForestryRecipeCategory<IMoistenerRe
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, IMoistenerRecipe recipe, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.INPUT, 128, 4)
-			.addIngredients(recipe.getInput());
+			.addIngredients(recipe.ingredient());
 
 		var fuels = JeiDataMaps.entries(ForestryDataMaps.MOISTENER_FUELS);
 		IRecipeSlotBuilder fuelResourceSlot = builder.addSlot(RecipeIngredientRole.INPUT, 24, 43)
 			.addItemStacks(fuels.stream().map(Pair::getFirst).toList());
 
 		builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 40)
-			.addItemStack(recipe.getProduct());
+			.addItemStack(recipe.result());
 
 		IRecipeSlotBuilder fuelProductsSlot = builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 22)
 			.addItemStacks(fuels.stream().map(entry -> entry.getSecond().product()).toList());
 
-		FluidStack fluidInput = new FluidStack(Fluids.WATER, recipe.getTimePerItem() / 4);
+		FluidStack fluidInput = new FluidStack(Fluids.WATER, recipe.processingTime() / 4);
 		builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
 			.setFluidRenderer(10000, false, 16, 58)
 			.setOverlay(this.tankOverlay, 0, 0)

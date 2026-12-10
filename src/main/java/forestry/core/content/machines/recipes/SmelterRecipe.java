@@ -1,6 +1,5 @@
 package forestry.core.content.machines.recipes;
 
-import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,7 +9,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -18,67 +16,16 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.List;
 
-public class SmelterRecipe implements ISmelterRecipe {
-	// Deviation from 1.20.1: forestry's own IngredientStack is replaced by NeoForge's SizedIngredient,
-	// which carries the same ingredient plus count and ships the codecs 1.21.1 recipe serialization needs.
-	// The JSON shape is unchanged: an "ingredient" object next to a "count"
-	private static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-		ResourceLocation.CODEC.fieldOf("id").forGetter(SmelterRecipe::getId),
-		SizedIngredient.NESTED_CODEC.listOf().fieldOf("inputs").forGetter(SmelterRecipe::getInputs),
-		SizedIngredient.NESTED_CODEC.fieldOf("output").forGetter(recipe -> recipe.output),
-		Codec.INT.fieldOf("processingTime").forGetter(SmelterRecipe::getProcessingTime)
-	).apply(instance, SmelterRecipe::new));
-	private static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC = StreamCodec.composite(
-		ResourceLocation.STREAM_CODEC, SmelterRecipe::getId,
-		SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), SmelterRecipe::getInputs,
-		SizedIngredient.STREAM_CODEC, recipe -> recipe.output,
-		ByteBufCodecs.VAR_INT, SmelterRecipe::getProcessingTime,
-		SmelterRecipe::new
-	);
-
-	private final ResourceLocation id;
-	private final List<SizedIngredient> inputs;
-	private final SizedIngredient output;
-	private final int processingTime;
-
-	public SmelterRecipe(ResourceLocation id, List<SizedIngredient> inputs, SizedIngredient output, int processingTime) {
-		Preconditions.checkNotNull(id, "Recipe identifier cannot be null");
-		Preconditions.checkNotNull(inputs);
-		Preconditions.checkArgument(!inputs.isEmpty());
-		Preconditions.checkNotNull(output);
-
-		this.id = id;
-		this.inputs = inputs;
-		this.output = output;
-		this.processingTime = processingTime;
-	}
-
+public record SmelterRecipe(List<SizedIngredient> ingredients, TagResult result,
+							int processingSteps) implements ISmelterRecipe {
 	@Override
-	public List<SizedIngredient> getInputs() {
-		return this.inputs;
-	}
-
-	@Override
-	public ItemStack getOutput() {
-		// The output is an ingredient so a recipe can name an alloy by tag and let whichever mod
-		// fills that tag supply the item. A tag no loaded mod fills resolves to nothing
-		ItemStack[] items = this.output.getItems();
-		return items.length == 0 ? ItemStack.EMPTY : items[0].copyWithCount(this.output.count());
-	}
-
-	@Override
-	public int getProcessingTime() {
-		return this.processingTime;
+	public ItemStack resolveResult() {
+		return this.result.resolve();
 	}
 
 	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
-		return getOutput();
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
+		return resolveResult();
 	}
 
 	@Override
@@ -91,15 +38,9 @@ public class SmelterRecipe implements ISmelterRecipe {
 		return FactoryRecipeTypes.SMELTER.type();
 	}
 
-	/**
-	 * Used to see if a smelter holds enough resources to alloy a certain recipe.
-	 *
-	 * @param recipe   The smelter recipe to check against
-	 * @param contents The contents of the given smelter
-	 * @return Whether the contents of the smelter are sufficient to alloy the given recipe
-	 */
-	public static boolean canAlloy(ISmelterRecipe recipe, List<ItemStack> contents) {
-		for (SizedIngredient input : recipe.getInputs()) {
+	@Override
+	public boolean matches(List<ItemStack> contents) {
+		for (SizedIngredient input : ingredients()) {
 			int found = 0;
 
 			for (ItemStack stack : contents) {
@@ -120,12 +61,20 @@ public class SmelterRecipe implements ISmelterRecipe {
 		return true;
 	}
 
-	@Override
-	public String toString() {
-		return this.id + "= \n[ " + this.inputs + " ]: " + this.output;
-	}
-
 	public static class Serializer implements RecipeSerializer<SmelterRecipe> {
+		// ingredient list [1,9] because of 3x3 grid
+		private static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			Codec.list(SizedIngredient.NESTED_CODEC, 1, 9).fieldOf("ingredients").forGetter(SmelterRecipe::ingredients),
+			TagResult.CODEC.fieldOf("result").forGetter(SmelterRecipe::result),
+			Codec.INT.fieldOf("processing_steps").forGetter(SmelterRecipe::processingSteps)
+		).apply(instance, SmelterRecipe::new));
+		private static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC = StreamCodec.composite(
+			SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list(9)), SmelterRecipe::ingredients,
+			TagResult.STREAM_CODEC, SmelterRecipe::result,
+			ByteBufCodecs.VAR_INT, SmelterRecipe::processingSteps,
+			SmelterRecipe::new
+		);
+
 		@Override
 		public MapCodec<SmelterRecipe> codec() {
 			return CODEC;

@@ -3,7 +3,6 @@ package forestry.core.engine.genetics.mutations;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import forestry.api.core.climate.IClimateProvider;
-import forestry.api.core.ClimateCodecs;
 import forestry.api.core.TemperatureType;
 import forestry.api.core.genetics.ClimateHelper;
 import forestry.api.core.genetics.IGenome;
@@ -18,12 +17,12 @@ import net.minecraft.world.level.Level;
 
 public class MutationConditionTemperature implements IMutationCondition {
 	public static final MapCodec<MutationConditionTemperature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-		ClimateCodecs.TEMPERATURE.fieldOf("min").forGetter(MutationConditionTemperature::getMin),
-		ClimateCodecs.TEMPERATURE.fieldOf("max").forGetter(MutationConditionTemperature::getMax)
+		TemperatureType.CODEC.fieldOf("min").forGetter(MutationConditionTemperature::getMin),
+		TemperatureType.CODEC.fieldOf("max").forGetter(MutationConditionTemperature::getMax)
 	).apply(instance, MutationConditionTemperature::new));
 	public static final StreamCodec<RegistryFriendlyByteBuf, MutationConditionTemperature> STREAM_CODEC = StreamCodec.composite(
-		ClimateCodecs.TEMPERATURE_STREAM, MutationConditionTemperature::getMin,
-		ClimateCodecs.TEMPERATURE_STREAM, MutationConditionTemperature::getMax,
+		TemperatureType.STREAM_CODEC, MutationConditionTemperature::getMin,
+		TemperatureType.STREAM_CODEC, MutationConditionTemperature::getMax,
 		MutationConditionTemperature::new
 	);
 	public static final MutationConditionType<MutationConditionTemperature> TYPE = new MutationConditionType<>(CODEC, STREAM_CODEC);

@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -126,11 +127,10 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 
 	@Override
 	public boolean workCycle() {
-		Preconditions.checkNotNull(this.currentRecipe);
-		int cycles = this.currentRecipe.getCyclesPerUnit();
-		FluidStack output = this.currentRecipe.getOutput();
+		int steps = this.currentRecipe.processingSteps();
+		FluidStack output = this.currentRecipe.resultFluid();
 
-		FluidStack product = output.copyWithAmount(output.getAmount() * cycles);
+		FluidStack product = output.copyWithAmount(output.getAmount() * steps);
         this.productTank.fillInternal(product, IFluidHandler.FluidAction.EXECUTE);
 
         this.bufferedLiquid = FluidStack.EMPTY;
@@ -145,7 +145,7 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 			Level level = Objects.requireNonNull(this.level);
 			this.currentRecipe = RecipeUtils.getStillRecipe(level.getRecipeManager(), recipeLiquid);
 
-			int recipeTime = this.currentRecipe == null ? 0 : this.currentRecipe.getCyclesPerUnit();
+			int recipeTime = this.currentRecipe == null ? 0 : this.currentRecipe.processingSteps();
 			setEnergyPerWorkCycle(ENERGY_PER_RECIPE_TIME * recipeTime);
 			setStepsPerWorkCycle(recipeTime);
 		}
@@ -160,17 +160,16 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 		boolean hasLiquidResource = true;
 
 		if (hasRecipe) {
-			FluidStack fluidStack = this.currentRecipe.getOutput();
+			FluidStack fluidStack = this.currentRecipe.resultFluid();
 			hasTankSpace = this.productTank.fillInternal(fluidStack, IFluidHandler.FluidAction.SIMULATE) == fluidStack.getAmount();
 			if (this.bufferedLiquid.isEmpty()) {
-				int cycles = this.currentRecipe.getCyclesPerUnit();
-				FluidStack input = this.currentRecipe.getInput();
-				int drainAmount = cycles * input.getAmount();
+				int cycles = this.currentRecipe.processingSteps();
+				SizedFluidIngredient input = this.currentRecipe.fluidIngredient();
+				int drainAmount = cycles * input.amount();
 				FluidStack drained = this.resourceTank.drain(drainAmount, IFluidHandler.FluidAction.SIMULATE);
 				hasLiquidResource = !drained.isEmpty() && drained.getAmount() == drainAmount;
 				if (hasLiquidResource) {
-                    this.bufferedLiquid = input.copyWithAmount(drainAmount);
-                    this.resourceTank.drain(drainAmount, IFluidHandler.FluidAction.EXECUTE);
+                    this.bufferedLiquid = this.resourceTank.drain(drainAmount, IFluidHandler.FluidAction.EXECUTE);
 				}
 			}
 		}

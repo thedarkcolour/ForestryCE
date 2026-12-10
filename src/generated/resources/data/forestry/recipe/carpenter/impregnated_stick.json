@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/impregnated_stick",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 100,
-    "id": "forestry:seed_oil"
+    "ingredient": {
+      "fluid": "forestry:seed_oil"
+    }
   },
+  "processing_steps": 50,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -21,6 +23,5 @@
       "count": 2,
       "id": "forestry:impregnated_stick"
     }
-  },
-  "time": 50
+  }
 }

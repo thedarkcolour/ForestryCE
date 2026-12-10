@@ -16,8 +16,7 @@
     }
   ],
   "type": "forestry:smelter",
-  "id": "forestry:smelter/invar_from_ingots",
-  "inputs": [
+  "ingredients": [
     {
       "count": 2,
       "ingredient": {
@@ -31,11 +30,9 @@
       }
     }
   ],
-  "output": {
+  "processing_steps": 40,
+  "result": {
     "count": 3,
-    "ingredient": {
-      "tag": "c:ingots/invar"
-    }
-  },
-  "processingTime": 40
+    "tag": "c:ingots/invar"
+  }
 }
