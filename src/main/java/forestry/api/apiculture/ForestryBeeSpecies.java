@@ -77,4 +77,9 @@ public class ForestryBeeSpecies {
 	public static final ResourceLocation ZOMBIFIED = forestry("zombified");
 	public static final ResourceLocation SCULK = forestry("sculk");
 	public static final ResourceLocation VANILLA = forestry("vanilla");
+
+	public static final ResourceLocation ROCKY = forestry("rocky");
+	public static final ResourceLocation SEDIMENTARY = forestry("sedimentary");
+	public static final ResourceLocation METAMORPHIC = forestry("metamorphic");
+	public static final ResourceLocation IGNEOUS = forestry("igneous");
 }

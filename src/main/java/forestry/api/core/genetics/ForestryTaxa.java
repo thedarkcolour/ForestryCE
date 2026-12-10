@@ -120,6 +120,7 @@ public class ForestryTaxa {
 	public static final String GENUS_EMBITTERED = "irata";
 	public static final String GENUS_ABOMINATION = "abominatio";
 	public static final String GENUS_VANILLA = "bombus";
+	public static final String GENUS_ROCKY = "saxapis";
 	// Tree Genera
 	public static final String GENUS_GINKGO = "ginkgo";
 	public static final String GENUS_COCOS = "cocos";
@@ -265,6 +266,11 @@ public class ForestryTaxa {
 	public static final String SPECIES_ZOMBIFIED = "inmortui";
 	public static final String SPECIES_SCULK = "alieni";
 	public static final String SPECIES_VANILLA = "dinnerbonei";
+	public static final String SPECIES_ROCKY = "saxosus";
+	public static final String SPECIES_SEDIMENTARY = "sedimentarius";
+	public static final String SPECIES_IGNEOUS = "igneus";
+	public static final String SPECIES_METAMORPHIC = "metamorphicus";
+
 	// Tree Species
 	public static final String SPECIES_GINKGO = "bilboa";
 	public static final String SPECIES_COCONUT = "nucifera";
@@ -316,7 +322,6 @@ public class ForestryTaxa {
 	public static final String SPECIES_MACROCARPA = "macrocarpa";
 	public static final String SPECIES_SEQUOIA = "sempervirens";
 	public static final String SPECIES_GIANT_SEQUOIA = "giganteum";
-
 
 	// Butterfly Species
 	public static final String SPECIES_CABBAGE_WHITE = "rapae";
