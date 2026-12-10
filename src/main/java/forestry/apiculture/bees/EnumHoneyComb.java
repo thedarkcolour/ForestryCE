@@ -25,9 +25,8 @@ public enum EnumHoneyComb implements StringRepresentable, IItemSubtype, IBlockSu
 	VINTAGE(TextColor.fromRgb(0xDEB887), TextColor.fromRgb(0xCD853F)),
 	SPONGY(TextColor.fromRgb(0x9D8F39), TextColor.fromRgb(0xe1e351)),
 	SCULKEN(TextColor.fromRgb(0x111B21), TextColor.fromRgb(0x05625d)),
-	//LUMINOUS(TextColor.fromRgb(0x495E27), TextColor.fromRgb(0xF7CE46));
+	ROCKY(TextColor.fromRgb(0x10ddaa), TextColor.fromRgb(0x999999)),
 	;
-	//""(TextColor.fromRgb(0xd7bee5), TextColor.fromRgb(0xfd58ab)); // kindof pinkish
 
 	public static final EnumHoneyComb[] VALUES = values();
 
