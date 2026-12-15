@@ -1103,6 +1103,15 @@ public class ForestryRecipeProvider {
 			recipe.pattern("YXY");
 			recipe.pattern("#Y#");
 		});
+
+		recipes.shapedCrafting("bog_earth_mud_" + name, RecipeCategory.BUILDING_BLOCKS, CoreBlocks.BOG_EARTH, (int)(amount * 1.5), recipe -> {
+			recipe.define('#', Blocks.DIRT);
+			recipe.define('X', DataComponentIngredient.of(true, container));
+			recipe.define('Y', Blocks.MUD);
+			recipe.pattern("#Y#");
+			recipe.pattern("YXY");
+			recipe.pattern("#Y#");
+		});
 	}
 
 	private static void gear(MKRecipeProvider recipes, ItemLike gear, TagKey<Item> ingot) {
@@ -1387,7 +1396,7 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 8)
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 12)
 				.pattern("#X#")
 				.pattern("XYX")
 				.pattern("#X#")
@@ -1395,6 +1404,17 @@ public class ForestryRecipeProvider {
 				.define('X', Tags.Items.SANDS)
 				.define('Y', CoreItems.MULCH))
 			.build(consumer, id("carpenter", "bog_earth"));
+		new CarpenterRecipeBuilder()
+			.setLiquid(new FluidStack(Fluids.WATER, 1000))
+			.setBox(Ingredient.EMPTY)
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 16)
+				.pattern("#X#")
+				.pattern("XYX")
+				.pattern("#X#")
+				.define('#', Items.DIRT)
+				.define('X', Items.MUD)
+				.define('Y', CoreItems.MULCH))
+			.build(consumer, id("carpenter", "bog_earth_mud"));
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(75)
 			.setLiquid(new FluidStack(Fluids.WATER, 5000))

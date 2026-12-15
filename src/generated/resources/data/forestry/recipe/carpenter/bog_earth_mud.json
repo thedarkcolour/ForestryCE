@@ -1,0 +1,34 @@
+{
+  "type": "forestry:carpenter",
+  "fluid_ingredient": {
+    "amount": 1000,
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "processing_steps": 5,
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+      "#": {
+        "item": "minecraft:dirt"
+      },
+      "X": {
+        "item": "minecraft:mud"
+      },
+      "Y": {
+        "item": "forestry:mulch"
+      }
+    },
+    "pattern": [
+      "#X#",
+      "XYX",
+      "#X#"
+    ],
+    "result": {
+      "count": 16,
+      "id": "forestry:bog_earth"
+    }
+  }
+}
