@@ -18,6 +18,8 @@ import forestry.core.content.machines.features.FactoryBlocks;
 import forestry.agriculture.multifarm.blocks.MultifarmBlockType;
 import forestry.agriculture.multifarm.blocks.MultifarmMaterialType;
 
+import static forestry.core.platform.tab.ForestryCreativeTabs.tabKey;
+
 @FeatureProvider
 public class AgricultureCreativeTab {
 	private static final IFeatureRegistry REGISTRY = ModFeatureRegistry.get(ForestryModuleIds.FARMING);
@@ -25,8 +27,15 @@ public class AgricultureCreativeTab {
 	public static final FeatureCreativeTab AGRICULTURE = REGISTRY.creativeTab("agriculture", tab -> {
 		tab.icon(() -> FarmingBlocks.MANAGED_MINIFARM.stack(MinifarmBlockType.ARBORETUM));
 		tab.displayItems(AgricultureCreativeTab::addAgricultureItems);
-		tab.withTabsBefore(ForestryCreativeTabs.tabKey("lepidopterology"));
-		tab.withTabsAfter(ForestryCreativeTabs.tabKey("storage"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey());
+		tab.withTabsAfter(
+			tabKey("apiculture"),
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"),
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 
 	static void addAgricultureItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {
