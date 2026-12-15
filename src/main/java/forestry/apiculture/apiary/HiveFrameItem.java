@@ -55,7 +55,7 @@ public class HiveFrameItem extends ItemForestry implements IHiveFrame {
 
 		@Override
 		public float modifyProductionSpeed(IGenome genome, float currentSpeed) {
-			return currentSpeed < 10f ? currentSpeed * production : 1f;
+			return currentSpeed < 10f ? currentSpeed * production : currentSpeed;
 		}
 
 		@Override
