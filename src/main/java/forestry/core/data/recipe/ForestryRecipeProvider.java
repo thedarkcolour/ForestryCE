@@ -2,13 +2,9 @@ package forestry.core.data.recipe;
 
 import forestry.api.ForestryTags;
 import forestry.api.IForestryApi;
-import forestry.api.apiculture.ForestryBeeSpecies;
-import forestry.api.apiculture.genetics.BeeLifeStage;
-import forestry.api.arboriculture.ForestryTreeSpecies;
 import forestry.api.arboriculture.ITreeManager;
 import forestry.api.arboriculture.IWoodType;
 import forestry.api.arboriculture.WoodBlockKind;
-import forestry.api.arboriculture.genetics.TreeLifeStage;
 import forestry.api.core.circuits.ICircuit;
 import forestry.apiculture.features.ApicultureCrates;
 import forestry.apiculture.alveary.AlvearyBlock;
@@ -44,7 +40,6 @@ import forestry.core.platform.item.FluidContainerType;
 import forestry.core.content.resources.EnumCraftingMaterial;
 import forestry.core.content.resources.EnumElectronTube;
 import forestry.core.platform.util.ModUtil;
-import forestry.core.platform.util.SpeciesUtil;
 import forestry.core.content.energy.blocks.EngineBlockType;
 import forestry.core.content.energy.features.EnergyBlocks;
 import forestry.core.content.machines.blocks.FactoryBlockType;
@@ -132,7 +127,7 @@ public class ForestryRecipeProvider {
 
 		// Forestry recipe types
 		registerCarpenter(output);
-		registerCentrifuge(output);
+		ForestryCentrifugeRecipes.registerCentrifuge(output);
 		registerFabricator(output);
 		registerFabricatorSmelting(output);
 		registerFermenter(output);
@@ -1797,140 +1792,6 @@ public class ForestryRecipeProvider {
 			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, contained.getItem(), 9).requires(crated))
 			.build(consumer, id("carpenter", "crates", "unpack", name.getNamespace(), name.getPath()));
-	}
-
-	private static void registerCentrifuge(RecipeOutput consumer) {
-
-		ItemStack honeyDrop = CoreItems.HONEY_DROP.stack();
-		ItemStack magmaDrop = ApicultureItems.MAGMATIC_DROP.stack();
-
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.HONEY)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.9F, honeyDrop)
-			.build(consumer, id("centrifuge", "honey_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.COCOA)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.5f, new ItemStack(Items.COCOA_BEANS))
-			.build(consumer, id("centrifuge", "cocoa_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)))
-			.product(1.0f, CoreItems.REFRACTORY_WAX.stack())
-			.product(0.7f, magmaDrop)
-			.build(consumer, id("centrifuge", "simmering_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.STRINGY)))
-			.product(1.0f, ApicultureItems.PROPOLIS.stack(EnumPropolis.NORMAL, 1))
-			.product(0.4f, honeyDrop)
-			.build(consumer, id("centrifuge", "stringy_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.DRIPPING)))
-			.product(1.0f, CoreItems.HONEYDEW.stack())
-			.product(0.4f, honeyDrop)
-			.build(consumer, id("centrifuge", "dripping_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.FROZEN)))
-			.product(0.8f, CoreItems.BEESWAX.stack())
-			.product(0.7f, honeyDrop)
-			.product(0.4f, new ItemStack(Items.SNOWBALL))
-			.product(0.2f, ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.CRYSTALLINE, 1))
-			.build(consumer, id("centrifuge", "frozen_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SILKY)))
-			.product(1.0f, honeyDrop)
-			.product(0.8f, ApicultureItems.PROPOLIS.stack(EnumPropolis.SILKY, 1))
-			.build(consumer, id("centrifuge", "silky_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.PARCHED)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.9f, honeyDrop)
-			.build(consumer, id("centrifuge", "parched_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.MYSTERIOUS)))
-			.product(1.0f, ApicultureItems.PROPOLIS.stack(EnumPropolis.PULSATING, 1))
-			.product(0.4f, honeyDrop)
-			.build(consumer, id("centrifuge", "mysterious_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.POWDERY)))
-			.product(0.2f, honeyDrop)
-			.product(0.2f, CoreItems.BEESWAX.stack())
-			.product(0.9f, new ItemStack(Items.GUNPOWDER))
-			.build(consumer, id("centrifuge", "powdery_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.WHEATEN)))
-			.product(0.2f, honeyDrop)
-			.product(0.2f, CoreItems.BEESWAX.stack())
-			.product(0.8f, new ItemStack(Items.WHEAT))
-			.build(consumer, id("centrifuge", "wheaten_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.MOSSY)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.9f, honeyDrop)
-			.build(consumer, id("centrifuge", "mossy_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.KAOLIN)))
-			.product(1.0f, new ItemStack(Items.CLAY_BALL))
-			.product(0.9f, honeyDrop)
-			.build(consumer, id("centrifuge", "kaolin_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.MELLOW)))
-			.product(0.6f, CoreItems.HONEYDEW.stack())
-			.product(0.2f, CoreItems.BEESWAX.stack())
-			.product(0.3f, new ItemStack(Items.QUARTZ))
-			.build(consumer, id("centrifuge", "mellow_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.VINTAGE)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.9f, CoreItems.HONEYDEW.stack())
-			.build(consumer, id("centrifuge", "vintage_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SCULKEN)))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.product(0.9f, ApicultureItems.EXPERIENCE_DROP.stack())
-			.product(0.2F, new ItemStack(Items.SCULK))
-			.build(consumer, id("centrifuge", "sculken_comb"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(5)
-			.setInput(Ingredient.of(ApicultureItems.PROPOLIS.get(EnumPropolis.SILKY)))
-			.product(0.6f, CoreItems.CRAFTING_MATERIALS.stack(EnumCraftingMaterial.SILK_WISP, 1))
-			.product(0.1f, ApicultureItems.PROPOLIS.stack(EnumPropolis.NORMAL, 1))
-			.build(consumer, id("centrifuge", "silky_propolis"));
-
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(180)
-			.setInput(Ingredient.of(ArboricultureItems.AMBER_SAPLING_FOSSIL))
-			.product(0.25f, SpeciesUtil.TREE_TYPE.get().createStack(ForestryTreeSpecies.GINKGO, TreeLifeStage.SAPLING))
-			.product(0.8f, CoreItems.AMBER.stack())
-			.build(consumer, id("centrifuge", "amber_sapling"));
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(180)
-			.setInput(Ingredient.of(ApicultureItems.AMBER_DRONE))
-			.product(0.25f, SpeciesUtil.BEE_TYPE.get().createStack(ForestryBeeSpecies.CHRONOFUGE, BeeLifeStage.DRONE))
-			.product(0.8f, CoreItems.AMBER.stack())
-			.build(consumer, id("centrifuge", "amber_drone"));
-
-		new CentrifugeRecipeBuilder()
-			.setProcessingTime(20)
-			.setInput(Ingredient.of(Items.HONEYCOMB))
-			.product(1.0f, CoreItems.BEESWAX.stack())
-			.build(consumer, id("centrifuge", "comb_to_wax"));
 	}
 
 	private static void registerFabricator(RecipeOutput consumer) {

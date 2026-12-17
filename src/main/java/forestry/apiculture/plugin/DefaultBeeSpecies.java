@@ -848,5 +848,7 @@ public class DefaultBeeSpecies {
 			})
 			.setAuthority("TheDarkColour")
 			.setSecret(true);
+
+		ResourceBeeSpecies.register(apiculture);
 	}
 }
