@@ -12,32 +12,27 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.ArrayList;
 
 public class CentrifugeRecipeBuilder {
-	private int processingTime;
-	private Ingredient input;
-	private final ArrayList<IProduct> outputs = new ArrayList<>();
+	private final ArrayList<IProduct> products = new ArrayList<>();
+	private final Ingredient ingredient;
+	private final int processingSteps;
 
-	public CentrifugeRecipeBuilder setProcessingTime(int processingTime) {
-		this.processingTime = processingTime;
-		return this;
-	}
-
-	public CentrifugeRecipeBuilder setInput(Ingredient input) {
-		this.input = input;
-		return this;
+	public CentrifugeRecipeBuilder(Ingredient ingredient, int processingSteps) {
+		this.ingredient = ingredient;
+		this.processingSteps = processingSteps;
 	}
 
 	public CentrifugeRecipeBuilder product(float chance, ItemStack stack) {
-		this.outputs.add(new Product(stack.getItem(), stack.getCount(), stack.getComponentsPatch(), chance));
+		this.products.add(new Product(stack.getItem(), stack.getCount(), stack.getComponentsPatch(), chance));
 		return this;
 	}
 
 	public CentrifugeRecipeBuilder product(IProduct product) {
-		this.outputs.add(product);
+		this.products.add(product);
 		return this;
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		Preconditions.checkState(!this.outputs.isEmpty(), "Empty centrifuge recipes are not allowed");
-		output.accept(id, new CentrifugeRecipe(this.processingTime, this.input, this.outputs), null);
+		Preconditions.checkState(!this.products.isEmpty(), "Empty centrifuge recipes are not allowed");
+		output.accept(id, new CentrifugeRecipe(this.processingSteps, this.ingredient, this.products), null);
 	}
 }

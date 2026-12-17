@@ -26,12 +26,15 @@ public enum EnumHoneyComb implements StringRepresentable, IItemSubtype, IBlockSu
 	SPONGY(TextColor.fromRgb(0x9D8F39), TextColor.fromRgb(0xe1e351)),
 	SCULKEN(TextColor.fromRgb(0x111B21), TextColor.fromRgb(0x05625d)),
 	ROCKY(TextColor.fromRgb(0x10ddaa), TextColor.fromRgb(0x999999)),
+	SANDY(TextColor.fromRgb(0xece8b8), TextColor.fromRgb(0xe2cb9a)),
 	;
 
 	public static final EnumHoneyComb[] VALUES = values();
 
 	public final String name;
+	// outline
 	public final int primaryColor;
+	// cells
 	public final int secondaryColor;
 
 	EnumHoneyComb(TextColor primary, TextColor secondary) {
