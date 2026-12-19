@@ -12,6 +12,8 @@ import forestry.mail.features.MailBlocks;
 import forestry.mail.features.MailItems;
 import forestry.mail.letters.LetterItem;
 
+import static forestry.core.platform.tab.ForestryCreativeTabs.tabKey;
+
 /**
  * The mail creative tab. Ordering keys are built from tab ids rather than tab objects so
  * this module does not depend on the others' holder classes.
@@ -23,7 +25,15 @@ public class MailCreativeTab {
 	public static final FeatureCreativeTab MAIL = REGISTRY.creativeTab("mail", tab -> {
 		tab.icon(() -> MailBlocks.BASE.stack(MailBlockType.MAILBOX));
 		tab.displayItems(MailCreativeTab::addMailItems);
-		tab.withTabsBefore(ForestryCreativeTabs.tabKey("storage"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"),
+			tabKey("apiculture"),
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"));
+		tab.withTabsAfter(
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 
 	static void addMailItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {

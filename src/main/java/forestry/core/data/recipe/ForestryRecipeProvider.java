@@ -1,5 +1,6 @@
 package forestry.core.data.recipe;
 
+import forestry.Forestry;
 import forestry.api.ForestryTags;
 import forestry.api.IForestryApi;
 import forestry.api.apiculture.ForestryBeeSpecies;
@@ -43,6 +44,7 @@ import forestry.core.platform.fluids.ForestryFluids;
 import forestry.core.platform.item.FluidContainerType;
 import forestry.core.content.resources.EnumCraftingMaterial;
 import forestry.core.content.resources.EnumElectronTube;
+import forestry.core.platform.item.FluidHandlerItemForestry;
 import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.SpeciesUtil;
 import forestry.core.content.energy.blocks.EngineBlockType;
@@ -59,6 +61,7 @@ import forestry.core.content.worktable.features.WorktableBlocks;
 import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.Util;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -74,6 +77,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -84,6 +88,7 @@ import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -108,11 +113,13 @@ public class ForestryRecipeProvider {
 	}
 
 	public static ItemStack getContainer(FluidContainerType type, Fluid fluid) {
+		//Forestry.LOGGER.info("Making bog recipe!");
 		ItemStack container = FluidsItems.CONTAINERS.stack(type);
-		return FluidUtil.getFluidHandler(container).map(handler -> {
-			handler.fill(new FluidStack(fluid, Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE);
-			return container;
-		}).orElse(ItemStack.EMPTY);
+		IFluidHandlerItem fluidHandler = new FluidHandlerItemForestry(container, type);
+		if (fluidHandler.fill(new FluidStack(fluid, FluidType.BUCKET_VOLUME), IFluidHandler.FluidAction.EXECUTE) == FluidType.BUCKET_VOLUME) {
+			return fluidHandler.getContainer();
+		}
+		return container;
 	}
 
 	public static void addRecipes(RecipeOutput output, MKRecipeProvider recipes) {
@@ -1096,6 +1103,15 @@ public class ForestryRecipeProvider {
 			recipe.pattern("YXY");
 			recipe.pattern("#Y#");
 		});
+
+		recipes.shapedCrafting("bog_earth_mud_" + name, RecipeCategory.BUILDING_BLOCKS, CoreBlocks.BOG_EARTH, (int)(amount * 1.5), recipe -> {
+			recipe.define('#', Blocks.DIRT);
+			recipe.define('X', DataComponentIngredient.of(true, container));
+			recipe.define('Y', Blocks.MUD);
+			recipe.pattern("#Y#");
+			recipe.pattern("YXY");
+			recipe.pattern("#Y#");
+		});
 	}
 
 	private static void gear(MKRecipeProvider recipes, ItemLike gear, TagKey<Item> ingot) {
@@ -1380,7 +1396,7 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 8)
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 12)
 				.pattern("#X#")
 				.pattern("XYX")
 				.pattern("#X#")
@@ -1388,6 +1404,17 @@ public class ForestryRecipeProvider {
 				.define('X', Tags.Items.SANDS)
 				.define('Y', CoreItems.MULCH))
 			.build(consumer, id("carpenter", "bog_earth"));
+		new CarpenterRecipeBuilder()
+			.setLiquid(new FluidStack(Fluids.WATER, 1000))
+			.setBox(Ingredient.EMPTY)
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 16)
+				.pattern("#X#")
+				.pattern("XYX")
+				.pattern("#X#")
+				.define('#', Items.DIRT)
+				.define('X', Items.MUD)
+				.define('Y', CoreItems.MULCH))
+			.build(consumer, id("carpenter", "bog_earth_mud"));
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(75)
 			.setLiquid(new FluidStack(Fluids.WATER, 5000))
@@ -2305,6 +2332,11 @@ public class ForestryRecipeProvider {
 			.setProduct(new ItemStack(Items.PODZOL))
 			.setTimePerItem(5000)
 			.build(consumer, id("moistener", "podzol"));
+		new MoistenerRecipeBuilder()
+			.setResource(Ingredient.of(Items.DIRT))
+			.setProduct(new ItemStack(Items.MUD))
+			.setTimePerItem(1000)
+			.build(consumer, id("moistener", "mud"));
 	}
 
 	private static void registerSqueezerContainer(RecipeOutput consumer) {

@@ -1,0 +1,11 @@
+{
+  "type": "forestry:moistener",
+  "ingredient": {
+    "item": "minecraft:dirt"
+  },
+  "processing_time": 1000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:mud"
+  }
+}
