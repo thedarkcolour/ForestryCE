@@ -55,12 +55,12 @@ public class HiveFrameItem extends ItemForestry implements IHiveFrame {
 
 		@Override
 		public float modifyProductionSpeed(IGenome genome, float currentSpeed) {
-			return currentSpeed < 10f ? currentSpeed * production : 1f;
+			return currentSpeed < 10f ? currentSpeed * production : currentSpeed;
 		}
 
 		@Override
 		public float modifyGeneticDecay(IGenome genome, float currentDecay) {
-			return this.geneticDecay;
+			return currentDecay * this.geneticDecay;
 		}
 
 		public void addInformation(List<Component> tooltip) {

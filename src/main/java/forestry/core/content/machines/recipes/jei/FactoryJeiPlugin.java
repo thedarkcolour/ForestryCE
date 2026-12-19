@@ -131,6 +131,8 @@ public class FactoryJeiPlugin implements IModPlugin {
 		registry.addRecipeClickArea(MoistenerScreen.class, 123, 35, 19, 21, ForestryRecipeType.MOISTENER);
 
 		registry.addRecipeClickArea(SmelterScreen.class, 95, 57, 16, 16, ForestryRecipeType.SMELTER);
+		registry.addRecipeClickArea(SmelterScreen.class, 80, 40, 11, 15, ForestryRecipeType.SMELTER);
+		registry.addRecipeClickArea(SmelterScreen.class, 115, 40, 16, 15, ForestryRecipeType.SMELTER);
 
 		registry.addRecipeClickArea(SqueezerScreen.class, 76, 41, 43, 16, ForestryRecipeType.SQUEEZER);
 
