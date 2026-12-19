@@ -1,3 +1,6 @@
+## Forestry 3.0.0-alpha11
+- Fix Worktable being unable to craft most recipes
+
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block
 - Removed `id` fields from all recipe types

@@ -117,25 +117,34 @@ public class RecipeUtils {
 		return null;
 	}
 
+	// returns the in-stock substitute of a given ingredient in the displayed crafting matrix
 	private static ItemStack getCraftingEquivalent(List<ItemStack> stockCopy, WorktableCraftingContainer originalMatrix, int slot, Level level, CraftingRecipe recipe, ItemStack expectedOutput) {
 		ItemStack originalStack = originalMatrix.getItem(slot);
-		CraftingInput input = originalMatrix.asCraftInput();
 
 		for (ItemStack stockStack : stockCopy) {
 			if (!stockStack.isEmpty()) {
-				ItemStack singleStockStack = stockStack.copy();
-				singleStockStack.setCount(1);
+				// swap in the current stock item and check if the grid would still pass with that stock item swapped in
+				ItemStack singleStockStack = stockStack.copyWithCount(1);
 				originalMatrix.setItem(slot, singleStockStack);
+				// moved INSIDE the loop, otherwise the recipe.matches test would check the old grid without the swapped
+				// stock stack, causing the method to return stock items that didn't actually satisfy the recipe
+				CraftingInput input = originalMatrix.asCraftInput();
 
 				if (recipe.matches(input, level)) {
 					ItemStack output = recipe.assemble(input, level.registryAccess());
+
+					// check output has not changed (can change in case of special crafting recipes like fireworks)
 					if (ItemStack.matches(output, expectedOutput)) {
+						// revert changes to the matrix
 						originalMatrix.setItem(slot, originalStack);
+						// subtract 1 from the stock copy's running count so the final grid doesn't use more of this
+						// item than is in stock
 						return stockStack.split(1);
 					}
 				}
 			}
 		}
+		// revert changes to the matrix
 		originalMatrix.setItem(slot, originalStack);
 		return ItemStack.EMPTY;
 	}
