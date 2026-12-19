@@ -60,7 +60,7 @@ public class HiveFrameItem extends ItemForestry implements IHiveFrame {
 
 		@Override
 		public float modifyGeneticDecay(IGenome genome, float currentDecay) {
-			return this.geneticDecay;
+			return currentDecay * this.geneticDecay;
 		}
 
 		public void addInformation(List<Component> tooltip) {
