@@ -1,5 +1,6 @@
 package forestry.core.data.builder;
 
+import com.google.common.base.Preconditions;
 import forestry.api.core.FluidProduct;
 import forestry.api.core.IFluidProduct;
 import forestry.core.content.machines.recipes.SqueezerRecipe;
@@ -12,8 +13,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 
 public class SqueezerRecipeBuilder {
-	private int processingTime;
-	private List<Ingredient> resources;
+	private int processingTime = -1;
+	private List<Ingredient> resources = List.of();
 	private IFluidProduct fluidOutput;
 	private ItemStack remnants = ItemStack.EMPTY;
 	private float remnantsChance;
@@ -33,7 +34,9 @@ public class SqueezerRecipeBuilder {
 		return this;
 	}
 
-	/** Sets a custom fluid product output, e.g. an addon's dynamic tag/random/chance product. */
+	/**
+	 * Sets a custom fluid product output, e.g. an addon's dynamic tag/random/chance product.
+	 */
 	public SqueezerRecipeBuilder setFluidOutput(IFluidProduct fluidOutput) {
 		this.fluidOutput = fluidOutput;
 		return this;
@@ -50,6 +53,8 @@ public class SqueezerRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new SqueezerRecipe(id, this.processingTime, this.resources, this.fluidOutput, this.remnants, this.remnantsChance), null);
+		Preconditions.checkArgument(this.processingTime > -1);
+		Preconditions.checkArgument(!this.resources.isEmpty());
+		output.accept(id, new SqueezerRecipe(this.processingTime, this.resources, this.fluidOutput, this.remnants, this.remnantsChance), null);
 	}
 }

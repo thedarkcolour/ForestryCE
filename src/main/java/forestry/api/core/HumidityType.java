@@ -1,23 +1,31 @@
 package forestry.api.core;
 
+import com.mojang.serialization.Codec;
 import forestry.api.ForestryTags;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.biome.Biome;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Many things Forestry use temperature and humidity of a biome to determine whether they can or how they can work or spawn at a given location.
  * <p>
  * This enum concerns humidity.
  */
-public enum HumidityType {
+public enum HumidityType implements StringRepresentable {
 	ARID(ForestryTags.Biomes.ARID_HUMIDITY, 0xaad0db),
 	NORMAL(ForestryTags.Biomes.NORMAL_HUMIDITY, 0x4b7bff),
 	DAMP(ForestryTags.Biomes.DAMP_HUMIDITY, 0x6e56b3);
 
 	public static final List<HumidityType> VALUES = List.of(values());
+	public static final StreamCodec<FriendlyByteBuf, HumidityType> STREAM_CODEC = NeoForgeStreamCodecs.enumCodec(HumidityType.class);
+	public static final Codec<HumidityType> CODEC = StringRepresentable.fromEnum(HumidityType::values);
 
 	public final TagKey<Biome> tag;
 	public final int color;
@@ -81,5 +89,10 @@ public enum HumidityType {
 		} else {
 			return ARID;
 		}
+	}
+
+	@Override
+	public String getSerializedName() {
+		return name().toLowerCase(Locale.ROOT);
 	}
 }

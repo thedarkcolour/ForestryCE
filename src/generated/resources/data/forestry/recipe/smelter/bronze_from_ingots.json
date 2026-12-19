@@ -1,7 +1,6 @@
 {
   "type": "forestry:smelter",
-  "id": "forestry:smelter/bronze_from_ingots",
-  "inputs": [
+  "ingredients": [
     {
       "count": 3,
       "ingredient": {
@@ -15,11 +14,9 @@
       }
     }
   ],
-  "output": {
+  "processing_steps": 40,
+  "result": {
     "count": 4,
-    "ingredient": {
-      "tag": "c:ingots/bronze"
-    }
-  },
-  "processingTime": 40
+    "tag": "c:ingots/bronze"
+  }
 }

@@ -1,14 +1,13 @@
 {
   "type": "forestry:squeezer_container",
-  "container": {
+  "empty_container": {
     "count": 1,
     "id": "forestry:refractory_capsule"
   },
-  "id": "forestry:squeezer/container/refractory",
+  "processing_steps": 10,
   "remnants": {
     "count": 1,
     "id": "forestry:refractory_wax"
   },
-  "remnantsChance": 0.1,
-  "time": 10
+  "remnants_chance": 0.1
 }

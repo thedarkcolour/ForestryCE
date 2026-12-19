@@ -111,7 +111,7 @@ public class MutationRecipeBuilder {
 		return this;
 	}
 
-	public MutationRecipe build(ResourceLocation id) {
-		return new MutationRecipe(this.speciesTypeId, id, this.firstParentId, this.secondParentId, this.resultId, this.chance, List.copyOf(this.conditions), Map.copyOf(this.resultAlleles));
+	public MutationRecipe build() {
+		return new MutationRecipe(this.speciesTypeId, this.firstParentId, this.secondParentId, this.resultId, this.chance, List.copyOf(this.conditions), Map.copyOf(this.resultAlleles));
 	}
 }

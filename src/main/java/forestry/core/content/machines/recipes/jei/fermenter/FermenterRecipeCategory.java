@@ -3,9 +3,7 @@ package forestry.core.content.machines.recipes.jei.fermenter;
 import forestry.api.ForestryConstants;
 import forestry.api.core.machines.IFermenterRecipe;
 import forestry.api.core.machines.IVariableFermentable;
-import forestry.api.core.machines.fuels.FermenterFuel;
-import forestry.api.core.machines.fuels.FuelManager;
-import forestry.core.content.machines.blocks.BlockTypeFactoryPlain;
+import forestry.core.content.machines.blocks.FactoryBlockType;
 import forestry.core.content.machines.features.FactoryBlocks;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.recipes.jei.ForestryRecipeCategory;
@@ -21,14 +19,16 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
+import forestry.api.ForestryDataMaps;
+import forestry.core.platform.recipes.jei.JeiDataMaps;
 
 public class FermenterRecipeCategory extends ForestryRecipeCategory<IFermenterRecipe> {
 	private static final ResourceLocation TEXTURE = ForestryConstants.forestry(Constants.TEXTURE_PATH_GUI + "/fermenter.png");
@@ -46,7 +46,7 @@ public class FermenterRecipeCategory extends ForestryRecipeCategory<IFermenterRe
 		IDrawableStatic progressBarDrawable1 = guiHelper.createDrawable(TEXTURE, 176, 78, 4, 18);
 		this.progressBar1 = guiHelper.createAnimatedDrawable(progressBarDrawable1, 80, IDrawableAnimated.StartDirection.BOTTOM, false);
 		this.tankOverlay = guiHelper.createDrawable(TEXTURE, 192, 0, 16, 58);
-		ItemStack fermenter = new ItemStack(FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.FERMENTER).block());
+		ItemStack fermenter = new ItemStack(FactoryBlocks.PLAIN.get(FactoryBlockType.FERMENTER).block());
 		this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, fermenter);
 	}
 
@@ -63,29 +63,29 @@ public class FermenterRecipeCategory extends ForestryRecipeCategory<IFermenterRe
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, IFermenterRecipe recipe, IFocusGroup focuses) {
 		IRecipeSlotBuilder ingredientInputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 51, 5)
-			.addIngredients(recipe.getInputItem());
+			.addIngredients(recipe.ingredient());
 
-		Collection<FermenterFuel> fuels = FuelManager.fermenterFuel.values();
-		List<ItemStack> fuelInputs = fuels.stream().map(FermenterFuel::item).toList();
 		builder.addSlot(RecipeIngredientRole.INPUT, 41, 39)
-			.addItemStacks(fuelInputs);
+			.addItemStacks(JeiDataMaps.stacks(ForestryDataMaps.FERMENTER_FUELS));
 
-		FluidStack fluidInput = recipe.getInputFluid().copy();
-		fluidInput.setAmount(recipe.getFermentationValue());
+		// the fermenter drains one unit of fluid per unit of fermentation, not the ingredient amount
+		List<FluidStack> fluidInputs = Arrays.stream(recipe.fluidIngredient().getFluids())
+			.map(fluid -> fluid.copyWithAmount(recipe.fermentationValue()))
+			.toList();
 		builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
 			.setFluidRenderer(3000, false, 16, 58)
 			.setOverlay(this.tankOverlay, 0, 0)
-			.addFluidStack(fluidInput.getFluid(), fluidInput.getAmount());
+			.addIngredients(NeoForgeTypes.FLUID_STACK, fluidInputs);
 
-		final int baseAmount = Math.round(recipe.getFermentationValue() * recipe.getModifier());
+		final int baseAmount = Math.round(recipe.fermentationValue() * recipe.resultAmountMultiplier());
 		List<FluidStack> outputs =
-			Arrays.stream(recipe.getInputItem().getItems())
+			Arrays.stream(recipe.ingredient().getItems())
 				.map(fermentable -> {
 					int amount = baseAmount;
 					if (fermentable.getItem() instanceof IVariableFermentable variableFermentable) {
 						amount *= variableFermentable.getFermentationModifier(fermentable);
 					}
-					return new FluidStack(recipe.getOutput(), amount);
+					return new FluidStack(recipe.resultFluid(), amount);
 				})
 				.toList();
 

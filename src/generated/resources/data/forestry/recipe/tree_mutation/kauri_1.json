@@ -14,7 +14,6 @@
     }
   ],
   "first": "forestry:macrocarpa",
-  "id": "forestry:tree_mutation/kauri_1",
   "result": "forestry:kauri",
   "second": "forestry:pine"
 }

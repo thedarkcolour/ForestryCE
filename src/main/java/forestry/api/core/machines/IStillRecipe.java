@@ -1,22 +1,23 @@
 package forestry.api.core.machines;
 
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public interface IStillRecipe extends IForestryRecipe {
 	/**
-	 * @return Amount of work cycles required to run through the conversion once.
+	 * @return Recipe duration in steps. (1 step = 5 ticks, see PoweredBlockEntity#TICKS_PER_STEP)
 	 */
-	int getCyclesPerUnit();
+	int processingSteps();
 
 	/**
-	 * @return FluidStack representing the input liquid.
+	 * @return The input fluid(s).
 	 */
-	FluidStack getInput();
+	SizedFluidIngredient fluidIngredient();
 
 	/**
-	 * @return FluidStack representing the output liquid.
+	 * @return The output fluid.
 	 */
-	FluidStack getOutput();
+	FluidStack resultFluid();
 
 	boolean matches(FluidStack input);
 }

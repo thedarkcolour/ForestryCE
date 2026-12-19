@@ -1,12 +1,14 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/woven_silk",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 500,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 10,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "X": {
@@ -21,6 +23,5 @@
       "count": 1,
       "id": "forestry:woven_silk"
     }
-  },
-  "time": 10
+  }
 }

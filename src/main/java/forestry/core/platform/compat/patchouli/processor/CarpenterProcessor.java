@@ -9,6 +9,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
@@ -41,9 +45,12 @@ public class CarpenterProcessor implements IComponentProcessor {
 		if (key.equals("output")) {
 			return IVariable.from(this.recipe.getResultItem(registries), registries);
 		} else if (key.equals("fluid")) {
-			return IVariable.wrap(ModUtil.getRegistryName(this.recipe.getInputFluid().getFluid()).toString(), registries);
+			// a book page shows one fluid, so a tag ingredient shows its first match
+			FluidStack[] fluids = this.recipe.fluidIngredient().map(SizedFluidIngredient::getFluids).orElse(new FluidStack[0]);
+			Fluid fluid = fluids.length == 0 ? Fluids.EMPTY : fluids[0].getFluid();
+			return IVariable.wrap(ModUtil.getRegistryName(fluid).toString(), registries);
 		} else if (key.equals("fluidAmount")) {
-			return IVariable.wrap(this.recipe.getInputFluid().getAmount(), registries);
+			return IVariable.wrap(this.recipe.fluidIngredient().map(SizedFluidIngredient::amount).orElse(0), registries);
 		} else if (key.startsWith("ingredient")) {
 			int index = Integer.parseInt(key.substring("ingredient".length()));
 			if (index < 1 || index > 9) {
@@ -52,7 +59,7 @@ public class CarpenterProcessor implements IComponentProcessor {
 
 			Ingredient ingredient;
 			try {
-				ingredient = this.recipe.getCraftingGridRecipe().getIngredients().get(index - 1);
+				ingredient = this.recipe.recipe().getIngredients().get(index - 1);
 			} catch (Exception e) {
 				ingredient = Ingredient.EMPTY;
 			}

@@ -8,12 +8,13 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class CarpenterRecipeBuilder {
 	private static final Criterion<ImpossibleTrigger.TriggerInstance> IMPOSSIBLE = new Criterion<>(CriteriaTriggers.IMPOSSIBLE, new ImpossibleTrigger.TriggerInstance());
@@ -23,8 +24,6 @@ public class CarpenterRecipeBuilder {
 	private FluidStack liquid;
 	private Ingredient box;
 	private CraftingRecipe recipe;
-	@Nullable
-	private ItemStack result;
 
 	public CarpenterRecipeBuilder setPackagingTime(int packagingTime) {
 		this.packagingTime = packagingTime;
@@ -55,18 +54,7 @@ public class CarpenterRecipeBuilder {
 		return this;
 	}
 
-	/**
-	 * In case the recipe should create an item stack, and not a basic item without NBT
-	 *
-	 * @param result The result to override {@link #recipe(ShapedRecipeBuilder)}
-	 * @return This builder for chaining
-	 */
-	public CarpenterRecipeBuilder override(ItemStack result) {
-		this.result = result;
-		return this;
-	}
-
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new CarpenterRecipe(id, this.packagingTime, this.liquid == null ? FluidStack.EMPTY : this.liquid, this.box, this.recipe, this.result), null);
+		output.accept(id, new CarpenterRecipe(this.packagingTime, Optional.ofNullable(this.liquid).map(SizedFluidIngredient::of), this.box, this.recipe), null);
 	}
 }

@@ -1,11 +1,13 @@
 {
   "type": "forestry:fabricator",
-  "id": "forestry:metal_plating/red_metal_plating",
-  "molten": {
+  "fluid_ingredient": {
     "amount": 50,
-    "id": "forestry:wax"
+    "ingredient": {
+      "fluid": "forestry:wax"
+    }
   },
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
       "#": {

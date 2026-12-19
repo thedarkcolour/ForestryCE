@@ -1,13 +1,14 @@
 {
   "type": "forestry:still",
-  "id": "forestry:still/ethanol",
-  "input": {
+  "fluid_ingredient": {
     "amount": 10,
-    "id": "forestry:biomass"
+    "ingredient": {
+      "fluid": "forestry:biomass"
+    }
   },
-  "output": {
+  "processing_steps": 100,
+  "result_fluid": {
     "amount": 3,
     "id": "forestry:ethanol"
-  },
-  "time": 100
+  }
 }

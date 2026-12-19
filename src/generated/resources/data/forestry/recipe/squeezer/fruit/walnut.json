@@ -1,21 +1,20 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.05,
-  "id": "forestry:squeezer/fruit/walnut",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 50,
       "id": "forestry:seed_oil"
     }
   },
-  "remnant": {
-    "count": 1,
-    "id": "forestry:mulch"
-  },
-  "resources": [
+  "ingredients": [
     {
       "tag": "c:fruits/walnut"
     }
   ],
-  "time": 60
+  "processing_steps": 60,
+  "remnants": {
+    "count": 1,
+    "id": "forestry:mulch"
+  },
+  "remnants_chance": 0.05
 }

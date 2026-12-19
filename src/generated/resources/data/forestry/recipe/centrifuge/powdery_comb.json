@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/powdery_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:powdery_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 0.2,
@@ -17,6 +17,5 @@
       "chance": 0.9,
       "item": "minecraft:gunpowder"
     }
-  ],
-  "time": 20
+  ]
 }

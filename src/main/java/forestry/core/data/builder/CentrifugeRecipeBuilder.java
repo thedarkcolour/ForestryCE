@@ -31,7 +31,6 @@ public class CentrifugeRecipeBuilder {
 		return this;
 	}
 
-	/** Adds an arbitrary {@link IProduct}, e.g. a dynamic product that resolves at runtime. */
 	public CentrifugeRecipeBuilder product(IProduct product) {
 		this.outputs.add(product);
 		return this;
@@ -39,6 +38,6 @@ public class CentrifugeRecipeBuilder {
 
 	public void build(RecipeOutput output, ResourceLocation id) {
 		Preconditions.checkState(!this.outputs.isEmpty(), "Empty centrifuge recipes are not allowed");
-		output.accept(id, new CentrifugeRecipe(id, this.processingTime, this.input, this.outputs), null);
+		output.accept(id, new CentrifugeRecipe(this.processingTime, this.input, this.outputs), null);
 	}
 }

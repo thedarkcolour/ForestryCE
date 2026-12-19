@@ -1,18 +1,12 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.2,
-  "id": "forestry:squeezer/mulch",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 200,
       "id": "forestry:fruit_juice"
     }
   },
-  "remnant": {
-    "count": 1,
-    "id": "forestry:mulch"
-  },
-  "resources": [
+  "ingredients": [
     [
       {
         "item": "minecraft:apple"
@@ -22,5 +16,10 @@
       }
     ]
   ],
-  "time": 10
+  "processing_steps": 10,
+  "remnants": {
+    "count": 1,
+    "id": "forestry:mulch"
+  },
+  "remnants_chance": 0.2
 }

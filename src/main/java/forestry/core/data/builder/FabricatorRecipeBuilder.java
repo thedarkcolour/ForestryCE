@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public class FabricatorRecipeBuilder {
 	private static final Criterion<ImpossibleTrigger.TriggerInstance> IMPOSSIBLE = new Criterion<>(CriteriaTriggers.IMPOSSIBLE, new ImpossibleTrigger.TriggerInstance());
@@ -36,6 +37,6 @@ public class FabricatorRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new FabricatorRecipe(id, this.plan, this.molten, this.recipe), null);
+		output.accept(id, new FabricatorRecipe(this.plan, SizedFluidIngredient.of(this.molten), this.recipe), null);
 	}
 }

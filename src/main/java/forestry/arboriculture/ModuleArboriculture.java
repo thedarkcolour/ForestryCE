@@ -17,7 +17,7 @@ import forestry.api.modules.ForestryModule;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.api.modules.IPacketRegistry;
 import forestry.arboriculture.client.ArboricultureClientHandler;
-import forestry.arboriculture.commands.CommandTree;
+import forestry.arboriculture.commands.TreeCommand;
 import forestry.arboriculture.features.ArboricultureBlocks;
 import forestry.arboriculture.features.ArboricultureEntities;
 import forestry.arboriculture.features.ArboricultureItems;
@@ -60,7 +60,6 @@ import forestry.arboriculture.client.TreeClientManager;
 import java.util.HashMap;
 import java.util.Map;
 import forestry.arboriculture.wood.ForestryWoodType;
-import forestry.arboriculture.trees.TreeUtil;
 
 @ForestryModule
 public class ModuleArboriculture extends BlankForestryModule {
@@ -87,9 +86,11 @@ public class ModuleArboriculture extends BlankForestryModule {
 	}
 
 	@Override
-	public void syncDatapack(OnDatapackSyncEvent event) {
-		TreeSpeciesSyncPacket treePacket = new TreeSpeciesSyncPacket(TreeSpeciesManager.INSTANCE.getDefinitions());
-		event.getRelevantPlayers().forEach(player -> NetworkUtil.sendToPlayer(treePacket, player));
+	public void sendDatapackData(OnDatapackSyncEvent event) {
+		TreeSpeciesSyncPacket treeSpecies = new TreeSpeciesSyncPacket(TreeSpeciesManager.INSTANCE.getDefinitions());
+
+		// send tree species to clients (the only data-driven part of trees are the species, not fruit or effects)
+		event.getRelevantPlayers().forEach(player -> NetworkUtil.sendToPlayer(treeSpecies, player));
 	}
 
 	@Override
@@ -133,7 +134,7 @@ public class ModuleArboriculture extends BlankForestryModule {
 
 	@Override
 	public void addToRootCommand(LiteralArgumentBuilder<CommandSourceStack> command) {
-		command.then(CommandTree.register());
+		command.then(TreeCommand.register());
 	}
 
 	private static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -168,7 +169,7 @@ public class ModuleArboriculture extends BlankForestryModule {
 	}
 
 	@Override
-	public void installClientManagers(IClientRegistration registration) {
+	public void applyClientPluginRegistration(IClientRegistration registration) {
 		ClientRegistration impl = (ClientRegistration) registration;
 
 		// id-keyed: resolving a species happens at render time by id, so the (datapack-driven) species list is not

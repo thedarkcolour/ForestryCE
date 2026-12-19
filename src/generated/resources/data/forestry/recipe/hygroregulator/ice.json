@@ -1,11 +1,12 @@
 {
   "type": "forestry:hygroregulator",
   "humidity_steps": 2,
-  "id": "forestry:hygroregulator/ice",
-  "liquid": {
+  "input_fluid": {
     "amount": 1,
-    "id": "forestry:crushed_ice"
+    "ingredient": {
+      "fluid": "forestry:crushed_ice"
+    }
   },
-  "temperature_steps": -2,
-  "time": 10
+  "retain_time": 10,
+  "temperature_steps": -2
 }

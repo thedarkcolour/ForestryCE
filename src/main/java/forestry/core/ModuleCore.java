@@ -61,6 +61,8 @@ import forestry.core.platform.PickupHandlerCore;
 
 @ForestryModule
 public class ModuleCore extends BlankForestryModule {
+	private static volatile boolean apiInitialized = false;
+
 	@Override
 	public ResourceLocation getId() {
 		return ForestryModuleIds.CORE;
@@ -100,6 +102,7 @@ public class ModuleCore extends BlankForestryModule {
 		event.register(ForestryRegistries.POSTAL_CARRIER);
 		event.register(ForestryRegistries.SPECIES_TYPE);
 		event.register(ForestryRegistries.BEE_EFFECT_TYPE);
+		event.register(ForestryRegistries.BEE_JUBILANCE_TYPE);
 		event.register(ForestryRegistries.MUTATION_CONDITION_TYPE);
 		event.register(ForestryRegistries.PRODUCT_TYPE);
 		event.register(ForestryRegistries.FLUID_PRODUCT_TYPE);
@@ -112,9 +115,7 @@ public class ModuleCore extends BlankForestryModule {
 		ensureApiInitialized();
 	}
 
-	private static volatile boolean apiInitialized = false;
-
-	/**
+	/** todo remove
 	 * Idempotent bootstrap of Forestry's runtime API. Some client-side events
 	 * (e.g. ModelEvent.RegisterGeometryLoaders) fire before FMLCommonSetupEvent
 	 * is processed and need TreeManager / BeeManager / etc. already wired up.
@@ -124,7 +125,6 @@ public class ModuleCore extends BlankForestryModule {
 		if (apiInitialized) {
 			return;
 		}
-		PluginManager.registerCircuits();
 		postItemRegistry();
 		((ForestryModuleManager) IForestryApi.INSTANCE.getModuleManager()).setupApi();
 		apiInitialized = true;
@@ -149,15 +149,11 @@ public class ModuleCore extends BlankForestryModule {
 	}
 
 	private static void postItemRegistry() {
-		PluginManager.registerGenetics();
-
 		// Modules load in dependency order (see ForestryModuleManager). A module that supplies one of
 		// the api managers installs it here, over the no-op base put there at construction.
 		for (IForestryModule module : IForestryApi.INSTANCE.getModuleManager().getLoadedModules()) {
-			module.installManagers();
+			module.applyPluginRegistration();
 		}
-
-		PluginManager.registerPollen();
 	}
 
 	private static void onItemPickup(ItemEntityPickupEvent.Post event) {
@@ -214,26 +210,19 @@ public class ModuleCore extends BlankForestryModule {
 		});
 	}
 
-	/**
-	 * Sends core's taxa to the client on login/reload, then lets each module send its own definitions, before tags
-	 * and recipes sync (per {@code OnDatapackSyncEvent}'s contract). The client has no datapack access, so these
-	 * packets are its only source for the reloadable genetics data, and each species packet's {@code handle}
-	 * rebuilds the client-side species (and, in order, mutation) index from them.
-	 * <p>
-	 * Taxa go first because species projection resolves each species' genus against them. The modules then run in
-	 * load order, which is the order their data depends on - the same guarantee {@link #onAddReloadListeners}
-	 * rests on.
-	 */
 	private static void onDatapackSync(OnDatapackSyncEvent event) {
-		TaxonSyncPacket taxonPacket = new TaxonSyncPacket(TaxonManager.INSTANCE.getDefinitions());
-		FlowerTypeSyncPacket flowerTypePacket = new FlowerTypeSyncPacket(FlowerTypeManager.INSTANCE.getDefinitions());
+		TaxonSyncPacket taxa = new TaxonSyncPacket(TaxonManager.INSTANCE.getDefinitions());
+		FlowerTypeSyncPacket flowerTypes = new FlowerTypeSyncPacket(FlowerTypeManager.INSTANCE.getDefinitions());
+
+		// send taxa and flower type datapack data to each client, before species
 		event.getRelevantPlayers().forEach(player -> {
-			NetworkUtil.sendToPlayer(taxonPacket, player);
-			NetworkUtil.sendToPlayer(flowerTypePacket, player);
+			NetworkUtil.sendToPlayer(taxa, player);
+			NetworkUtil.sendToPlayer(flowerTypes, player);
 		});
 
+		// send necessary data from each module (currently, this is where each module sends its respective bee/tree/butterfly species)
 		for (IForestryModule module : IForestryApi.INSTANCE.getModuleManager().getLoadedModules()) {
-			module.syncDatapack(event);
+			module.sendDatapackData(event);
 		}
 	}
 
@@ -251,6 +240,13 @@ public class ModuleCore extends BlankForestryModule {
 		}
 
 		event.getDispatcher().register(forestryCommand);
+	}
+
+	@Override
+	public void applyPluginRegistration() {
+		PluginManager.registerCircuits();
+		PluginManager.registerGenetics();
+		PluginManager.registerPollen();
 	}
 
 	@Override

@@ -9,31 +9,22 @@ import java.util.List;
 
 public interface ICentrifugeRecipe extends IForestryRecipe {
 	/**
-	 * The item for this recipe to match against.
+	 * @return The item for this recipe to match against.
 	 **/
-	Ingredient getInput();
+	Ingredient ingredient();
 
 	/**
-	 * The time it takes to process one item. Default is 20.
+	 * @return Recipe duration in steps. (1 step = 5 ticks, see PoweredBlockEntity#TICKS_PER_STEP)
 	 **/
-	int getProcessingTime();
+	int processingSteps();
 
 	/**
-	 * Returns the randomized products from processing one input item.
+	 * @return A list of all possible products and their estimated probabilities (0.0 to 1.0] for use in recipe viewers.
 	 **/
-	List<ItemStack> getProducts(RandomSource random, double outputMult);
+	List<IProduct> products();
 
 	/**
-	 * @deprecated Use {@link #getProducts(RandomSource, double)}
-	 */
-	@Deprecated
-	default List<ItemStack> getProducts(RandomSource random) {
-		return getProducts(random, 1.0);
-	}
-
-	/**
-	 * Returns a list of all possible products and their estimated probabilities (0.0 to 1.0],
-	 * to help mods that display recipes
+	 * @return A new list of result item stacks from processing one input item based on {@link #products()}.
 	 **/
-	List<IProduct> getAllProducts();
+	List<ItemStack> resolveResults(RandomSource random, double outputMultiplier);
 }

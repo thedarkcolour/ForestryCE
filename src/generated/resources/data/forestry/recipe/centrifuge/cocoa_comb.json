@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/cocoa_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:cocoa_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 1.0,
@@ -13,6 +13,5 @@
       "chance": 0.5,
       "item": "minecraft:cocoa_beans"
     }
-  ],
-  "time": 20
+  ]
 }

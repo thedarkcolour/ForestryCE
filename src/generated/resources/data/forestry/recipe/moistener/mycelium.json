@@ -1,12 +1,11 @@
 {
   "type": "forestry:moistener",
-  "id": "forestry:moistener/mycelium",
-  "product": {
-    "count": 1,
-    "id": "minecraft:mycelium"
-  },
-  "resource": {
+  "ingredient": {
     "item": "minecraft:wheat_seeds"
   },
-  "time": 5000
+  "processing_time": 5000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:mycelium"
+  }
 }

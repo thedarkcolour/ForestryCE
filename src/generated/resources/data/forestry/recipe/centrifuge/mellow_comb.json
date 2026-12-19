@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/mellow_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:mellow_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 0.6,
@@ -17,6 +17,5 @@
       "chance": 0.3,
       "item": "minecraft:quartz"
     }
-  ],
-  "time": 20
+  ]
 }

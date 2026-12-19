@@ -1,12 +1,11 @@
 {
   "type": "forestry:fabricator_smelting",
-  "id": "forestry:fabricator/smelting/wax",
-  "melting": 200,
-  "product": {
+  "ingredient": {
+    "item": "forestry:beeswax"
+  },
+  "melting_point": 200,
+  "result_fluid": {
     "amount": 100,
     "id": "forestry:wax"
-  },
-  "resource": {
-    "item": "forestry:beeswax"
   }
 }

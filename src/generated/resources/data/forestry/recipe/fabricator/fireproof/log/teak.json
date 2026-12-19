@@ -1,11 +1,13 @@
 {
   "type": "forestry:fabricator",
-  "id": "forestry:fabricator/fireproof/log/teak",
-  "molten": {
+  "fluid_ingredient": {
     "amount": 500,
-    "id": "forestry:liquid_glass"
+    "ingredient": {
+      "fluid": "forestry:liquid_glass"
+    }
   },
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
       "#": {

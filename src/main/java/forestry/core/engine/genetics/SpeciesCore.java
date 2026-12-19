@@ -7,7 +7,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
-import forestry.api.core.ClimateCodecs;
 import forestry.api.core.HumidityType;
 import forestry.api.core.TemperatureType;
 
@@ -39,8 +38,8 @@ public record SpeciesCore(
 		Codec.INT.optionalFieldOf("complexity", 0).forGetter(SpeciesCore::complexity),
 		Codec.STRING.optionalFieldOf("authority", "Sengir").forGetter(SpeciesCore::authority),
 		Codec.INT.optionalFieldOf("escritoire_color", -1).forGetter(SpeciesCore::escritoireColor),
-		ClimateCodecs.TEMPERATURE.optionalFieldOf("temperature", TemperatureType.NORMAL).forGetter(SpeciesCore::temperature),
-		ClimateCodecs.HUMIDITY.optionalFieldOf("humidity", HumidityType.NORMAL).forGetter(SpeciesCore::humidity)
+		TemperatureType.CODEC.optionalFieldOf("temperature", TemperatureType.NORMAL).forGetter(SpeciesCore::temperature),
+		HumidityType.CODEC.optionalFieldOf("humidity", HumidityType.NORMAL).forGetter(SpeciesCore::humidity)
 	).apply(instance, SpeciesCore::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, SpeciesCore> STREAM_CODEC = StreamCodec.of(
@@ -53,8 +52,8 @@ public record SpeciesCore(
 			buf.writeVarInt(core.complexity());
 			buf.writeUtf(core.authority());
 			buf.writeInt(core.escritoireColor());
-			ClimateCodecs.TEMPERATURE_STREAM.encode(buf, core.temperature());
-			ClimateCodecs.HUMIDITY_STREAM.encode(buf, core.humidity());
+			TemperatureType.STREAM_CODEC.encode(buf, core.temperature());
+			HumidityType.STREAM_CODEC.encode(buf, core.humidity());
 		},
 		buf -> new SpeciesCore(
 			buf.readUtf(),
@@ -65,8 +64,8 @@ public record SpeciesCore(
 			buf.readVarInt(),
 			buf.readUtf(),
 			buf.readInt(),
-			ClimateCodecs.TEMPERATURE_STREAM.decode(buf),
-			ClimateCodecs.HUMIDITY_STREAM.decode(buf)
+			TemperatureType.STREAM_CODEC.decode(buf),
+			HumidityType.STREAM_CODEC.decode(buf)
 		)
 	);
 }

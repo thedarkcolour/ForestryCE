@@ -1,12 +1,11 @@
 {
   "type": "forestry:moistener",
-  "id": "forestry:moistener/mossy_stone_bricks",
-  "product": {
-    "count": 1,
-    "id": "minecraft:mossy_stone_bricks"
-  },
-  "resource": {
+  "ingredient": {
     "item": "minecraft:stone_bricks"
   },
-  "time": 20000
+  "processing_time": 20000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:mossy_stone_bricks"
+  }
 }

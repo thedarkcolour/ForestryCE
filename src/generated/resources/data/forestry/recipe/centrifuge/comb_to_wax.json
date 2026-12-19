@@ -1,14 +1,13 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/comb_to_wax",
-  "input": {
+  "ingredient": {
     "item": "minecraft:honeycomb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 1.0,
       "item": "forestry:beeswax"
     }
-  ],
-  "time": 20
+  ]
 }

@@ -1,14 +1,16 @@
 package forestry.api.core;
 
 import com.mojang.serialization.Codec;
-
 import forestry.api.ForestryTags;
 import forestry.api.client.ForestrySprites;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.biome.Biome;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 import java.util.List;
 import java.util.Locale;
@@ -27,6 +29,7 @@ public enum TemperatureType implements StringRepresentable {
 	HELLISH(ForestryTags.Biomes.HELLISH_TEMPERATURE, ForestrySprites.HABITAT_NETHER, 0x81032d);
 
 	public static final List<TemperatureType> VALUES = List.of(values());
+	public static final StreamCodec<FriendlyByteBuf, TemperatureType> STREAM_CODEC = NeoForgeStreamCodecs.enumCodec(TemperatureType.class);
 	public static final Codec<TemperatureType> CODEC = StringRepresentable.fromEnum(TemperatureType::values);
 
 	public final TagKey<Biome> tag;
@@ -51,11 +54,6 @@ public enum TemperatureType implements StringRepresentable {
 	 */
 	public TemperatureType up(int steps) {
 		return VALUES.get(Mth.clamp(ordinal() + steps, 0, 5));
-	}
-
-	@Override
-	public String getSerializedName() {
-		return name().toLowerCase(Locale.ROOT);
 	}
 
 	/**
@@ -102,5 +100,10 @@ public enum TemperatureType implements StringRepresentable {
 		} else {
 			return ICY;
 		}
+	}
+
+	@Override
+	public String getSerializedName() {
+		return name().toLowerCase(Locale.ROOT);
 	}
 }

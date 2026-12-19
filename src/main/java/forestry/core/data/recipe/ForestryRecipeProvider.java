@@ -13,6 +13,7 @@ import forestry.api.core.circuits.ICircuit;
 import forestry.apiculture.features.ApicultureCrates;
 import forestry.apiculture.alveary.AlvearyBlock;
 import forestry.apiculture.apiary.ApicultureBlockType;
+import forestry.core.content.machines.recipes.StillRecipe;
 import forestry.core.platform.block.NaturalistChestBlockType;
 import forestry.apiculture.features.ApicultureBlocks;
 import forestry.apiculture.features.ApicultureItems;
@@ -25,11 +26,11 @@ import forestry.arboriculture.wood.WoodAccess;
 import forestry.arboriculture.features.ArboricultureBlocks;
 import forestry.arboriculture.features.ArboricultureItems;
 import forestry.arboriculture.features.CharcoalBlocks;
-import forestry.core.platform.block.BlockTypeCoreTesr;
-import forestry.core.content.decorative.BlockTypeBigCandle;
-import forestry.core.content.decorative.BlockTypeJumboCandle;
-import forestry.core.content.decorative.BlockTypeMetalPlating;
-import forestry.core.content.resources.EnumResourceType;
+import forestry.core.platform.block.CoreMachineBlockType;
+import forestry.core.content.decorative.BigCandleBlockType;
+import forestry.core.content.decorative.JumboCandleBlockType;
+import forestry.core.content.decorative.MetalPlatingBlockType;
+import forestry.core.content.resources.ResourceStorageBlockType;
 import forestry.core.engine.circuits.EnumCircuitBoardType;
 import forestry.core.engine.circuits.ItemCircuitBoard;
 import forestry.core.platform.config.Constants;
@@ -46,14 +47,14 @@ import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.SpeciesUtil;
 import forestry.core.content.energy.blocks.EngineBlockType;
 import forestry.core.content.energy.features.EnergyBlocks;
-import forestry.core.content.machines.blocks.BlockTypeFactoryPlain;
-import forestry.core.content.machines.blocks.BlockTypeFactoryTesr;
+import forestry.core.content.machines.blocks.FactoryBlockType;
+import forestry.core.content.machines.blocks.SpecialFactoryBlockType;
 import forestry.core.content.machines.features.FactoryBlocks;
 import forestry.core.platform.registration.FeatureItem;
 import forestry.core.content.sorting.features.SortingBlocks;
 import forestry.core.content.backpacks.features.BackpackItems;
 import forestry.core.content.backpacks.features.CrateItems;
-import forestry.core.content.backpacks.items.ItemCrated;
+import forestry.core.content.backpacks.items.CratedItem;
 import forestry.core.content.worktable.features.WorktableBlocks;
 import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.Util;
@@ -83,6 +84,7 @@ import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -650,34 +652,34 @@ public class ForestryRecipeProvider {
 
 	private static void registerCoreRecipes(MKRecipeProvider recipes) {
 		recipes.oreSmelting(ingredient(CoreBlocks.APATITE_ORE.get(), CoreBlocks.DEEPSLATE_APATITE_ORE.get()), CoreItems.APATITE, 0.5f, 200);
-		recipes.oreSmelting(ingredient(CoreBlocks.TIN_ORE.get(), CoreBlocks.DEEPSLATE_TIN_ORE.get(), CoreItems.RAW_TIN), CoreItems.INGOT_TIN, 0.5f, 200);
+		recipes.oreSmelting(ingredient(CoreBlocks.TIN_ORE.get(), CoreBlocks.DEEPSLATE_TIN_ORE.get(), CoreItems.RAW_TIN), CoreItems.TIN_INGOT, 0.5f, 200);
 		recipes.smelting(Ingredient.of(CoreItems.PEAT.item()), CoreItems.ASH, 0.0f, 200);
 		recipes.storage3x3(CoreBlocks.RAW_TIN_BLOCK, CoreItems.RAW_TIN);
 
-		recipes.shapedCrafting(RecipeCategory.MISC, CoreBlocks.BASE.get(BlockTypeCoreTesr.ANALYZER), recipe -> {
-			recipe.define('T', CoreItems.PORTABLE_ALYZER);
+		recipes.shapedCrafting(RecipeCategory.MISC, CoreBlocks.BASE.get(CoreMachineBlockType.ANALYZER), recipe -> {
+			recipe.define('T', CoreItems.PORTABLE_ANALYZER);
 			recipe.define('X', ForestryTags.Items.INGOTS_BRONZE);
 			recipe.define('Y', CoreItems.STURDY_CASING);
 			recipe.pattern("XTX");
 			recipe.pattern(" Y ");
 			recipe.pattern("X X");
 		});
-		recipes.storage3x3(CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.APATITE), CoreItems.APATITE);
-		recipes.storage3x3(CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.BRONZE), CoreItems.INGOT_BRONZE);
+		recipes.storage3x3(CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.APATITE), CoreItems.APATITE);
+		recipes.storage3x3(CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.BRONZE), CoreItems.BRONZE_INGOT);
 		// Tin storage block crafted from any tin ingot (forge:ingots/tin tag) so cross-mod
 		// tin from Mekanism, Railcraft, etc. is accepted. Decomposition still produces
 		// Forestry's specific tin ingot.
-		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.TIN), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.TIN), recipe -> {
 			recipe.define('#', ForestryTags.Items.INGOTS_TIN);
 			recipe.pattern("###");
 			recipe.pattern("###");
 			recipe.pattern("###");
 		});
-		recipes.shapelessCrafting("ingot_tin_from_resource_storage_tin", RecipeCategory.MISC, CoreItems.INGOT_TIN.item(), 9, CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.TIN));
+		recipes.shapelessCrafting("ingot_tin_from_resource_storage_tin", RecipeCategory.MISC, CoreItems.TIN_INGOT.item(), 9, CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.TIN));
 		// Deviation from 1.20.1: that tree spelled the counted ingredient IntObjectPair.of(9, item);
 		// this tree's idiom for the same MKRecipeProvider feature is ObjectIntPair.of(item, 9)
-		recipes.shapelessCrafting("tin_from_nuggets", RecipeCategory.MISC, CoreItems.INGOT_TIN, 1, ObjectIntPair.of(CoreItems.TIN_NUGGET, 9));
-		recipes.shapelessCrafting(RecipeCategory.MISC, CoreItems.TIN_NUGGET, 9, CoreItems.INGOT_TIN);
+		recipes.shapelessCrafting("tin_from_nuggets", RecipeCategory.MISC, CoreItems.TIN_INGOT, 1, ObjectIntPair.of(CoreItems.TIN_NUGGET, 9));
+		recipes.shapelessCrafting(RecipeCategory.MISC, CoreItems.TIN_NUGGET, 9, CoreItems.TIN_INGOT);
 
 		// Building blocks
 		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.TURF, 3, recipe -> {
@@ -709,17 +711,17 @@ public class ForestryRecipeProvider {
 			recipe.pattern(".^.");
 			recipe.pattern("...");
 		});
-		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.AMBER), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.AMBER), recipe -> {
 			recipe.define('#', CoreItems.AMBER);
 			recipe.pattern("##");
 			recipe.pattern("##");
 		});
-		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.SILICON), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.SILICON), recipe -> {
 			recipe.define('#', CoreItems.SILICON);
 			recipe.pattern("##");
 			recipe.pattern("##");
 		});
-		recipes.shapelessCrafting(RecipeCategory.MISC, CoreItems.SILICON, 4, CoreBlocks.RESOURCE_STORAGE.get(EnumResourceType.SILICON));
+		recipes.shapelessCrafting(RecipeCategory.MISC, CoreItems.SILICON, 4, CoreBlocks.RESOURCE_STORAGE.get(ResourceStorageBlockType.SILICON));
 		recipes.shapedCrafting(RecipeCategory.TOOLS, CoreItems.SURVIVALISTS_PICKAXE, recipe -> {
 			recipe.define('#', ForestryTags.Items.INGOTS_BRONZE);
 			recipe.define('X', Tags.Items.RODS_WOODEN);
@@ -761,7 +763,6 @@ public class ForestryRecipeProvider {
 		gear(recipes, CoreItems.GEAR_COPPER, Tags.Items.INGOTS_COPPER);
 		gear(recipes, CoreItems.GEAR_IRON, Tags.Items.INGOTS_IRON);
 
-		recipes.shapelessCrafting("ingot_bronze_alloying", RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 4, ForestryTags.Items.INGOTS_TIN, ObjectIntPair.of(Items.COPPER_INGOT, 3));
 		recipes.shapelessCrafting(RecipeCategory.TOOLS, CoreItems.PICKAXE_KIT, 1, CoreItems.SURVIVALISTS_PICKAXE, CoreItems.CARTON);
 		recipes.shapelessCrafting(RecipeCategory.TOOLS, CoreItems.SHOVEL_KIT, 1, CoreItems.SURVIVALISTS_SHOVEL, CoreItems.CARTON);
 		recipes.shapelessCrafting(RecipeCategory.TOOLS, CoreItems.AXE_KIT, 1, CoreItems.SURVIVALISTS_AXE, CoreItems.CARTON);
@@ -960,13 +961,13 @@ public class ForestryRecipeProvider {
 	 * from wax, and every other colour is one of those dyed.
 	 */
 	private static void registerCandleRecipes(MKRecipeProvider recipes) {
-		bigCandle(recipes, BlockTypeBigCandle.NORMAL, CoreItems.BEESWAX);
-		jumboCandle(recipes, BlockTypeJumboCandle.NORMAL, ApicultureBlocks.WAX_BLOCK);
-		bigCandle(recipes, BlockTypeBigCandle.REFRACTORY, CoreItems.REFRACTORY_WAX);
-		jumboCandle(recipes, BlockTypeJumboCandle.REFRACTORY, ApicultureBlocks.REFRACTORY_WAX_BLOCK);
+		bigCandle(recipes, BigCandleBlockType.NORMAL, CoreItems.BEESWAX);
+		jumboCandle(recipes, JumboCandleBlockType.NORMAL, ApicultureBlocks.WAX_BLOCK);
+		bigCandle(recipes, BigCandleBlockType.REFRACTORY, CoreItems.REFRACTORY_WAX);
+		jumboCandle(recipes, JumboCandleBlockType.REFRACTORY, ApicultureBlocks.REFRACTORY_WAX_BLOCK);
 
 		// The rainbow candles stay uncraftable, as on 1.20.1, where the comment reads "it's fun to have secrets"
-		for (BlockTypeJumboCandle type : BlockTypeJumboCandle.values()) {
+		for (JumboCandleBlockType type : JumboCandleBlockType.values()) {
 			TagKey<Item> dye = type.getDye();
 			if (dye != null) {
 				// Deviation from 1.20.1: the jumbo recipes took ForestryTags.Items.BIG_CANDLES as their base
@@ -975,7 +976,7 @@ public class ForestryRecipeProvider {
 				recipes.shapelessCrafting(RecipeCategory.DECORATIONS, CoreBlocks.JUMBO_CANDLES.get(type), 1, ForestryTags.Items.JUMBO_CANDLES, Ingredient.of(dye));
 			}
 		}
-		for (BlockTypeBigCandle type : BlockTypeBigCandle.values()) {
+		for (BigCandleBlockType type : BigCandleBlockType.values()) {
 			TagKey<Item> dye = type.getDye();
 			if (dye != null) {
 				recipes.shapelessCrafting(RecipeCategory.DECORATIONS, CoreBlocks.BIG_CANDLES.get(type), 1, ForestryTags.Items.BIG_CANDLES, Ingredient.of(dye));
@@ -990,7 +991,7 @@ public class ForestryRecipeProvider {
 	 * @param type    The candle the recipe yields
 	 * @param wax     The wax the candle is cast from
 	 */
-	private static void bigCandle(MKRecipeProvider recipes, BlockTypeBigCandle type, ItemLike wax) {
+	private static void bigCandle(MKRecipeProvider recipes, BigCandleBlockType type, ItemLike wax) {
 		recipes.shapedCrafting(RecipeCategory.DECORATIONS, CoreBlocks.BIG_CANDLES.get(type), recipe -> {
 			recipe.define('|', Tags.Items.STRINGS);
 			recipe.define('#', wax);
@@ -1007,7 +1008,7 @@ public class ForestryRecipeProvider {
 	 * @param type    The candle the recipe yields
 	 * @param wax     The wax block the candle is cast from
 	 */
-	private static void jumboCandle(MKRecipeProvider recipes, BlockTypeJumboCandle type, ItemLike wax) {
+	private static void jumboCandle(MKRecipeProvider recipes, JumboCandleBlockType type, ItemLike wax) {
 		recipes.shapedCrafting(RecipeCategory.DECORATIONS, CoreBlocks.JUMBO_CANDLES.get(type), recipe -> {
 			recipe.define('|', Tags.Items.STRINGS);
 			recipe.define('#', wax);
@@ -1057,18 +1058,6 @@ public class ForestryRecipeProvider {
 		chiseledStone(output, recipes, set.chiseled(), set.stone());
 	}
 
-	/**
-	 * Registers the crafting and stonecutting recipes of one decorative shape family.
-	 * <p>
-	 * Deviation from 1.20.1: the cobbled families took the set's plain stone as the ingredient of all three
-	 * shapes there, not their own cobbled block. That gave, for example, cobbled_waxstone_stairs and
-	 * waxstone_stairs the same pattern over the same ingredient, so only one of the two could ever fire.
-	 * Each family is cut from its own base block here.
-	 *
-	 * @param output  The output the stonecutting recipes are written through
-	 * @param recipes The provider the crafting recipes are written through
-	 * @param family  The four blocks to write recipes for
-	 */
 	private static void stoneFamily(RecipeOutput output, MKRecipeProvider recipes, CoreBlocks.StoneFamily family) {
 		ItemLike base = family.base();
 		String name = path(base);
@@ -1083,15 +1072,6 @@ public class ForestryRecipeProvider {
 		stonecutting(output, base, family.wall(), 1, name + "_walls_from_stonecutting");
 	}
 
-	/**
-	 * Registers the crafting and stonecutting recipes of one chiseled block, which is two slabs stacked or
-	 * one base block cut.
-	 *
-	 * @param output   The output the stonecutting recipe is written through
-	 * @param recipes  The provider the crafting recipe is written through
-	 * @param chiseled The block to write recipes for
-	 * @param family   The family the chiseled block belongs to
-	 */
 	private static void chiseledStone(RecipeOutput output, MKRecipeProvider recipes, ItemLike chiseled, CoreBlocks.StoneFamily family) {
 		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, chiseled, recipe -> {
 			recipe.define('_', family.slab());
@@ -1101,15 +1081,6 @@ public class ForestryRecipeProvider {
 		stonecutting(output, family.base(), chiseled, 1, path(chiseled) + "_from_stonecutting");
 	}
 
-	/**
-	 * Registers one stonecutting recipe.
-	 *
-	 * @param output The output the recipe is written through
-	 * @param input  The block fed to the stonecutter
-	 * @param result The block cut out of it
-	 * @param count  The number of results one input yields
-	 * @param name   The recipe id, carried over from 1.20.1 unchanged
-	 */
 	private static void stonecutting(RecipeOutput output, ItemLike input, ItemLike result, int count, String name) {
 		SingleItemRecipeBuilder builder = SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), RecipeCategory.BUILDING_BLOCKS, result, count);
 		MKRecipeProvider.unlockedByHaving(builder, input);
@@ -1141,7 +1112,7 @@ public class ForestryRecipeProvider {
 	}
 
 	private static void registerFactoryRecipes(MKRecipeProvider recipes) {
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.BOTTLER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.BOTTLER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', FluidsItems.CONTAINERS.get(FluidContainerType.CAN));
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1150,7 +1121,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.CARPENTER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.CARPENTER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', ForestryTags.Items.INGOTS_BRONZE);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1159,7 +1130,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.CENTRIFUGE).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.CENTRIFUGE).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', Tags.Items.INGOTS_COPPER);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1168,7 +1139,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.FABRICATOR).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.FABRICATOR).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', Tags.Items.INGOTS_GOLD);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1178,7 +1149,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("XZX");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.FERMENTER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.FERMENTER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', ForestryTags.Items.GEARS_BRONZE);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1187,7 +1158,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.MOISTENER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.MOISTENER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', ForestryTags.Items.GEARS_COPPER);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1196,7 +1167,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.TESR.get(BlockTypeFactoryTesr.RAINMAKER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.TESR.get(SpecialFactoryBlockType.RAINMAKER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', ForestryTags.Items.GEARS_TIN);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1207,7 +1178,7 @@ public class ForestryRecipeProvider {
 
 		// Deviation from 1.20.1: '#' was Tags.Items.GLASS there, which every sibling above resolves to
 		// GLASS_BLOCKS_COLORLESS in this tree
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.SMELTER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.SMELTER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', Tags.Items.INGOTS_IRON);
 			recipe.define('Y', Items.FURNACE);
@@ -1224,7 +1195,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("XXX");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.SQUEEZER).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.SQUEEZER).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', ForestryTags.Items.INGOTS_TIN);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1233,7 +1204,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("X#X");
 		});
 
-		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.STILL).block(), recipe -> {
+		recipes.shapedCrafting(RecipeCategory.MISC, FactoryBlocks.PLAIN.get(FactoryBlockType.STILL).block(), recipe -> {
 			recipe.define('#', Tags.Items.GLASS_BLOCKS_COLORLESS);
 			recipe.define('X', Tags.Items.DUSTS_REDSTONE);
 			recipe.define('Y', CoreItems.STURDY_CASING);
@@ -1375,7 +1346,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(50)
 			.setLiquid(ForestryFluids.SEED_OIL.getFluid(500))
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BASE.get(BlockTypeCoreTesr.ESCRITOIRE).item())
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BASE.get(CoreMachineBlockType.ESCRITOIRE).item())
 				.pattern("#  ")
 				.pattern("###")
 				.pattern("# #")
@@ -1472,27 +1443,27 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "woven_silk"));
 		new CarpenterRecipeBuilder()
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 2)
+			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 2)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_PICKAXE))
 			.build(consumer, id("carpenter", "reclaim_bronze_pickaxe"));
 		new CarpenterRecipeBuilder()
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 1)
+			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_SHOVEL))
 			.build(consumer, id("carpenter", "reclaim_bronze_shovel"));
 		new CarpenterRecipeBuilder()
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 2)
+			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 2)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_AXE))
 			.build(consumer, id("carpenter", "reclaim_bronze_axe"));
 		new CarpenterRecipeBuilder()
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 1)
+			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_SWORD))
 			.build(consumer, id("carpenter", "reclaim_bronze_sword"));
 		new CarpenterRecipeBuilder()
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.INGOT_BRONZE, 1)
+			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_HOE))
 			.build(consumer, id("carpenter", "reclaim_bronze_hoe"));
 		// todo conditional recipe for Create honey fluid 1.20
@@ -1513,7 +1484,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(100)
 			.setLiquid(new FluidStack(Fluids.WATER, 2000))
 			.setBox(Ingredient.EMPTY)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreItems.PORTABLE_ALYZER)
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreItems.PORTABLE_ANALYZER)
 				.pattern("X#X")
 				.pattern("X#X")
 				.pattern("RDR")
@@ -1618,8 +1589,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(20)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(basic)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.BASIC))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, basic)
 				.pattern("R R")
 				.pattern("R#R")
 				.pattern("R R")
@@ -1630,8 +1600,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(40)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(enhanced)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.ENHANCED))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, enhanced)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1642,8 +1611,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(refined)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.REFINED))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, refined)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1654,8 +1622,7 @@ public class ForestryRecipeProvider {
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
 			.setBox(Ingredient.EMPTY)
-			.override(intricate)
-			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CIRCUITBOARDS.get(EnumCircuitBoardType.INTRICATE))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, intricate)
 				.pattern("R#R")
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1811,7 +1778,7 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("woven_backpack", id));
 	}
 
-	private static void crate(RecipeOutput consumer, ItemCrated crated, Ingredient ingredient) {
+	private static void crate(RecipeOutput consumer, CratedItem crated, Ingredient ingredient) {
 		ItemStack contained = crated.getContained();
 		ResourceLocation name = ModUtil.getRegistryName(contained.getItem());
 
@@ -1931,7 +1898,6 @@ public class ForestryRecipeProvider {
 			.setInput(Ingredient.of(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.VINTAGE)))
 			.product(1.0f, CoreItems.BEESWAX.stack())
 			.product(0.9f, CoreItems.HONEYDEW.stack())
-			.product(0.5f, CoreItems.AMBER.stack())
 			.build(consumer, id("centrifuge", "vintage_comb"));
 		new CentrifugeRecipeBuilder()
 			.setProcessingTime(20)
@@ -2134,16 +2100,16 @@ public class ForestryRecipeProvider {
 				.define('E', Tags.Items.GEMS_EMERALD))
 			.build(consumer, id("fabricator", "electron_tubes", "flexible_casing"));
 
-		metalPlating(consumer, BlockTypeMetalPlating.IRON, Items.IRON_INGOT);
-		metalPlating(consumer, BlockTypeMetalPlating.GOLD, Items.GOLD_INGOT);
-		metalPlating(consumer, BlockTypeMetalPlating.COPPER, Items.COPPER_INGOT);
-		metalPlating(consumer, BlockTypeMetalPlating.NETHERITE, Items.NETHERITE_INGOT);
-		metalPlating(consumer, BlockTypeMetalPlating.TIN, CoreItems.INGOT_TIN);
+		metalPlating(consumer, MetalPlatingBlockType.IRON, Items.IRON_INGOT);
+		metalPlating(consumer, MetalPlatingBlockType.GOLD, Items.GOLD_INGOT);
+		metalPlating(consumer, MetalPlatingBlockType.COPPER, Items.COPPER_INGOT);
+		metalPlating(consumer, MetalPlatingBlockType.NETHERITE, Items.NETHERITE_INGOT);
+		metalPlating(consumer, MetalPlatingBlockType.TIN, CoreItems.TIN_INGOT);
 		// Deviation from 1.20.1: the bronze recipe named the tin plating as its result there, so bronze
 		// ingots made tin plating and the bronze plating had no recipe at all. It yields bronze here
-		metalPlating(consumer, BlockTypeMetalPlating.BRONZE, CoreItems.INGOT_BRONZE);
+		metalPlating(consumer, MetalPlatingBlockType.BRONZE, CoreItems.BRONZE_INGOT);
 
-		for (BlockTypeMetalPlating type : BlockTypeMetalPlating.values()) {
+		for (MetalPlatingBlockType type : MetalPlatingBlockType.values()) {
 			TagKey<Item> dye = type.getDye();
 			if (dye != null) {
 				lacqueredMetalPlating(consumer, type, dye);
@@ -2159,15 +2125,7 @@ public class ForestryRecipeProvider {
 		}
 	}
 
-	/**
-	 * Registers the fabricator recipe of one metal plating cast from an ingot, which is eight ingots in a
-	 * ring soaked in fifty millibuckets of wax.
-	 *
-	 * @param consumer The output the recipe is written through
-	 * @param type     The plating the recipe yields
-	 * @param base     The ingot the plating is cast from
-	 */
-	private static void metalPlating(RecipeOutput consumer, BlockTypeMetalPlating type, ItemLike base) {
+	private static void metalPlating(RecipeOutput consumer, MetalPlatingBlockType type, ItemLike base) {
 		new FabricatorRecipeBuilder()
 			.setPlan(Ingredient.EMPTY)
 			.setMolten(ForestryFluids.WAX.getFluid(50))
@@ -2179,15 +2137,7 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("metal_plating", type.getName()));
 	}
 
-	/**
-	 * Registers the fabricator recipe of one lacquered metal plating, which is eight of any plating around
-	 * one dye soaked in fifty millibuckets of wax.
-	 *
-	 * @param consumer The output the recipe is written through
-	 * @param type     The plating the recipe yields
-	 * @param dye      The dye the plating is lacquered with
-	 */
-	private static void lacqueredMetalPlating(RecipeOutput consumer, BlockTypeMetalPlating type, TagKey<Item> dye) {
+	private static void lacqueredMetalPlating(RecipeOutput consumer, MetalPlatingBlockType type, TagKey<Item> dye) {
 		new FabricatorRecipeBuilder()
 			.setPlan(Ingredient.EMPTY)
 			.setMolten(ForestryFluids.WAX.getFluid(50))
@@ -2278,7 +2228,7 @@ public class ForestryRecipeProvider {
 			.setResource(Ingredient.of(CoreItems.HONEYDEW))
 			.setFermentationValue(500)
 			.setOutput(ForestryFluids.SHORT_MEAD.getFluid())
-			.setFluidResource(ForestryFluids.HONEY.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.HONEY.getFluid(1)))
 			.build(consumer, id("fermenter", "honeydew"));
 		// Arboriculture
 		addFermenterRecipes(consumer, "sapling", Ingredient.of(ItemTags.SAPLINGS), 250, ForestryFluids.BIOMASS);
@@ -2296,20 +2246,20 @@ public class ForestryRecipeProvider {
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(new FluidStack(Fluids.WATER, 1))
+			.setFluidResource(SizedFluidIngredient.of(Fluids.WATER, 1))
 			.setOutput(outputFluid)
 			.build(writer, id("fermenter", name));
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(ForestryFluids.JUICE.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.JUICE.getFluid(1)))
 			.setOutput(outputFluid)
 			.setModifier(1.5f)
 			.build(writer, id("fermenter", name + "_juice"));
 		new FermenterRecipeBuilder()
 			.setResource(resource)
 			.setFermentationValue(fermentationValue)
-			.setFluidResource(ForestryFluids.HONEY.getFluid(1))
+			.setFluidResource(SizedFluidIngredient.of(ForestryFluids.HONEY.getFluid(1)))
 			.setOutput(outputFluid)
 			.setModifier(1.5f)
 			.build(writer, id("fermenter", name + "_honey"));
@@ -2361,7 +2311,7 @@ public class ForestryRecipeProvider {
 		new SqueezerContainerRecipeBuilder()
 			.setProcessingTime(10)
 			.setEmptyContainer(FluidsItems.CONTAINERS.stack(FluidContainerType.CAN))
-			.setRemnants(CoreItems.INGOT_TIN.stack())
+			.setRemnants(CoreItems.TIN_INGOT.stack())
 			.setRemnantsChance(0.05f)
 			.build(consumer, id("squeezer", "container", "can"));
 		new SqueezerContainerRecipeBuilder()
@@ -2594,14 +2544,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.INGOTS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.INGOTS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_ingots"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.RAW_MATERIALS_COPPER), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.RAW_MATERIALS_TIN))
-			.setOutput(Ingredient.of(ForestryTags.Items.INGOTS_BRONZE), 4)
+			.setOutput(ForestryTags.Items.INGOTS_BRONZE, 4)
 			.setProcessingTime(40)
 			.build(consumer, id("smelter", "bronze_from_raw_materials"));
 
@@ -2609,14 +2559,14 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(Items.COAL), 2)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(new TagEmptyCondition(ForestryTags.Items.COAL_COKE)), id("smelter", "silicon_from_coal"));
 
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(Tags.Items.GEMS_QUARTZ), 3)
 			.addIngredient(Ingredient.of(ForestryTags.Items.COAL_COKE), 1)
-			.setOutput(Ingredient.of(ForestryTags.Items.SILICON), 3)
+			.setOutput(ForestryTags.Items.SILICON, 3)
 			.setProcessingTime(1200)
 			.build(consumer.withConditions(not(new TagEmptyCondition(ForestryTags.Items.COAL_COKE))), id("smelter", "silicon_from_coke"));
 
@@ -2652,7 +2602,7 @@ public class ForestryRecipeProvider {
 		new SmelterRecipeBuilder()
 			.addIngredient(Ingredient.of(base), baseCount)
 			.addIngredient(Ingredient.of(component))
-			.setOutput(Ingredient.of(alloy), count)
+			.setOutput(alloy, count)
 			.setProcessingTime(40)
 			.build(consumer.withConditions(not(new TagEmptyCondition(component)), not(new TagEmptyCondition(alloy))),
 				id("smelter", name + (raw ? "_from_raw_materials" : "_from_ingots")));
@@ -2666,10 +2616,6 @@ public class ForestryRecipeProvider {
 		FluidStack biomass = ForestryFluids.BIOMASS.getFluid(STILL_DESTILLATION_INPUT);
 		FluidStack ethanol = ForestryFluids.BIO_ETHANOL.getFluid(STILL_DESTILLATION_OUTPUT);
 
-		new StillRecipeBuilder()
-			.setTimePerUnit(STILL_DESTILLATION_DURATION)
-			.setInput(biomass)
-			.setOutput(ethanol)
-			.build(consumer, id("still", "ethanol"));
+		consumer.accept(id("still", "ethanol"), new StillRecipe(STILL_DESTILLATION_DURATION, SizedFluidIngredient.of(biomass), ethanol), null);
 	}
 }

@@ -1,12 +1,11 @@
 package forestry.core.platform.util;
 
 import forestry.api.core.machines.*;
+import forestry.core.content.machines.features.FactoryRecipeTypes;
+import forestry.core.content.worktable.inventory.WorktableCraftingContainer;
 import forestry.core.platform.client.ClientsideCode;
 import forestry.core.platform.fluids.FluidHelper;
-import forestry.core.content.machines.features.FactoryRecipeTypes;
-import forestry.core.content.machines.recipes.SmelterRecipe;
 import forestry.core.platform.registration.FeatureRecipeType;
-import forestry.core.content.worktable.inventory.WorktableCraftingContainer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -21,7 +20,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
@@ -148,7 +147,7 @@ public class RecipeUtils {
 
 	public static boolean isFermenterInput(RecipeManager manager, ItemStack stack) {
 		return getRecipes(manager, FactoryRecipeTypes.FERMENTER)
-			.anyMatch(recipe -> recipe.getInputItem().test(stack));
+			.anyMatch(recipe -> recipe.ingredient().test(stack));
 	}
 
 	@Nullable
@@ -157,13 +156,13 @@ public class RecipeUtils {
 	}
 
 	public static boolean isCarpenterBox(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.getBox().test(stack)) != null;
+		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.box().test(stack)) != null;
 	}
 
 	// Returns true if the item is part of any squeezer recipe.
 	public static boolean isSqueezerIngredient(RecipeManager manager, ItemStack stack) {
 		return getRecipes(manager, FactoryRecipeTypes.SQUEEZER).anyMatch(recipe -> {
-			for (Ingredient ingredient : recipe.getInputs()) {
+			for (Ingredient ingredient : recipe.ingredients()) {
 				if (ingredient.test(stack)) {
 					return true;
 				}
@@ -177,17 +176,17 @@ public class RecipeUtils {
 		if (!FluidHelper.isDrainableFilledContainer(stack)) {
 			return null;
 		}
-		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER_CONTAINER, recipe -> ItemStack.isSameItem(recipe.getEmptyContainer(), stack));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER_CONTAINER, recipe -> ItemStack.isSameItem(recipe.emptyContainer(), stack));
 	}
 
 	@Nullable
 	public static ICentrifugeRecipe getCentrifugeRecipe(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.CENTRIFUGE, recipe -> recipe.getInput().test(stack));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.CENTRIFUGE, recipe -> recipe.ingredient().test(stack));
 	}
 
 	@Nullable
 	public static IFabricatorSmeltingRecipe getFabricatorMeltingRecipe(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR_SMELTING, recipe -> recipe.getInput().test(stack));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR_SMELTING, recipe -> recipe.ingredient().test(stack));
 	}
 
 	@Nullable
@@ -196,22 +195,22 @@ public class RecipeUtils {
 	}
 
 	public static boolean isFabricatorPlan(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR, recipe -> recipe.getPlan().test(stack)) != null;
+		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR, recipe -> recipe.plan().test(stack)) != null;
 	}
 
 	@Nullable
 	public static IMoistenerRecipe getMoistenerRecipe(RecipeManager manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.MOISTENER, recipe -> recipe.getInput().test(stack));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.MOISTENER, recipe -> recipe.ingredient().test(stack));
 	}
 
 	@Nullable
 	public static ISmelterRecipe getSmelterRecipe(RecipeManager manager, List<ItemStack> contents) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.SMELTER, recipe -> SmelterRecipe.canAlloy(recipe, contents));
+		return getMatchingRecipe(manager, FactoryRecipeTypes.SMELTER, recipe -> recipe.matches(contents));
 	}
 
 	@Nullable
 	public static ISqueezerRecipe getSqueezerRecipe(RecipeManager manager, List<ItemStack> inputs) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER, recipe -> ItemStackUtil.createConsume(recipe.getInputs(), inputs.size(), inputs::get, false).length > 0);
+		return getMatchingRecipe(manager, FactoryRecipeTypes.SQUEEZER, recipe -> ItemStackUtil.createConsume(recipe.ingredients(), inputs.size(), inputs::get, false).length > 0);
 	}
 
 	@Nullable
@@ -231,8 +230,19 @@ public class RecipeUtils {
 		return manager.byType(type.type()).stream().map(RecipeHolder::value);
 	}
 
-	public static <R extends Recipe<C>, C extends RecipeInput> Set<ResourceLocation> getTargetFluidsFromIngredients(RecipeManager manager, RecipeType<R> type, Function<R, FluidIngredient> targetFluid) {
-		return getTargetFluidStreams(manager, type, recipe -> Arrays.stream(targetFluid.apply(recipe).getStacks()).map(FluidStack::getFluid));
+	public static <R extends Recipe<C>, C extends RecipeInput> Set<ResourceLocation> getTargetFluidsFromIngredients(RecipeManager manager, RecipeType<R> type, Function<R, SizedFluidIngredient> targetFluid) {
+		return getTargetFluidStreams(manager, type, recipe -> Arrays.stream(targetFluid.apply(recipe).getFluids()).map(FluidStack::getFluid));
+	}
+
+	public static <R extends Recipe<C>, C extends RecipeInput> Set<ResourceLocation> getTargetFluidsFromOptionalIngredients(RecipeManager manager, RecipeType<R> type, Function<R, Optional<SizedFluidIngredient>> targetFluid) {
+		return getTargetFluidStreams(manager, type, recipe -> {
+			Optional<SizedFluidIngredient> fluidIngredient = targetFluid.apply(recipe);
+			if (fluidIngredient.isPresent()) {
+				return Arrays.stream(fluidIngredient.get().getFluids()).map(FluidStack::getFluid);
+			} else {
+				return Stream.of();
+			}
+		});
 	}
 
 	public static <R extends Recipe<I>, I extends RecipeInput> Set<ResourceLocation> getTargetFluidsFromStacks(RecipeManager manager, RecipeType<R> type, Function<R, FluidStack> targetFluid) {

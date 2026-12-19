@@ -3,12 +3,15 @@
   "box": {
     "item": "forestry:crate"
   },
-  "id": "forestry:carpenter/crates/pack/forestry/cocoa_comb",
-  "liquid": {
+  "fluid_ingredient": {
     "amount": 100,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
+  "processing_steps": 5,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -24,6 +27,5 @@
       "count": 1,
       "id": "forestry:crated_cocoa_comb"
     }
-  },
-  "time": 5
+  }
 }

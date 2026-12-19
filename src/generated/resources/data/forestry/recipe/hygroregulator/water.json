@@ -1,11 +1,12 @@
 {
   "type": "forestry:hygroregulator",
   "humidity_steps": 1,
-  "id": "forestry:hygroregulator/water",
-  "liquid": {
+  "input_fluid": {
     "amount": 1,
-    "id": "minecraft:water"
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
   },
-  "temperature_steps": -1,
-  "time": 0
+  "retain_time": 0,
+  "temperature_steps": -1
 }

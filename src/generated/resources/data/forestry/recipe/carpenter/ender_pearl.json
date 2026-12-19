@@ -1,8 +1,8 @@
 {
   "type": "forestry:carpenter",
-  "box": [],
-  "id": "forestry:carpenter/ender_pearl",
+  "processing_steps": 100,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
       "#": {
@@ -18,6 +18,5 @@
       "count": 1,
       "id": "minecraft:ender_pearl"
     }
-  },
-  "time": 100
+  }
 }

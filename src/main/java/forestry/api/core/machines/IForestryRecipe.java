@@ -1,18 +1,13 @@
 package forestry.api.core.machines;
 
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public interface IForestryRecipe extends Recipe<RecipeInput> {
-	// <editor-fold desc="Ignore these methods, we just piggy back off Minecraft's system for recipe sync">
 	@Deprecated
 	@Override
 	default boolean matches(RecipeInput inv, Level level) {
@@ -37,12 +32,7 @@ public interface IForestryRecipe extends Recipe<RecipeInput> {
 		return NonNullList.create();
 	}
 
-	@Deprecated
-	@Override
-	default NonNullList<Ingredient> getIngredients() {
-		return NonNullList.create();
-	}
-
+	// todo why?
 	@Deprecated
 	@Override
 	default boolean isSpecial() {
@@ -55,18 +45,10 @@ public interface IForestryRecipe extends Recipe<RecipeInput> {
 		return "forestry";
 	}
 
+	// todo why?
 	@Deprecated
 	@Override
 	default ItemStack getToastSymbol() {
 		return ItemStack.EMPTY;
 	}
-	// </editor-fold>
-
-	ResourceLocation getId();
-
-	@Override
-	RecipeSerializer<?> getSerializer();
-
-	@Override
-	RecipeType<?> getType();
 }

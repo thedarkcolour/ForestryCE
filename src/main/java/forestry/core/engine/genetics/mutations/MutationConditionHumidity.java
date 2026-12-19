@@ -3,7 +3,6 @@ package forestry.core.engine.genetics.mutations;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import forestry.api.core.climate.IClimateProvider;
-import forestry.api.core.ClimateCodecs;
 import forestry.api.core.HumidityType;
 import forestry.api.core.genetics.ClimateHelper;
 import forestry.api.core.genetics.IGenome;
@@ -18,12 +17,12 @@ import net.minecraft.world.level.Level;
 
 public class MutationConditionHumidity implements IMutationCondition {
 	public static final MapCodec<MutationConditionHumidity> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-		ClimateCodecs.HUMIDITY.fieldOf("min").forGetter(MutationConditionHumidity::getMin),
-		ClimateCodecs.HUMIDITY.fieldOf("max").forGetter(MutationConditionHumidity::getMax)
+		HumidityType.CODEC.fieldOf("min").forGetter(MutationConditionHumidity::getMin),
+		HumidityType.CODEC.fieldOf("max").forGetter(MutationConditionHumidity::getMax)
 	).apply(instance, MutationConditionHumidity::new));
 	public static final StreamCodec<RegistryFriendlyByteBuf, MutationConditionHumidity> STREAM_CODEC = StreamCodec.composite(
-		ClimateCodecs.HUMIDITY_STREAM, MutationConditionHumidity::getMin,
-		ClimateCodecs.HUMIDITY_STREAM, MutationConditionHumidity::getMax,
+		HumidityType.STREAM_CODEC, MutationConditionHumidity::getMin,
+		HumidityType.STREAM_CODEC, MutationConditionHumidity::getMax,
 		MutationConditionHumidity::new
 	);
 	public static final MutationConditionType<MutationConditionHumidity> TYPE = new MutationConditionType<>(CODEC, STREAM_CODEC);

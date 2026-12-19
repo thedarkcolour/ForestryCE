@@ -10,6 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
@@ -42,11 +44,11 @@ public class FabricatorProcessor implements IComponentProcessor {
 			return key.equals("output") ? IVariable.from(this.output, registries) : IVariable.empty();
 		}
 		if (key.equals("output")) {
-			return IVariable.from(this.recipe.getCraftingGridRecipe().getResultItem(registries), registries);
+			return IVariable.from(this.recipe.recipe().getResultItem(registries), registries);
 		} else if (key.equals("fluid")) {
-			return IVariable.wrap(ModUtil.getRegistryName(this.recipe.getResultFluid().getFluid()).toString(), registries);
+			return IVariable.wrap(ModUtil.getRegistryName(firstFluid()).toString(), registries);
 		} else if (key.equals("fluidAmount")) {
-			return IVariable.wrap(this.recipe.getResultFluid().getAmount(), registries);
+			return IVariable.wrap(this.recipe.fluidIngredient().amount(), registries);
 		} else if (key.startsWith("ingredient")) {
 			int index = Integer.parseInt(key.substring("ingredient".length()));
 			if (index < 1 || index > 9) {
@@ -55,26 +57,32 @@ public class FabricatorProcessor implements IComponentProcessor {
 
 			Ingredient ingredient;
 			try {
-				ingredient = this.recipe.getCraftingGridRecipe().getIngredients().get(index - 1);
+				ingredient = this.recipe.recipe().getIngredients().get(index - 1);
 			} catch (Exception e) {
 				ingredient = Ingredient.EMPTY;
 			}
 			return IVariable.from(ingredient.getItems(), registries);
 		} else if (key.equals("plan")) {
-			return IVariable.from(this.recipe.getPlan(), registries);
+			return IVariable.from(this.recipe.plan(), registries);
 		} else if (key.equals("metal")) {
-			if (ModUtil.getRegistryName(this.recipe.getResultFluid().getFluid()).getPath().contains("glass")) {
+			if (ModUtil.getRegistryName(firstFluid()).getPath().contains("glass")) {
 				return IVariable.from(new ItemStack(Items.SAND), registries);
 			}
 
 			return RecipeUtils.getRecipes(RecipeUtils.getRecipeManager(), FactoryRecipeTypes.FABRICATOR_SMELTING)
-				.filter(recipe -> FluidStack.isSameFluidSameComponents(recipe.getResultFluid(), this.recipe.getResultFluid()))
-				.flatMap(recipe -> Arrays.stream(recipe.getInput().getItems()))
+				.filter(recipe -> this.recipe.fluidIngredient().ingredient().test(recipe.resultFluid()))
+				.flatMap(recipe -> Arrays.stream(recipe.ingredient().getItems()))
 				.findFirst()
 				.map(stack -> IVariable.from(stack, registries))
 				.orElseGet(IVariable::empty);
 		} else {
 			return IVariable.empty();
 		}
+	}
+
+	// a book page shows one fluid, so a tag ingredient shows its first match
+	private Fluid firstFluid() {
+		FluidStack[] fluids = this.recipe.fluidIngredient().getFluids();
+		return fluids.length == 0 ? Fluids.EMPTY : fluids[0].getFluid();
 	}
 }

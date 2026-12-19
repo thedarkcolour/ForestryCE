@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "{fmlVersionRange}"
+loaderVersion = "${fmlVersionRange}"
 issueTrackerURL = "https://github.com/thedarkcolour/ForestryCE/issues"
 
 license = "GNU Lesser Public License v3"

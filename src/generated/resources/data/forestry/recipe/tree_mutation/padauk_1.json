@@ -2,7 +2,6 @@
   "type": "forestry:tree_mutation",
   "chance": 0.1,
   "first": "forestry:camelthorn",
-  "id": "forestry:tree_mutation/padauk_1",
   "result": "forestry:padauk",
   "second": "forestry:jungle"
 }

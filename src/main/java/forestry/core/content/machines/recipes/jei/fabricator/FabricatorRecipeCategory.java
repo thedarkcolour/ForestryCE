@@ -8,8 +8,8 @@ import forestry.core.platform.recipes.jei.ForestryRecipeCategory;
 import forestry.core.platform.recipes.jei.ForestryRecipeType;
 import forestry.core.platform.util.JeiUtil;
 import forestry.core.platform.util.RecipeUtils;
-import forestry.core.content.machines.blocks.BlockFactoryPlain;
-import forestry.core.content.machines.blocks.BlockTypeFactoryPlain;
+import forestry.core.content.machines.blocks.FactoryBlock;
+import forestry.core.content.machines.blocks.FactoryBlockType;
 import forestry.core.content.machines.features.FactoryBlocks;
 import forestry.core.content.machines.features.FactoryRecipeTypes;
 import forestry.core.platform.registration.FeatureBlock;
@@ -19,13 +19,14 @@ import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -41,7 +42,7 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<IFabricator
 	public FabricatorRecipeCategory(IGuiHelper guiHelper) {
 		super(guiHelper.createDrawable(guiTexture, 20, 16, 136, 54), "block.forestry.thermionic_fabricator");
 
-		FeatureBlock<BlockFactoryPlain, BlockItem> fabricatorFeatureBlock = FactoryBlocks.PLAIN.get(BlockTypeFactoryPlain.FABRICATOR);
+		FeatureBlock<FactoryBlock, BlockItem> fabricatorFeatureBlock = FactoryBlocks.PLAIN.get(FactoryBlockType.FABRICATOR);
 		ItemStack fabricator = new ItemStack(fabricatorFeatureBlock.block());
 		this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, fabricator);
 		this.craftingGridHelper = guiHelper.createCraftingGridHelper();
@@ -51,7 +52,7 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<IFabricator
 		Map<Fluid, List<IFabricatorSmeltingRecipe>> smeltingInputs = new HashMap<>();
 		RecipeUtils.getRecipes(RecipeUtils.getRecipeManager(), FactoryRecipeTypes.FABRICATOR_SMELTING)
 			.forEach(smelting -> {
-				Fluid fluid = smelting.getResultFluid().getFluid();
+				Fluid fluid = smelting.resultFluid().getFluid();
 				if (!smeltingInputs.containsKey(fluid)) {
 					smeltingInputs.put(fluid, new ArrayList<>());
 				}
@@ -74,18 +75,18 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<IFabricator
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, IFabricatorRecipe recipe, IFocusGroup focuses) {
-		FluidStack recipeLiquid = recipe.getResultFluid();
-		Fluid recipeFluid = recipeLiquid.getFluid();
-		List<IFabricatorSmeltingRecipe> smeltingRecipes = getSmeltingInputs().get(recipeFluid);
-		List<ItemStack> smeltingInput = smeltingRecipes.stream()
-			.flatMap(s -> Arrays.stream(s.getInput().getItems()))
+		List<FluidStack> recipeLiquids = List.of(recipe.fluidIngredient().getFluids());
+		Map<Fluid, List<IFabricatorSmeltingRecipe>> smeltingInputs = getSmeltingInputs();
+		List<ItemStack> smeltingInput = recipeLiquids.stream()
+			.flatMap(liquid -> smeltingInputs.getOrDefault(liquid.getFluid(), List.of()).stream())
+			.flatMap(s -> Arrays.stream(s.ingredient().getItems()))
 			.toList();
 
 		builder.addSlot(RecipeIngredientRole.INPUT, 6, 32)
 			.setFluidRenderer(2000, false, 16, 16)
-			.addFluidStack(recipeLiquid.getFluid(), recipeLiquid.getAmount());
+			.addIngredients(NeoForgeTypes.FLUID_STACK, recipeLiquids);
 
-		ShapedRecipe craftingGridRecipe = recipe.getCraftingGridRecipe();
+		CraftingRecipe craftingGridRecipe = recipe.recipe();
 		List<IRecipeSlotBuilder> craftingSlots = JeiUtil.layoutSlotGrid(builder, RecipeIngredientRole.INPUT, 3, 3, 47, 1, 18);
 		JeiUtil.setCraftingItems(craftingSlots, craftingGridRecipe, this.craftingGridHelper);
 

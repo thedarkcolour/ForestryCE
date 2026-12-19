@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -31,8 +32,6 @@ import forestry.api.core.ProductType;
 import forestry.api.core.machines.ICentrifugeRecipe;
 import forestry.apiculture.bees.genetics.FireworkProduct;
 import forestry.core.features.CoreItems;
-import forestry.core.platform.util.RecipeUtils;
-import forestry.core.content.machines.features.FactoryRecipeTypes;
 
 /**
  * Behavioral oracle for "centrifuge products as an IProduct dispatch". Proves that the default {@link Product}
@@ -153,9 +152,10 @@ public class CentrifugeProductDispatchTest {
 	public static void centrifugeRecipesResolveProducts(GameTestHelper helper) {
 		RecipeManager manager = helper.getLevel().getRecipeManager();
 
-		ICentrifugeRecipe honeyComb = RecipeUtils.getRecipes(manager, FactoryRecipeTypes.CENTRIFUGE)
-			.filter(recipe -> recipe.getId().equals(ForestryConstants.forestry("centrifuge/honey_comb")))
-			.findFirst()
+		ICentrifugeRecipe honeyComb = manager.byKey(ForestryConstants.forestry("centrifuge/honey_comb"))
+			.map(RecipeHolder::value)
+			.filter(recipe -> recipe instanceof ICentrifugeRecipe)
+			.map(recipe -> (ICentrifugeRecipe) recipe)
 			.orElse(null);
 		if (honeyComb == null) {
 			helper.fail("Missing built-in centrifuge/honey_comb recipe");
@@ -163,12 +163,12 @@ public class CentrifugeProductDispatchTest {
 		}
 
 		// Beeswax is a guaranteed (chance 1.0) product of the honey comb.
-		IProduct beeswax = honeyComb.getAllProducts().stream()
+		IProduct beeswax = honeyComb.products().stream()
 			.filter(product -> product.item() == CoreItems.BEESWAX.item())
 			.findFirst()
 			.orElse(null);
 		if (beeswax == null) {
-			helper.fail("Honey comb no longer lists beeswax among its products: " + honeyComb.getAllProducts());
+			helper.fail("Honey comb no longer lists beeswax among its products: " + honeyComb.products());
 			return;
 		}
 		if (beeswax.chance() != 1.0f) {
@@ -177,7 +177,7 @@ public class CentrifugeProductDispatchTest {
 		}
 
 		// A guaranteed product must actually be produced.
-		List<ItemStack> produced = honeyComb.getProducts(RandomSource.create(0), 1.0);
+		List<ItemStack> produced = honeyComb.resolveResults(RandomSource.create(0), 1.0);
 		boolean gotBeeswax = produced.stream().anyMatch(stack -> stack.is(CoreItems.BEESWAX.item()) && !stack.isEmpty());
 		if (!gotBeeswax) {
 			helper.fail("Honey comb did not produce its guaranteed beeswax output: " + produced);

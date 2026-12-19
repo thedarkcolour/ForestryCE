@@ -3,8 +3,9 @@
   "box": {
     "item": "forestry:carton"
   },
-  "id": "forestry:carpenter/kit_pickaxe",
+  "processing_steps": 20,
   "recipe": {
+    "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
       "#": {
@@ -23,6 +24,5 @@
       "count": 1,
       "id": "forestry:pickaxe_kit"
     }
-  },
-  "time": 20
+  }
 }

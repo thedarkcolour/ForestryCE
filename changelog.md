@@ -1,3 +1,41 @@
+## Forestry 3.0.0-alpha10
+- Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block
+- Removed `id` fields from all recipe types
+- Changed all recipe schemas to use new NeoForge APIs `SizedFluidIngredient`, `FluidIngredient`, and a `TagResult` borrowed from Ex Deorum. Fields with similar purpose will now have similar names (ex. `ingredient`, `fluid_ingredient`, `result`)
+
+## Forestry 3.0.0-alpha9
+- Remove Pulsating Dust (#113)
+- Remove Honey Pot (#189)
+- Remove Copper/Tin -> Bronze crafting recipe (must use Smelter now)
+- Fix wood recipes being incorrect (#439)
+- Fix open fence gates being destroyed by water (#451)
+- Fix Alveary Swarmer never placing swarm hives, thanks to otya128 (#460)
+- Fix Alvearies and Multifarms looking unformed on the client and crashing when clicked
+- Fix multiblocks failing to form when part of the structure is in a chunk that is not loaded yet
+- Fix bees sometimes disappearing from Apiaries, Bee Houses, and Alvearies after a restart
+- Fix Mushroom farms not growing mushrooms
+- Fix Gourd farms not planting the soil that gourds grow on
+- Fix farms breaking waterlogged blocks
+- Farms now show a missing resource error when they need to place soil but have none
+- Fix farms replacing farm base blocks in a row with soil and checking the wrong block before placing water
+- Fix pipettes infinitely extracting liquid from GUIs
+- Fix flammable fluids exploding when not near fire, instead of when near fire
+- Fix Cork, Plywood, and Plywood Sheet blocks burning at the wrong rate, acting as a permanent fire source, and turning straight into fire when lit
+- Bee jubilances are now data-driven. Datapacks can define them in the `bee_jubilance` folder, and bee species reference them by ID
+  - `requires_resource` jubilances now match blocks or a block tag instead of exact block states
+- API changes for addons:
+  - Add `createSpeciesProvider` to bee, tree, and butterfly species types, so addons can generate species JSON from the API alone
+  - Add `createEffectProvider`, `createJubilanceProvider`, `getEffectFactory`, and `getJubilanceFactory` to `IBeeSpeciesType`
+  - `IBeeSpeciesBuilder.setJubilance` now takes the ID of a registered jubilance instead of an instance
+- A bunch of internal code renaming to follow Vanilla's naming scheme
+
+## Forestry 3.0.0-alpha8
+- Fix Apiary not connecting to pipes, thanks to oneironautpebble
+- Add "hive_second_princess_chance" to the config from 1.12-era Forestry
+- Make Amber a Primeval specialty instead of a Vintage comb drop
+- Fix JEI hint translations for several items
+- Fix log spam for invalid species
+
 ## Forestry 3.0.0-alpha7
 - Fixed localization of Refractory Capsule and Wax Capsules
 - Wood localizations no longer use template "grammar" strings, and can be customized on a per-block basis, allowing for proper gendered language support (#110)
@@ -5,6 +43,7 @@
 - A bunch of internal code renaming
 - Items can now be assigned postage values through a new NeoForge Data Map, `forestry:postage`.
 - Fix Forester's Manual completely breaking when a recipe is missing
+- Fixed crepuscular bees not working in Twilight Forest
 - Bees now support different active and inactive alleles again, adding back a missing API feature from 1.20.1:
 ```json
 {

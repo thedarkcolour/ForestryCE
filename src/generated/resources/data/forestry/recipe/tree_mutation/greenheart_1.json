@@ -2,7 +2,6 @@
   "type": "forestry:tree_mutation",
   "chance": 0.05,
   "first": "forestry:kapok",
-  "id": "forestry:tree_mutation/greenheart_1",
   "result": "forestry:greenheart",
   "second": "forestry:teak"
 }

@@ -1,12 +1,11 @@
 {
   "type": "forestry:fabricator_smelting",
-  "id": "forestry:fabricator/smelting/wax_block",
-  "melting": 500,
-  "product": {
+  "ingredient": {
+    "item": "forestry:wax_block"
+  },
+  "melting_point": 500,
+  "result_fluid": {
     "amount": 1000,
     "id": "forestry:wax"
-  },
-  "resource": {
-    "item": "forestry:wax_block"
   }
 }

@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
+// todo remove replace with static method
 public class MoistenerRecipeBuilder {
 
 	private int timePerItem;
@@ -28,6 +29,6 @@ public class MoistenerRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new MoistenerRecipe(id, this.resource, this.product, this.timePerItem), null);
+		output.accept(id, new MoistenerRecipe(this.resource, this.product, this.timePerItem), null);
 	}
 }

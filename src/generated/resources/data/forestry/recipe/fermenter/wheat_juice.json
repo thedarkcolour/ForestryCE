@@ -1,14 +1,15 @@
 {
   "type": "forestry:fermenter",
-  "fermentationValue": 50,
-  "fluidResource": {
+  "fermentation_value": 50,
+  "fluid_ingredient": {
     "amount": 1,
-    "id": "forestry:fruit_juice"
+    "ingredient": {
+      "fluid": "forestry:fruit_juice"
+    }
   },
-  "id": "forestry:fermenter/wheat_juice",
-  "modifier": 1.5,
-  "output": "forestry:biomass",
-  "resource": {
+  "ingredient": {
     "tag": "c:crops/wheat"
-  }
+  },
+  "result_amount_multiplier": 1.5,
+  "result_fluid": "forestry:biomass"
 }

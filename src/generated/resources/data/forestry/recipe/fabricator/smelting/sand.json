@@ -1,17 +1,16 @@
 {
   "type": "forestry:fabricator_smelting",
-  "id": "forestry:fabricator/smelting/sand",
-  "melting": 3000,
-  "product": {
-    "amount": 1000,
-    "id": "forestry:liquid_glass"
-  },
-  "resource": [
+  "ingredient": [
     {
       "item": "minecraft:sand"
     },
     {
       "item": "minecraft:red_sand"
     }
-  ]
+  ],
+  "melting_point": 3000,
+  "result_fluid": {
+    "amount": 1000,
+    "id": "forestry:liquid_glass"
+  }
 }

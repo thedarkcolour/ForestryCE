@@ -1,9 +1,9 @@
 {
   "type": "forestry:centrifuge",
-  "id": "forestry:centrifuge/sculken_comb",
-  "input": {
+  "ingredient": {
     "item": "forestry:sculken_comb"
   },
+  "processing_steps": 20,
   "products": [
     {
       "chance": 1.0,
@@ -17,6 +17,5 @@
       "chance": 0.2,
       "item": "minecraft:sculk"
     }
-  ],
-  "time": 20
+  ]
 }

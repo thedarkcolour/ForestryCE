@@ -16,7 +16,7 @@ import forestry.core.data.JarScope;
  */
 public class AgricultureData extends ContentJarData {
 	public AgricultureData() {
-		super("farms", DataRoots.FARMS, Set.of(ForestryModuleIds.FARMING, ForestryModuleIds.CULTIVATION));
+		super("farms", DataRoots.FARMS, Set.of(ForestryModuleIds.FARMING));
 	}
 
 	@Override
@@ -26,6 +26,7 @@ public class AgricultureData extends ContentJarData {
 
 		jar.addServer(new JarLootTableProvider(jar.output(), jar.lookup(), AgricultureBlockLootTables::new));
 		jar.addServer(new AgricultureAdvancementProvider(jar.output(), jar.lookup(), jar.existingFileHelper()));
+		jar.addServer(new AgricultureDataMapProvider(jar.output(), jar.lookup()));
 		jar.addClient(new AgricultureBlockStateProvider(jar.output(), jar.existingFileHelper()));
 	}
 }

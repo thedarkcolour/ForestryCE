@@ -1,17 +1,16 @@
 {
   "type": "forestry:squeezer",
-  "chance": 0.0,
-  "id": "forestry:squeezer/honey_block",
-  "output": {
+  "fluid_product": {
     "stack": {
       "amount": 800,
       "id": "forestry:honey"
     }
   },
-  "resources": [
+  "ingredients": [
     {
       "item": "minecraft:honey_block"
     }
   ],
-  "time": 60
+  "processing_steps": 60,
+  "remnants_chance": 0.0
 }
