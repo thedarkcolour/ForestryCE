@@ -16,6 +16,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import forestry.api.lepidopterology.ForestryButterflySpecies;
 import forestry.api.lepidopterology.genetics.ButterflyLifeStage;
 
+import static forestry.core.platform.tab.ForestryCreativeTabs.tabKey;
+
 /**
  * The lepidopterology creative tab. Ordering keys are built from tab ids rather than tab objects so
  * this module does not depend on the others' holder classes.
@@ -27,8 +29,15 @@ public class LepidopterologyCreativeTab {
 	public static final FeatureCreativeTab LEPIDOPTEROLOGY = REGISTRY.creativeTab("lepidopterology", tab -> {
 		tab.icon(() -> SpeciesUtil.BUTTERFLY_TYPE.get().createStack(ForestryButterflySpecies.MONARCH, ButterflyLifeStage.BUTTERFLY));
 		tab.displayItems(LepidopterologyCreativeTab::addLepidopterologyItems);
-		tab.withTabsBefore(ForestryCreativeTabs.tabKey("arboriculture"));
-		tab.withTabsAfter(ForestryCreativeTabs.tabKey("agriculture"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"),
+			tabKey("apiculture"),
+			tabKey("arboriculture"));
+		tab.withTabsAfter(
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 
 	static void addLepidopterologyItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {

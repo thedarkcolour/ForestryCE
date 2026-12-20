@@ -24,6 +24,8 @@ import forestry.arboriculture.features.ArboricultureBlocks;
 import forestry.arboriculture.features.ArboricultureItems;
 import forestry.arboriculture.features.CharcoalBlocks;
 
+import static forestry.core.platform.tab.ForestryCreativeTabs.tabKey;
+
 /**
  * The arboriculture creative tab. Ordering keys are built from tab ids rather than tab objects so
  * this module does not depend on the others' holder classes.
@@ -34,9 +36,16 @@ public class ArboricultureCreativeTab {
 
 	public static final FeatureCreativeTab ARBORICULTURE = REGISTRY.creativeTab("arboriculture", tab -> {
 		tab.icon(() -> SpeciesUtil.TREE_TYPE.get().createStack(ForestryTreeSpecies.OAK, TreeLifeStage.SAPLING));
-		tab.withTabsBefore(ForestryCreativeTabs.tabKey("apiculture"));
-		tab.withTabsAfter(ForestryCreativeTabs.tabKey("lepidopterology"));
 		tab.displayItems(ArboricultureCreativeTab::addArboricultureItems);
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"),
+			tabKey("apiculture"));
+		tab.withTabsAfter(
+			tabKey("lepidopterology"),
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 
 	static void addArboricultureItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {
@@ -112,7 +121,7 @@ public class ArboricultureCreativeTab {
 	 * The event appends rather than splices, so these land at the end of that tab.
 	 */
 	public static void addToForestryTab(BuildCreativeModeTabContentsEvent event) {
-		if (event.getTabKey() == ForestryCreativeTabs.tabKey("forestry")) {
+		if (event.getTabKey() == tabKey("forestry")) {
 			event.accept(ArboricultureItems.GRAFTER);
 			event.accept(ArboricultureItems.PROVEN_GRAFTER);
 			event.accept(ArboricultureItems.AMBER_SAPLING_FOSSIL);

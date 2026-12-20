@@ -52,19 +52,39 @@ public class ForestryCreativeTabs {
 		tab.icon(CoreItems.PORTABLE_ANALYZER::stack);
 		tab.displayItems(ForestryCreativeTabs::addForestryItems);
 		tab.withTabsBefore(CreativeModeTabs.SPAWN_EGGS);
-		tab.withTabsAfter(tabKey("building_blocks"), tabKey("storage"), tabKey("apiculture"), tabKey("arboriculture"), tabKey("lepidopterology"));
+		tab.withTabsAfter(
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"),
+			tabKey("apiculture"),
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"),
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 	public static final FeatureCreativeTab BUILDING = REGISTRY.creativeTab("building_blocks", tab -> {
 		tab.icon(() -> CoreBlocks.METAL_PLATING.get(MetalPlatingBlockType.BLUE).stack());
 		tab.displayItems(ForestryCreativeTabs::addBuildingItems);
-		tab.withTabsBefore(tabKey("forestry"));
-		tab.withTabsAfter(tabKey("apiculture"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey());
+		tab.withTabsAfter(
+			tabKey("agriculture"),
+			tabKey("apiculture"),
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"),
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 	public static final FeatureCreativeTab STORAGE = REGISTRY.creativeTab("storage", tab -> {
 		tab.icon(BackpackItems.MINER_BACKPACK::stack);
 		tab.displayItems(ForestryCreativeTabs::addStorageItems);
-		tab.withTabsBefore(tabKey("agriculture"));
-		tab.withTabsAfter(tabKey("mail"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"),
+			tabKey("apiculture"),
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"),
+			tabKey("mail"));
 	});
 
 	/**

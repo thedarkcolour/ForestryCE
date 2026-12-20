@@ -25,6 +25,8 @@ import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
+import static forestry.core.platform.tab.ForestryCreativeTabs.tabKey;
+
 /**
  * The apiculture creative tab. Ordering keys are built from tab ids rather than tab objects so
  * this module does not depend on the others' holder classes.
@@ -36,8 +38,15 @@ public class ApicultureCreativeTab {
 	public static final FeatureCreativeTab APICULTURE = REGISTRY.creativeTab("apiculture", tab -> {
 		tab.icon(() -> SpeciesUtil.BEE_TYPE.get().createStack(ForestryBeeSpecies.FOREST, BeeLifeStage.QUEEN));
 		tab.displayItems(ApicultureCreativeTab::addApicultureItems);
-		tab.withTabsBefore(ForestryCreativeTabs.tabKey("building_blocks"));
-		tab.withTabsAfter(ForestryCreativeTabs.tabKey("arboriculture"));
+		tab.withTabsBefore(
+			ForestryCreativeTabs.FORESTRY.getKey(),
+			ForestryCreativeTabs.BUILDING.getKey(),
+			tabKey("agriculture"));
+		tab.withTabsAfter(
+			tabKey("arboriculture"),
+			tabKey("lepidopterology"),
+			tabKey("mail"),
+			ForestryCreativeTabs.STORAGE.getKey());
 	});
 
 	static void addApicultureItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {
@@ -101,7 +110,7 @@ public class ApicultureCreativeTab {
 	 * The event appends rather than splices, so these land at the end of that tab.
 	 */
 	public static void addToForestryTab(BuildCreativeModeTabContentsEvent event) {
-		if (event.getTabKey() == ForestryCreativeTabs.tabKey("forestry")) {
+		if (event.getTabKey() == tabKey("forestry")) {
 			event.accept(ApicultureItems.SMOKER);
 			event.accept(ApicultureItems.AMBER_DRONE);
 		}
