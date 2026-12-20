@@ -4,7 +4,8 @@
       "template": "forestry:carpenter/base",
       "as": "recipe",
       "using": {
-        "item": "#item"
+        "item": "#item",
+        "recipe": "#recipe"
       },
       "x": 0,
       "y": 4
@@ -13,7 +14,8 @@
       "template": "forestry:carpenter/base",
       "as": "recipe2",
       "using": {
-        "item": "#item2"
+        "item": "#item2",
+        "recipe": "#recipe2"
       },
       "x": 0,
       "y": 84,

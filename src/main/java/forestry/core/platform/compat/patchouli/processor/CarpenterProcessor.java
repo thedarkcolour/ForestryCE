@@ -6,8 +6,10 @@ import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.RecipeUtils;
 import forestry.core.content.machines.features.FactoryRecipeTypes;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -28,11 +30,35 @@ public class CarpenterProcessor implements IComponentProcessor {
 	@Override
 	public void setup(Level level, IVariableProvider variables) {
 		this.output = variables.get("item", level.registryAccess()).as(ItemStack.class, ItemStack.EMPTY);
-		this.recipe = RecipeUtils.getRecipeByOutput(FactoryRecipeTypes.CARPENTER, level.registryAccess(), this.output);
 
-		if (this.recipe == null) {
-			Forestry.LOGGER.warn("No carpenter recipe with output {}, showing an empty recipe in the guide", this.output);
+		// an optional recipe ID can be specified in the case where an item has multiple recipes
+		if (variables.has("recipe")) {
+			String id = variables.get("recipe", level.registryAccess()).asString();
+			this.recipe = getRecipeById(level, id);
+
+			if (this.recipe == null) {
+				Forestry.LOGGER.warn("No carpenter recipe with ID {}, showing an empty recipe in the guide", id);
+			}
+		} else {
+			this.recipe = RecipeUtils.getRecipeByOutput(FactoryRecipeTypes.CARPENTER, level.registryAccess(), this.output);
+
+			if (this.recipe == null) {
+				Forestry.LOGGER.warn("No carpenter recipe with output {}, showing an empty recipe in the guide", this.output);
+			}
 		}
+	}
+
+	@Nullable
+	private static ICarpenterRecipe getRecipeById(Level level, String name) {
+		ResourceLocation id = ResourceLocation.tryParse(name);
+		if (id == null) {
+			return null;
+		}
+		return level.getRecipeManager().byKey(id)
+			.map(RecipeHolder::value)
+			.filter(ICarpenterRecipe.class::isInstance)
+			.map(ICarpenterRecipe.class::cast)
+			.orElse(null);
 	}
 
 	@Override

@@ -9,8 +9,11 @@
       "text": "for.gui.book.patchouli.entry.core.bog_earth1"
     },
     {
-      "type": "forestry:carpenter/single",
-      "item": "forestry:bog_earth"
+      "type": "forestry:carpenter/double",
+      "item": "forestry:bog_earth",
+      "recipe": "forestry:carpenter/bog_earth",
+      "item2": "forestry:bog_earth",
+      "recipe2": "forestry:carpenter/bog_earth_mud"
     }
   ]
 }
