@@ -1,5 +1,8 @@
 ## Forestry 3.0.0-alpha11
 - Fix Worktable being unable to craft most recipes
+- Fix frames resetting production speed to 1x at 10x or more
+- Fix genetic decay only using the last frame in an apiary
+- Fix Forester's Manual not loading when Mail isn't installed (#469)
 
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block
