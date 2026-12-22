@@ -2,6 +2,7 @@ package forestry.core.features;
 
 import forestry.api.core.genetics.IGenome;
 import forestry.api.modules.ForestryModuleIds;
+import forestry.core.content.backpacks.BackpackMode;
 import forestry.core.platform.registration.FeatureProvider;
 import forestry.core.platform.registration.IFeatureRegistry;
 import forestry.core.platform.registration.ModFeatureRegistry;
@@ -74,6 +75,14 @@ public class CoreDataComponents {
 
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ITEM_INVENTORY_UID =
 		intComponent("item_inventory_uid");
+
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<BackpackMode>> BACKPACK_MODE =
+		DATA_COMPONENT_TYPES.register(
+			"backpack_mode",
+			() -> DataComponentType.<BackpackMode>builder()
+				.persistent(BackpackMode.CODEC)
+				.networkSynchronized(BackpackMode.STREAM_CODEC)
+				.build());
 
 	private static DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> booleanComponent(String id) {
 		return DATA_COMPONENT_TYPES.register(id, () -> DataComponentType.<Boolean>builder()

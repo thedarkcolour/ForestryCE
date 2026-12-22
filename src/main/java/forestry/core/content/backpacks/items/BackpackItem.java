@@ -15,13 +15,13 @@ import forestry.core.platform.util.NetworkUtil;
 import forestry.core.content.backpacks.BackpackMode;
 import forestry.core.content.backpacks.gui.BackpackMenu;
 import forestry.core.content.backpacks.inventory.BackpackInventory;
+import forestry.core.features.CoreDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -125,7 +125,12 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 			nextMode++;
 		}
 		nextMode %= BackpackMode.VALUES.length;
-		itemstack.setDamageValue(nextMode);
+		BackpackMode next = BackpackMode.VALUES[nextMode];
+		if (next == BackpackMode.NEUTRAL) {
+			itemstack.remove(CoreDataComponents.BACKPACK_MODE);
+		} else {
+			itemstack.set(CoreDataComponents.BACKPACK_MODE, next);
+		}
 	}
 
 	@Nullable
@@ -223,9 +228,7 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 			return BackpackMode.NEUTRAL;
 		}
 
-		int meta = Mth.clamp(backpack.getDamageValue(), 0, 3);
-
-		return BackpackMode.VALUES[meta];
+		return backpack.getOrDefault(CoreDataComponents.BACKPACK_MODE, BackpackMode.NEUTRAL);
 	}
 
 	public static EnumBackpackType getType(ItemStack backpack) {
