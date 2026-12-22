@@ -44,12 +44,9 @@ public abstract class AIButterflyBase extends Goal {
 	}
 
 	private boolean validateDestination(Vec3 dest, boolean allowFluids) {
-		if (dest.y < 1) {
-			return false;
-		}
 		BlockPos pos = BlockPos.containing(dest);
 		Level level = this.entity.level();
-		if (!level.hasChunkAt(pos)) {
+		if (level.isOutsideBuildHeight(pos) || !level.hasChunkAt(pos)) {
 			return false;
 		}
 		BlockState blockState = level.getBlockState(pos);
