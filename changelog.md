@@ -3,6 +3,7 @@
 - Fix enchanted items being deleted from Forestry inventories upon world reload
 - Fix bees/saplings crashing crafting grids when Butterflies mod is installed
 - Fix letters kicking players from world when putting an enchanted item into a letter
+- Fix Padauk and Kauri trees crashing server when branches can't be placed
 - Fix frames resetting production speed to 1x at 10x or more, thanks to chonkzilla (#482)
 - Fix genetic decay only using the last frame in an apiary, thanks to chonkzilla (#481)
 - Fix Forester's Manual not loading when Mail isn't installed (#469)

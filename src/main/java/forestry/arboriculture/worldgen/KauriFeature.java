@@ -25,7 +25,7 @@ public class KauriFeature extends ForestryTreeFeature {
 		int count = rand.nextIntBetweenInclusive((int) (this.girth * 4.5f), (int) (this.girth * 6.5f));
 		int branchWidth = (int) (this.height / 2f);
 
-		while (branchCoords.size() <= count) {
+		for (int i = 0; i < BRANCH_ATTEMPTS_PER_GIRTH * this.girth && branchCoords.size() <= count; i++) {
 			// Make a nest of branches at the top of the tree. Account for very small trees.
 			int branchPos = rand.nextIntBetweenInclusive(Math.max(this.height - 8, 2), this.height);
 
