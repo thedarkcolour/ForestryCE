@@ -30,7 +30,7 @@ public class ButterflyMatingRecipe extends CustomRecipe {
 			ItemStack stack = grid.getItem(i);
 
 			if (!stack.isEmpty()) {
-				ButterflyLifeStage stage = (ButterflyLifeStage) IIndividualHandlerItem.getLifeStage(stack);
+				ILifeStage stage = IIndividualHandlerItem.getLifeStage(stack);
 				if (stage == null) {
 					return false;
 				} else {
