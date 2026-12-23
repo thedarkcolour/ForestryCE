@@ -24,6 +24,6 @@ public class MailDataComponents {
 			"letter_data",
 			() -> DataComponentType.<Letter>builder()
 				.persistent(Letter.CODEC)
-				.networkSynchronized(ByteBufCodecs.fromCodec(Letter.CODEC))
+				.networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Letter.CODEC))
 				.build());
 }
