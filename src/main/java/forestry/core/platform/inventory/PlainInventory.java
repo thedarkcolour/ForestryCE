@@ -90,12 +90,12 @@ public class PlainInventory implements Container, INbtWritable, INbtReadable {
 	/* INBTagable */
 	@Override
 	public void read(CompoundTag CompoundNBT, HolderLookup.Provider registries) {
-		InventoryUtil.readFromNBT(this, this.name, CompoundNBT);
+		InventoryUtil.readFromNBT(this, this.name, CompoundNBT, registries);
 	}
 
 	@Override
 	public CompoundTag write(CompoundTag CompoundNBT, HolderLookup.Provider registries) {
-		InventoryUtil.writeToNBT(this, this.name, CompoundNBT);
+		InventoryUtil.writeToNBT(this, this.name, CompoundNBT, registries);
 		return CompoundNBT;
 	}
 

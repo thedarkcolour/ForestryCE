@@ -147,12 +147,12 @@ public class InventoryAdapter implements IInventoryAdapter, IStreamable {
 	/* SAVING & LOADING */
 	@Override
 	public void read(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		InventoryUtil.readFromNBT(this, this.inventory.getName(), compoundNBT);
+		InventoryUtil.readFromNBT(this, this.inventory.getName(), compoundNBT, registries);
 	}
 
 	@Override
 	public CompoundTag write(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		InventoryUtil.writeToNBT(this, this.inventory.getName(), compoundNBT);
+		InventoryUtil.writeToNBT(this, this.inventory.getName(), compoundNBT, registries);
 		return compoundNBT;
 	}
 

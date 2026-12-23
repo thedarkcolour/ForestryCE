@@ -1,12 +1,14 @@
-## Forestry 3.0.0-alpha11
+## Forestry 3.1.0
 - Fix Worktable being unable to craft most recipes
-- Fix frames resetting production speed to 1x at 10x or more
-- Fix genetic decay only using the last frame in an apiary
+- Fix enchanted items being deleted from Forestry inventories upon world reload
+- Fix frames resetting production speed to 1x at 10x or more, thanks to chonkzilla (#482)
+- Fix genetic decay only using the last frame in an apiary, thanks to chonkzilla (#481)
 - Fix Forester's Manual not loading when Mail isn't installed (#469)
 - Spearkiller's patches (#480)
   - Fixed weird ordering of creative tabs when not all modules were installed
   - Fixed Bog Earth not being craftable
   - Added Bog Earth crafting recipe using Mud, yields more Bog Earth than when using Sand
+- Updated Chinese (zh_cn) translation, thanks to ChuijkYahus (#433)
 
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block

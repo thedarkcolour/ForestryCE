@@ -75,7 +75,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 			String slotKey = getSlotNBTKey(i);
 			if (nbtSlots.contains(slotKey)) {
 				CompoundTag itemNbt = nbtSlots.getCompound(slotKey);
-				ItemStack itemStack = InventoryUtil.deserializeItemStack(itemNbt);
+				ItemStack itemStack = InventoryUtil.deserializeItemStack(itemNbt, this.player.registryAccess());
 				this.inventoryStacks.set(i, itemStack);
 			} else {
 				this.inventoryStacks.set(i, ItemStack.EMPTY);
@@ -194,7 +194,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 			ItemStack itemStack = getItem(i);
 			if (!itemStack.isEmpty()) {
 				String slotKey = getSlotNBTKey(i);
-				CompoundTag itemNbt = InventoryUtil.serializeItemStack(itemStack);
+				CompoundTag itemNbt = InventoryUtil.serializeItemStack(itemStack, this.player.registryAccess());
 				slotsNbt.put(slotKey, itemNbt);
 			}
 		}
@@ -277,7 +277,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 		if (itemstack.isEmpty()) {
 			slotNbt.remove(slotKey);
 		} else {
-			slotNbt.put(slotKey, InventoryUtil.serializeItemStack(itemstack));
+			slotNbt.put(slotKey, InventoryUtil.serializeItemStack(itemstack, this.player.registryAccess()));
 		}
 		NBTUtilForestry.setItemStackTag(parent, nbt);
 	}

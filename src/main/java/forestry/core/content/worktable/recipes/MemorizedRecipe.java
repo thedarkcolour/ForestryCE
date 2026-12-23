@@ -165,7 +165,7 @@ public class MemorizedRecipe implements INbtWritable, INbtReadable, IStreamable 
 
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries) {
-		InventoryUtil.readFromNBT(this.craftMatrix, "inventory", nbt);
+		InventoryUtil.readFromNBT(this.craftMatrix, "inventory", nbt, registries);
 		this.lastUsed = nbt.getLong("LastUsed");
 		this.locked = nbt.getBoolean("Locked");
 
@@ -192,7 +192,7 @@ public class MemorizedRecipe implements INbtWritable, INbtReadable, IStreamable 
 
 	@Override
 	public CompoundTag write(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		InventoryUtil.writeToNBT(this.craftMatrix, "inventory", compoundNBT);
+		InventoryUtil.writeToNBT(this.craftMatrix, "inventory", compoundNBT, registries);
 		compoundNBT.putLong("LastUsed", this.lastUsed);
 		compoundNBT.putBoolean("Locked", this.locked);
 		compoundNBT.putInt("SelectedRecipe", this.selectedRecipe);
