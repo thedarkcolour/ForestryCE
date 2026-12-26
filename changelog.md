@@ -1,3 +1,11 @@
+## Forestry 2.12.0
+- Fix Padauk and Kauri trees crashing server when branches can't be placed
+- Fix Combustion Engine bugs
+  - Immediately burning all fuel when coolant runs out
+  - Treating any amount of coolant as 1000 mB
+  - Replacing a better coolant with a worse one not decreasing efficiency
+  - FluidStack.setAmount crashing if burnTime rounded down to 0 
+
 ## Forestry 2.11.2
 - Fix pipettes infinitely extracting liquid from GUIs
 - Fix flammable fluids exploding when not near fire, instead of when near fire

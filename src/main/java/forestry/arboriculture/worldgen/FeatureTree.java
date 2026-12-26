@@ -12,6 +12,9 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public abstract class FeatureTree extends FeatureArboriculture {
+	// caps number of branch attempts to prevent server crash if branch always fails to place
+	protected static final int BRANCH_ATTEMPTS_PER_GIRTH = 25;
+
 	private final int minHeight;
 	private final int maxHeight = 80;
 

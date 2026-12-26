@@ -47,13 +47,13 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	private final FilteredTank coolantTank;
 	private final TankManager tankManager;
 	private float burnTime;
-	private int coolantTime;
 	//upgrades
 	private final InventoryAdapter sockets = new InventoryAdapter(1, "sockets");
 	private float outputBoost = 1.0f;
 	private float outputMult = 1.0f;
 	private float efficiencyMult = 1.0f;
 	private float burnRate = 1.0f;
+	private float coolantMult = 0.0f;
 
 	private final LazyOptional<IFluidHandler> fluidCap;
 
@@ -113,15 +113,18 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 		if (this.waterTank.isEmpty()) {
 			FluidStack fluidStack = this.coolantTank.drainInternal(BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE);
 			if (!fluidStack.isEmpty()) {
-				fluidStack.setAmount(determineCoolantTime(fluidStack));
+				fluidStack.setAmount((int) ((long) determineCoolantTime(fluidStack) * fluidStack.getAmount() / BUCKET_VOLUME));
 				this.waterTank.setCapacity(fluidStack.getAmount());
 				this.waterTank.setFluid(fluidStack);
-				if (water.getFluid() != fluidStack.getFluid()) {
-					removeEngineUpgrade(0, determineCoolantModifier(water) / 100f, 0);
-					applyEngineUpgrade(0, determineCoolantModifier(fluidStack) / 100f, 0);
-				}
 			}
+			updateCoolantModifier();
 		}
+	}
+
+	private void updateCoolantModifier() {
+		removeEngineUpgrade(0, this.coolantMult, 0);
+		this.coolantMult = determineCoolantModifier(this.waterTank.getFluid()) / 100f;
+		applyEngineUpgrade(0, this.coolantMult, 0);
 	}
 
 	@Override
@@ -137,7 +140,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 		this.currentOutput = 0;
 
 		if (isRedstoneActivated()) {
-			if (this.burnTime > 0 && !this.waterTank.isEmpty()) {
+			if (!this.burnTank.isEmpty() && !this.waterTank.isEmpty()) {
 				this.currentOutput = (int) (determineFuelValue(this.burnTank.getFluid()) * this.outputMult);
 				if (this.energyStorage.getMaxEnergyStored() - this.energyStorage.getEnergyStored() >= this.currentOutput) {
 					this.burnTime -= this.burnRate;
@@ -150,7 +153,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 				} else {
 					this.currentOutput = 0;
 				}
-			} else if (this.fuelTank.getFluidAmount() >= BUCKET_VOLUME) {
+			} else if (this.burnTank.isEmpty() && this.fuelTank.getFluidAmount() >= BUCKET_VOLUME) {
 				FluidStack fuel = this.fuelTank.drainInternal(BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE).copy();
 				int time = determineBurnTime(fuel);
 				if (!fuel.isEmpty()) {
@@ -224,7 +227,6 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 		super.saveAdditional(nbt);
 		this.tankManager.write(nbt);
 		nbt.putFloat("burnTime", this.burnTime);
-		nbt.putInt("coolantTime", this.coolantTime);
 		this.sockets.write(nbt);
 	}
 
@@ -233,7 +235,6 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 		super.load(nbt);
 		this.tankManager.read(nbt);
 		this.burnTime = nbt.getFloat("burnTime");
-		this.coolantTime = nbt.getInt("coolantTime");
 		this.sockets.read(nbt);
 
 		ItemStack chip = this.sockets.getItem(0);
@@ -243,8 +244,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 				chipset.onLoad(this);
 			}
 		}
-		if (!this.waterTank.isEmpty())
-			applyEngineUpgrade(0, determineCoolantModifier(this.waterTank.getFluid()) / 100f, 0);
+		updateCoolantModifier();
 	}
 
 	@Override
