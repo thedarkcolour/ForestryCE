@@ -12,7 +12,11 @@
   - Fixed weird ordering of creative tabs when not all modules were installed
   - Fixed Bog Earth not being craftable
   - Added Bog Earth crafting recipe using Mud, yields more Bog Earth than when using Sand
-- Updated Chinese (zh_cn) translation, thanks to ChuijkYahus (#433)
+- Updated Chinese (zh_cn) translation, thanks to ChuijkYahus (#433, 489)
+- Fixed Combustion Engine bugs
+  - Immediately burning all fuel when coolant runs out
+  - Treating any amount of coolant as 1000 mB
+  - Replacing a better coolant with a worse one not decreasing efficiency
 
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block

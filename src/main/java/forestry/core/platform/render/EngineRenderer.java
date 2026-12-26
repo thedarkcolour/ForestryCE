@@ -133,7 +133,7 @@ public class EngineRenderer implements BlockEntityRenderer<EngineBlockEntity> {
 
 		if (engine.hasLevel()) {
 			progress = engine.progress;
-			if (engine.stagePiston != 0) {
+			if (engine.pistonMoving) {
 				float smoothing = engine.pistonSpeedServer * partialTick;
 				progress = (progress + smoothing);
 			}

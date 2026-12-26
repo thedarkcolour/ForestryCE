@@ -97,7 +97,6 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 
 	@Override
 	public void burn() {
-
         this.currentOutput = 0;
 
 		if (this.burnTime > 0) {
@@ -107,7 +106,7 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 			if (isRedstoneActivated()) {
                 this.currentOutput = (int) (determineFuelValue(this.fuel) * this.outputMultCap);
                 this.energyStorage.generateEnergy(this.currentOutput);
-                this.level.updateNeighbourForOutputSignal(this.worldPosition, getBlockState().getBlock());    //TODO - I thuink
+                this.level.updateNeighbourForOutputSignal(this.worldPosition, getBlockState().getBlock());
 			}
 		} else if (isRedstoneActivated()) {
 			int fuelSlot = getFuelSlot();
@@ -162,7 +161,6 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 
 	@Override
 	public void generateHeat() {
-
 		int heatToAdd = 0;
 
 		if (isBurning()) {
@@ -177,7 +175,6 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 	}
 
 	private void addAsh(int amount) {
-
         this.ashProduction += amount;
 		if (this.ashProduction < this.ashForItem) {
 			return;
@@ -198,17 +195,11 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
         this.ashProduction = 0;
 	}
 
-	/**
-	 * Returns the fuel value (power per cycle) an item of the passed ItemStack provides
-	 */
 	private static int determineFuelValue(ItemStack fuel) {
 		PeatEngineFuel peatFuel = fuel.getItemHolder().getData(ForestryDataMaps.PEAT_FUELS);
 		return peatFuel != null ? peatFuel.powerPerCycle() : 0;
 	}
 
-	/**
-	 * Returns the fuel value (power per cycle) an item of the passed ItemStack provides
-	 */
 	private static int determineBurnDuration(ItemStack fuel) {
 		PeatEngineFuel peatFuel = fuel.getItemHolder().getData(ForestryDataMaps.PEAT_FUELS);
 		return peatFuel != null ? peatFuel.burnDuration() : 0;

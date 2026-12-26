@@ -2,17 +2,17 @@ package forestry.core.content.energy.tiles;
 
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
-import forestry.core.platform.config.Constants;
-import forestry.core.platform.network.IStreamableGui;
-import forestry.core.platform.network.packets.PacketActiveUpdate;
-import forestry.core.platform.tile.IActivatable;
-import forestry.core.platform.tile.TemperatureState;
-import forestry.core.platform.tile.BaseBlockEntity;
-import forestry.core.platform.util.NetworkUtil;
 import forestry.core.content.energy.EnergyHelper;
 import forestry.core.content.energy.EnergyTransferMode;
 import forestry.core.content.energy.ForestryEnergyStorage;
 import forestry.core.content.energy.blocks.EngineBlock;
+import forestry.core.platform.config.Constants;
+import forestry.core.platform.network.IStreamableGui;
+import forestry.core.platform.network.packets.PacketActiveUpdate;
+import forestry.core.platform.tile.BaseBlockEntity;
+import forestry.core.platform.tile.IActivatable;
+import forestry.core.platform.tile.TemperatureState;
+import forestry.core.platform.util.NetworkUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -22,8 +22,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nullable;
@@ -31,16 +29,11 @@ import javax.annotation.Nullable;
 public abstract class EngineBlockEntity extends BaseBlockEntity implements IActivatable, IStreamableGui {
 	private static final int CANT_SEND_ENERGY_TIME = 20;
 
-	private boolean active = false; // Used for smp.
 	private int cantSendEnergyCountdown = CANT_SEND_ENERGY_TIME;
-	/**
-	 * Indicates whether the piston is receding from or approaching the
-	 * combustion chamber
-	 */
-	public int stagePiston = 0;
-	/**
-	 * Piston speed as supplied by the server
-	 */
+	// whether engine is burning fuel, supplied from the server
+	private boolean active = false;
+	public boolean pistonMoving = false;
+	// piston speed, supplied from the server
 	public float pistonSpeedServer = 0;
 
 	protected int currentOutput = 0;
@@ -63,10 +56,10 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 	}
 
 	protected void addHeat(int i) {
-        this.heat += i;
+		this.heat += i;
 
 		if (this.heat > this.maxHeat) {
-            this.heat = this.maxHeat;
+			this.heat = this.maxHeat;
 		}
 	}
 
@@ -80,18 +73,17 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 
 	protected abstract void burn();
 
-
 	@Override
 	public void clientTick(Level level, BlockPos pos, BlockState state) {
-		if (this.stagePiston != 0) {
-            this.progress += this.pistonSpeedServer;
+		if (this.pistonMoving) {
+			this.progress += this.pistonSpeedServer;
 
 			if (this.progress > 1) {
-                this.stagePiston = 0;
-                this.progress = 0;
+				this.pistonMoving = false;
+				this.progress = 0;
 			}
 		} else if (this.active) {
-            this.stagePiston = 1;
+			this.pistonMoving = true;
 		}
 	}
 
@@ -99,9 +91,9 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 	public void serverTick(Level level, BlockPos pos, BlockState state) {
 		TemperatureState energyState = getTemperatureState();
 		if (energyState == TemperatureState.MELTING && this.heat > 0) {
-            this.forceCooldown = true;
+			this.forceCooldown = true;
 		} else if (this.forceCooldown && this.heat <= 0) {
-            this.forceCooldown = false;
+			this.forceCooldown = false;
 		}
 
 		IErrorLogic errorLogic = getErrorLogic();
@@ -117,29 +109,28 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 
 		float newPistonSpeed = getPistonSpeed();
 		if (newPistonSpeed != this.pistonSpeedServer) {
-            this.pistonSpeedServer = newPistonSpeed;
+			this.pistonSpeedServer = newPistonSpeed;
 			sendNetworkUpdate();
 		}
 
-		if (this.stagePiston != 0) {
-            this.progress += this.pistonSpeedServer;
+		if (this.pistonMoving) {
+			// update piston animation and deliver power
+			this.progress += this.pistonSpeedServer;
 
 			EnergyHelper.sendEnergy(this.energyStorage, facing, tile);
 
-			if (this.progress > 0.25 && this.stagePiston == 1) {
-                this.stagePiston = 2;
-			} else if (this.progress >= 0.5) {
-                this.progress = 0;
-                this.stagePiston = 0;
+			if (this.progress >= 0.5) {
+				this.progress = 0;
+				this.pistonMoving = false;
 			}
 		} else if (enabledRedstone && EnergyHelper.isEnergyReceiverOrEngine(facing.getOpposite(), tile)) {
 			if (EnergyHelper.canSendEnergy(this.energyStorage, facing, tile)) {
-                this.stagePiston = 1; // If we can transfer energy, start running
+				this.pistonMoving = true; // If we can transfer energy, start running
 				setActive(true);
-                this.cantSendEnergyCountdown = CANT_SEND_ENERGY_TIME;
+				this.cantSendEnergyCountdown = CANT_SEND_ENERGY_TIME;
 			} else {
 				if (isActive()) {
-                    this.cantSendEnergyCountdown--;
+					this.cantSendEnergyCountdown--;
 					if (this.cantSendEnergyCountdown <= 0) {
 						setActive(false);
 					}
@@ -155,7 +146,7 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 		if (mayBurn()) {
 			burn();
 		} else {
-            this.energyStorage.drainEnergy(20);
+			this.energyStorage.drainEnergy(20);
 		}
 	}
 
@@ -241,19 +232,19 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 	@Override
 	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.loadAdditional(nbt, registries);
-        this.energyStorage.read(nbt, registries);
+		this.energyStorage.read(nbt, registries);
 
-        this.heat = nbt.getInt("EngineHeat");
+		this.heat = nbt.getInt("EngineHeat");
 
-        this.progress = nbt.getFloat("EngineProgress");
-        this.forceCooldown = nbt.getBoolean("ForceCooldown");
+		this.progress = nbt.getFloat("EngineProgress");
+		this.forceCooldown = nbt.getBoolean("ForceCooldown");
 	}
 
 
 	@Override
 	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.saveAdditional(nbt, registries);
-        this.energyStorage.write(nbt, registries);
+		this.energyStorage.write(nbt, registries);
 
 		nbt.putInt("EngineHeat", this.heat);
 		nbt.putFloat("EngineProgress", this.progress);
@@ -267,17 +258,16 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 		data.writeBoolean(this.active);
 		data.writeInt(this.heat);
 		data.writeFloat(this.pistonSpeedServer);
-        this.energyStorage.writeData(data);
+		this.energyStorage.writeData(data);
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public void readData(RegistryFriendlyByteBuf data) {
 		super.readData(data);
-        this.active = data.readBoolean();
-        this.heat = data.readInt();
-        this.pistonSpeedServer = data.readFloat();
-        this.energyStorage.readData(data);
+		this.active = data.readBoolean();
+		this.heat = data.readInt();
+		this.pistonSpeedServer = data.readFloat();
+		this.energyStorage.readData(data);
 	}
 
 	@Override
@@ -285,15 +275,15 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 		data.writeInt(this.currentOutput);
 		data.writeInt(this.heat);
 		data.writeBoolean(this.forceCooldown);
-        this.energyStorage.writeData(data);
+		this.energyStorage.writeData(data);
 	}
 
 	@Override
 	public void readGuiData(RegistryFriendlyByteBuf data) {
-        this.currentOutput = data.readInt();
-        this.heat = data.readInt();
-        this.forceCooldown = data.readBoolean();
-        this.energyStorage.readData(data);
+		this.currentOutput = data.readInt();
+		this.heat = data.readInt();
+		this.forceCooldown = data.readBoolean();
+		this.energyStorage.readData(data);
 	}
 
 	public ForestryEnergyStorage getEnergyManager() {
