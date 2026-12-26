@@ -1,4 +1,5 @@
 ## Forestry 2.12.0
+- Add `bog_earth_maturation_chance` config option to `forestry-server.toml` speed up Bog Earth to Peat maturation. 
 - Fix Padauk and Kauri trees crashing server when branches can't be placed
 - Fix Combustion Engine bugs
   - Immediately burning all fuel when coolant runs out

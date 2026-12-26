@@ -1,5 +1,6 @@
 package forestry.core.blocks;
 
+import forestry.core.config.ForestryConfig;
 import forestry.core.features.CoreBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,14 +40,13 @@ public class BlockBogEarth extends Block {
 	}
 
 	@Override
-	public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand) {
-		if (world.isClientSide || world.random.nextInt(13) != 0) {
+	public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand) {
+		if (world.isClientSide || world.random.nextInt(ForestryConfig.SERVER.bogEarthMaturationChance.get()) != 0) {
 			return;
 		}
 
 		int maturity = state.getValue(MATURITY);
 		if (isMoistened(world, pos)) {
-			// todo remove the -1 and just make the property smaller
 			if (maturity < maturityDelimiter - 1) {
 				world.setBlock(pos, state.setValue(MATURITY, maturity + 1), UPDATE_CLIENTS);
 			} else {
