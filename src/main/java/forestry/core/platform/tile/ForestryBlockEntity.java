@@ -36,7 +36,7 @@ import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import javax.annotation.Nullable;
 
 public abstract class ForestryBlockEntity extends BlockEntity implements IStreamable, IErrorLogicSource, WorldlyContainer, IFilterSlotDelegate, ITitled, ILocationProvider, MenuProvider {
-	private final ErrorLogic errorHandler = new ErrorLogic();
+	private final ErrorLogic errorLogic = new ErrorLogic();
 	private final AdjacentTileCache tileCache = new AdjacentTileCache(this);
 
 	private IInventoryAdapter inventory = FakeInventoryAdapter.INSTANCE;
@@ -146,7 +146,7 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 
 	@Override
 	public final IErrorLogic getErrorLogic() {
-		return this.errorHandler;
+		return this.errorLogic;
 	}
 
 	/* NAME */
