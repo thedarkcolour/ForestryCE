@@ -23,12 +23,12 @@ public class NaturalistBackpackItem extends BackpackItem {
 	@Override
 	protected void writeContainerData(ServerPlayer player, ItemStack stack, RegistryFriendlyByteBuf buffer) {
 		buffer.writeResourceLocation(this.typeId);
+		ItemStack.STREAM_CODEC.encode(buffer, stack);
 	}
 
-	// The lepidopterist backpack is registered by base, but the butterfly jar owns its species type. The
-	// menu needs that type, so a backpack whose type is missing stays shut rather than kicking the player.
 	@Override
 	protected void openGui(ServerPlayer serverPlayer, ItemStack heldItem) {
+		// safe check to avoid crash with Lepidopterist Backpack when Butterflies addon isn't installed
 		if (IForestryApi.INSTANCE.getGeneticManager().getSpeciesTypeSafe(this.typeId) == null) {
 			return;
 		}

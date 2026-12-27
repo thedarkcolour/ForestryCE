@@ -9,7 +9,7 @@ import forestry.core.platform.gui.ItemInventoryMenu;
 import forestry.core.platform.gui.NaturalistInventoryMenu;
 import forestry.core.platform.gui.IGuiSelectable;
 import forestry.core.platform.gui.INaturalistMenu;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -56,10 +56,10 @@ public class NaturalistBackpackMenu extends ItemInventoryMenu<BackpackInventory>
 		this.scrollData.set(0, Mth.clamp(row, 0, NaturalistInventoryMenu.MAX_SCROLL));
 	}
 
-	public static NaturalistBackpackMenu fromNetwork(int windowId, Inventory playerInventory, FriendlyByteBuf buffer) {
-		ResourceLocation typeId = buffer.readResourceLocation();
-		ItemStack parent = playerInventory.getSelected();
+	public static NaturalistBackpackMenu fromNetwork(int windowId, Inventory playerInv, RegistryFriendlyByteBuf extraData) {
+		ResourceLocation typeId = extraData.readResourceLocation();
+		ItemStack parent = ItemStack.STREAM_CODEC.decode(extraData);
 
-		return makeContainer(windowId, playerInventory.player, parent, typeId);
+		return makeContainer(windowId, playerInv.player, parent, typeId);
 	}
 }

@@ -39,7 +39,7 @@ public abstract class WithScreenItem extends ItemForestry {
 	}
 
 	protected void writeContainerData(ServerPlayer player, ItemStack stack, RegistryFriendlyByteBuf buffer) {
-		buffer.writeBoolean(player.getUsedItemHand() == InteractionHand.MAIN_HAND);
+		ItemStack.STREAM_CODEC.encode(buffer, stack);
 	}
 
 	@Override

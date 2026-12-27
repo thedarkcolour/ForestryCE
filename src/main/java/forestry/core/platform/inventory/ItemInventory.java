@@ -117,6 +117,10 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 		return isSameItemInventory(parent, itemStack);
 	}
 
+	public boolean isParentHeld() {
+		return getHand() != null;
+	}
+
 	protected ItemStack getParent() {
 		for (InteractionHand hand : InteractionHand.values()) {
 			ItemStack held = this.player.getItemInHand(hand);

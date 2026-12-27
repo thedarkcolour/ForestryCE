@@ -37,6 +37,10 @@ public abstract class ItemInventoryMenu<I extends ItemInventory> extends Forestr
 
 	@Override
 	public final boolean stillValid(Player PlayerEntity) {
+		// server only, the client's held stack can have a different UID until it syncs
+		if (this.player != null && !this.inventory.isParentHeld()) {
+			return false;
+		}
 		return this.inventory.stillValid(PlayerEntity);
 	}
 

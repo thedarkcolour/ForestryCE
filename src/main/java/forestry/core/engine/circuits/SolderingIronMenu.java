@@ -10,17 +10,16 @@ import forestry.core.platform.inventory.SolderingIronInventory;
 import forestry.core.platform.network.packets.PacketGuiLayoutSelect;
 import forestry.core.platform.network.packets.PacketGuiSelectRequest;
 import forestry.core.platform.util.NetworkUtil;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 public class SolderingIronMenu extends ItemInventoryMenu<SolderingIronInventory> implements IGuiSelectable {
-	public static SolderingIronMenu fromNetwork(int windowId, Inventory playerInv, FriendlyByteBuf extraData) {
-		InteractionHand hand = extraData.readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+	public static SolderingIronMenu fromNetwork(int windowId, Inventory playerInv, RegistryFriendlyByteBuf extraData) {
 		Player player = playerInv.player;
-		SolderingIronInventory inv = new SolderingIronInventory(player, player.getItemInHand(hand));
+		SolderingIronInventory inv = new SolderingIronInventory(player, ItemStack.STREAM_CODEC.decode(extraData));
 		return new SolderingIronMenu(windowId, player, inv);
 	}
 

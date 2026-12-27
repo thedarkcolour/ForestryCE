@@ -22,7 +22,9 @@
   - Now has correct tint and translations on item forms
 - Add `bog_earth_maturation_chance` config option to `forestry-server.toml` speed up Bog Earth to Peat maturation.
 - Fix incorrect moistened check on Bog Earth
-- Fix swapping a held item out of offhand while its inventory is open (ex. Portable Analyzer, Backpacks)
+- Fix bugs with items that have inventories (Portable Analyzer, Backpacks, Letters, Soldering Iron)
+  - Swapping a held item out of offhand while its inventory is open
+  - Opening an item from the offhand could lead to unexpected behavior
 
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block

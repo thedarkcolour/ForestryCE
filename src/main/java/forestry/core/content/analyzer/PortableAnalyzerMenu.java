@@ -3,17 +3,16 @@ package forestry.core.content.analyzer;
 import forestry.core.features.CoreMenuTypes;
 import forestry.core.platform.gui.slots.SlotFiltered;
 import forestry.core.platform.inventory.PortableAnalyzerInventory;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import forestry.core.platform.gui.ItemInventoryMenu;
 
 public class PortableAnalyzerMenu extends ItemInventoryMenu<PortableAnalyzerInventory> {
-	public static PortableAnalyzerMenu fromNetwork(int windowId, Inventory playerInv, FriendlyByteBuf extraData) {
-		InteractionHand hand = extraData.readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+	public static PortableAnalyzerMenu fromNetwork(int windowId, Inventory playerInv, RegistryFriendlyByteBuf extraData) {
 		Player player = playerInv.player;
-		PortableAnalyzerInventory inv = new PortableAnalyzerInventory(player, player.getItemInHand(hand));
+		PortableAnalyzerInventory inv = new PortableAnalyzerInventory(player, ItemStack.STREAM_CODEC.decode(extraData));
 		return new PortableAnalyzerMenu(windowId, inv, player);
 	}
 

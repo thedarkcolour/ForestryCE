@@ -15,14 +15,14 @@ import forestry.mail.inventory.LetterInventory;
 import forestry.mail.network.packets.PacketLetterInfoResponsePlayer;
 import forestry.mail.network.packets.PacketLetterInfoResponseTrader;
 import forestry.mail.network.packets.PacketLetterTextSet;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -34,10 +34,9 @@ public class LetterMenu extends ItemInventoryMenu<LetterInventory> implements IL
 	@Nullable
 	private ITradeStationInfo tradeInfo = null;
 
-	public static LetterMenu fromNetwork(int windowId, Inventory playerInv, FriendlyByteBuf extraData) {
-		InteractionHand hand = extraData.readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+	public static LetterMenu fromNetwork(int windowId, Inventory playerInv, RegistryFriendlyByteBuf extraData) {
 		Player player = playerInv.player;
-		LetterInventory inv = new LetterInventory(player, player.getItemInHand(hand));
+		LetterInventory inv = new LetterInventory(player, ItemStack.STREAM_CODEC.decode(extraData));
 		return new LetterMenu(windowId, player, inv);
 	}
 
