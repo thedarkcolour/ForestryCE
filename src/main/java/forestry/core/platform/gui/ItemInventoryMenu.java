@@ -10,7 +10,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public abstract class ItemInventoryMenu<I extends ItemInventory> extends ForestryMenu {
-
 	protected final I inventory;
 
 	protected ItemInventoryMenu(int containerId, I inventory, Inventory playerInventory, int xInv, int yInv, MenuType<?> type) {
@@ -43,6 +42,11 @@ public abstract class ItemInventoryMenu<I extends ItemInventory> extends Forestr
 
 	@Override
 	public void clicked(int slotId, int button, ClickType clickTypeIn, Player player) {
+		// prevent swapping the item out of offhand while inventory is open
+		if (clickTypeIn == ClickType.SWAP && button == Inventory.SLOT_OFFHAND && this.inventory.isParentItemInventory(player.getOffhandItem())) {
+			return;
+		}
+
 		super.clicked(slotId, button, clickTypeIn, player);
 
 		if (slotId > 0) {
