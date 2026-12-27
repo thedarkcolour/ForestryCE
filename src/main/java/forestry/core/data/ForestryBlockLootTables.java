@@ -25,6 +25,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -60,7 +62,13 @@ public class ForestryBlockLootTables extends BlockLootSubProvider {
 	protected void generate() {
 		MKUtils.forModRegistry(Registries.BLOCK, ForestryConstants.MOD_ID, (id, block) -> {
 			if (block.getLootTable() != BuiltInLootTables.EMPTY) {
-				dropSelf(block);
+				if (block instanceof SlabBlock) {
+					add(block, createSlabItemTable(block));
+				} else if (block instanceof CandleBlock) {
+					add(block, createCandleDrops(block));
+				} else {
+					dropSelf(block);
+				}
 			}
 		});
 
