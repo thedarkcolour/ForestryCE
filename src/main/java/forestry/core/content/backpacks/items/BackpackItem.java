@@ -12,6 +12,8 @@ import forestry.core.platform.item.WithScreenItem;
 import forestry.core.platform.item.ITintedItem;
 import forestry.core.platform.tile.TileUtil;
 import forestry.core.platform.util.NetworkUtil;
+import forestry.core.content.backpacks.BackpackFilter;
+import forestry.core.content.backpacks.BrokenTag;
 import forestry.core.content.backpacks.BackpackMode;
 import forestry.core.content.backpacks.gui.BackpackMenu;
 import forestry.core.content.backpacks.inventory.BackpackInventory;
@@ -19,6 +21,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -63,6 +66,8 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 	protected void writeContainerData(ServerPlayer player, ItemStack stack, RegistryFriendlyByteBuf buffer) {
 		NetworkUtil.writeEnum(buffer, this.type == EnumBackpackType.WOVEN ? BackpackMenu.Size.T2 : BackpackMenu.Size.DEFAULT);
 		ItemStack.STREAM_CODEC.encode(buffer, stack);
+		List<BrokenTag> brokenTags = this.definition.getFilter() instanceof BackpackFilter filter ? filter.getBrokenTags(player.server.getResourceManager()) : List.of();
+		BrokenTag.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buffer, brokenTags);
 	}
 
 	@Override

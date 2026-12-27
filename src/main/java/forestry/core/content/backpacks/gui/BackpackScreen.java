@@ -26,6 +26,8 @@ public class BackpackScreen extends ForestryScreen<BackpackMenu> {
 
 	@Override
 	protected void addLedgers() {
-
+		if (!this.menu.getBrokenTags().isEmpty()) {
+			this.ledgerManager.add(new BrokenTagsLedger(this.ledgerManager, this.menu.getBrokenTags()));
+		}
 	}
 }
