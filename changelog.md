@@ -6,6 +6,9 @@
   - Treating any amount of coolant as 1000 mB
   - Replacing a better coolant with a worse one not decreasing efficiency
   - FluidStack.setAmount crashing if burnTime rounded down to 0 
+- Fix Default Leaves and Default Fruit Leaves bugs
+  - Now properly drops Decorative Leaves when harvested with Shears
+  - Now has correct tint and translations on item forms
 
 ## Forestry 2.11.2
 - Fix pipettes infinitely extracting liquid from GUIs

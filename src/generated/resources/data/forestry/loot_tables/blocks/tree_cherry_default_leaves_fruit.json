@@ -37,7 +37,7 @@
                   ]
                 }
               ],
-              "name": "forestry:tree_cherry_default_leaves"
+              "name": "minecraft:cherry_leaves"
             },
             {
               "type": "minecraft:item",

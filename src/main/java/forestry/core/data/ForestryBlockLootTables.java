@@ -20,7 +20,6 @@ import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
@@ -44,7 +43,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import thedarkcolour.modkit.MKUtils;
 
 import java.util.LinkedHashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -70,13 +68,10 @@ public class ForestryBlockLootTables extends BlockLootSubProvider {
 			add(leaves, block -> droppingWithChances(block, leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
 		for (BlockDefaultLeaves leaves : ArboricultureBlocks.LEAVES_DEFAULT.getBlocks()) {
-			add(leaves, block -> droppingWithChances(block, leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
+			add(leaves, block -> droppingWithChances(getDecorativeLeaves(leaves.getType()), leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
-		for (Map.Entry<ForestryLeafType, FeatureBlock<BlockDefaultLeavesFruit, BlockItem>> entry : ArboricultureBlocks.LEAVES_DEFAULT_FRUIT.getFeatureByType().entrySet()) {
-			FeatureBlock<BlockDefaultLeaves, BlockItem> defaultLeaves = ArboricultureBlocks.LEAVES_DEFAULT.get(entry.getKey());
-			Block defaultLeavesBlock = defaultLeaves.block();
-			Block fruitLeavesBlock = entry.getValue().block();
-			add(fruitLeavesBlock, (block) -> droppingWithChances(defaultLeavesBlock, entry.getKey(), NORMAL_LEAVES_SAPLING_CHANCES));
+		for (BlockDefaultLeavesFruit leaves : ArboricultureBlocks.LEAVES_DEFAULT_FRUIT.getBlocks()) {
+			add(leaves, block -> droppingWithChances(getDecorativeLeaves(leaves.getType()), leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
 		for (BlockForestryDoor door : ArboricultureBlocks.DOORS.getBlocks()) {
 			add(door, createDoorTable(door));
@@ -161,6 +156,10 @@ public class ForestryBlockLootTables extends BlockLootSubProvider {
 
 	private LootTable.Builder createApatiteOreDrops(Block block) {
 		return createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(CoreItems.APATITE.item()).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 7.0F))).apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE, 2))));
+	}
+
+	private static Block getDecorativeLeaves(ForestryLeafType type) {
+		return Block.byItem(type.getIndividual().getSpecies().getDecorativeLeaves().getItem());
 	}
 
 	public LootTable.Builder droppingWithChances(Block block, ForestryLeafType definition, float... chances) {

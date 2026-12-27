@@ -21,7 +21,7 @@ public class ItemBlockLeaves extends ItemBlockForestry<BlockAbstractLeaves> impl
 	@Override
 	public Component getName(ItemStack itemstack) {
 		if (!itemstack.hasTag()) {
-			return Component.translatable("trees.grammar.leaves.type");
+			return Component.translatable("for.trees.grammar.leaves.type");
 		}
 
 		TileLeaves tileLeaves = new TileLeaves(BlockPos.ZERO, getBlock().defaultBlockState());
