@@ -1,5 +1,6 @@
 package forestry.core.data;
 
+import dev.latvian.mods.kubejs.util.KubeJSBackgroundThread;
 import forestry.api.ForestryConstants;
 import forestry.api.IForestryApi;
 import forestry.apiimpl.plugin.PluginManager;
@@ -15,6 +16,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import thedarkcolour.modkit.data.DataHelper;
 
@@ -62,5 +64,10 @@ public class Data {
 		((ForestryModuleManager) IForestryApi.INSTANCE.getModuleManager()).setupApi();
 
 		PluginManager.registerClient();
+
+		// KubeJS was hanging runData in dev at the end
+		if (ModList.get().isLoaded("kubejs")) {
+			KubeJSBackgroundThread.running = false;
+		}
 	}
 }
