@@ -23,7 +23,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
@@ -47,7 +46,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import thedarkcolour.modkit.MKUtils;
 
 import java.util.LinkedHashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -56,9 +54,7 @@ import java.util.function.Function;
  */
 public class ForestryBlockLootTables extends BlockLootSubProvider {
 	private final LinkedHashSet<Block> added = new LinkedHashSet<>();
-	// The pass below covers every forestry block, including the ones a content jar registers. Those get their loot
-	// from that jar's own provider, so they are skipped rather than written into core's root as well. Handed in by
-	// Data from the modules the content jars declare, the same set that scopes core's names
+	// blocks from content jars, which get their loot from that jar's own provider
 	private final Set<ResourceLocation> contentOwned;
 
 	protected ForestryBlockLootTables(HolderLookup.Provider registries, Set<ResourceLocation> contentOwned) {
@@ -84,13 +80,10 @@ public class ForestryBlockLootTables extends BlockLootSubProvider {
 			add(leaves, block -> droppingWithChances(block, leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
 		for (DefaultLeavesBlock leaves : ArboricultureBlocks.LEAVES_DEFAULT.getList()) {
-			add(leaves, block -> droppingWithChances(block, leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
+			add(leaves, block -> droppingWithChances(getDecorativeLeaves(leaves.getType()), leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
-		for (Map.Entry<ForestryLeafType, FeatureBlock<DefaultFruitLeavesBlock, BlockItem>> entry : ArboricultureBlocks.LEAVES_DEFAULT_FRUIT.getFeatureByType().entrySet()) {
-			FeatureBlock<DefaultLeavesBlock, BlockItem> defaultLeaves = ArboricultureBlocks.LEAVES_DEFAULT.get(entry.getKey());
-			Block defaultLeavesBlock = defaultLeaves.block();
-			Block fruitLeavesBlock = entry.getValue().block();
-			add(fruitLeavesBlock, (block) -> droppingWithChances(defaultLeavesBlock, entry.getKey(), NORMAL_LEAVES_SAPLING_CHANCES));
+		for (DefaultFruitLeavesBlock leaves : ArboricultureBlocks.LEAVES_DEFAULT_FRUIT.getList()) {
+			add(leaves, block -> droppingWithChances(getDecorativeLeaves(leaves.getType()), leaves.getType(), NORMAL_LEAVES_SAPLING_CHANCES));
 		}
 		for (ForestryDoorBlock door : ArboricultureBlocks.DOORS.getList()) {
 			add(door, createDoorTable(door));
@@ -169,6 +162,10 @@ public class ForestryBlockLootTables extends BlockLootSubProvider {
 
 	private LootTable.Builder createApatiteOreDrops(Block block) {
 		return createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(CoreItems.APATITE.item()).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 7.0F))).apply(ApplyBonusCount.addUniformBonusCount(enchantments().getOrThrow(Enchantments.FORTUNE), 2))));
+	}
+
+	private static Block getDecorativeLeaves(ForestryLeafType type) {
+		return ArboricultureBlocks.LEAVES_DECORATIVE.get(type).block();
 	}
 
 	public LootTable.Builder droppingWithChances(Block block, ForestryLeafType definition, float... chances) {

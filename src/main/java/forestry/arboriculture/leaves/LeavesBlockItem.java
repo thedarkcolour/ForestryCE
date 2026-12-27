@@ -27,7 +27,7 @@ public class LeavesBlockItem extends ForestryBlockItem<AbstractLeavesBlock> impl
 	public Component getName(ItemStack itemstack) {
 		CompoundTag tag = NBTUtilForestry.getItemStackTag(itemstack);
 		if (tag == null) {
-			return Component.translatable("trees.grammar.leaves.type");
+			return Component.translatable("for.trees.grammar.leaves.type");
 		}
 
 		LeavesBlockEntity tileLeaves = new LeavesBlockEntity(BlockPos.ZERO, getBlock().defaultBlockState());

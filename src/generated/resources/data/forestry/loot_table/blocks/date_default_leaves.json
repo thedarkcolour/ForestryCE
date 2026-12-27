@@ -37,7 +37,7 @@
                   ]
                 }
               ],
-              "name": "forestry:date_default_leaves"
+              "name": "forestry:date_decorative_leaves"
             },
             {
               "type": "minecraft:item",

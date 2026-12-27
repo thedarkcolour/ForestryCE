@@ -17,6 +17,9 @@
   - Immediately burning all fuel when coolant runs out
   - Treating any amount of coolant as 1000 mB
   - Replacing a better coolant with a worse one not decreasing efficiency
+- Fix Default Leaves and Default Fruit Leaves bugs
+  - Now properly drops Decorative Leaves when harvested with Shears
+  - Now has correct tint and translations on item forms
 
 ## Forestry 3.0.0-alpha10
 - Fixed Slabs and Candles only dropping one slab/candle regardless of how many slabs/candles were placed in the block
