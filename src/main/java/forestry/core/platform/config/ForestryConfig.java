@@ -83,6 +83,7 @@ public class ForestryConfig {
 		public final ModConfigSpec.ConfigValue<List<? extends String>> preferredResultNamespaces;
 		public final ModConfigSpec.BooleanValue spawnApatiteOre;
 		public final ModConfigSpec.DoubleValue escritoireBountyMultiplier;
+		public final ModConfigSpec.IntValue bogEarthMaturationChance;
 		// Solar Engine
 		public final ModConfigSpec.DoubleValue solarFE;
 		public final ModConfigSpec.DoubleValue twilightSolarFE;
@@ -171,8 +172,11 @@ public class ForestryConfig {
 				.comment("Whether Apatite Ore veins generate naturally in the Overworld.")
 				.define("spawn_apatite_ore", true);
 			this.escritoireBountyMultiplier = builder
-				.comment("Multiplies the chance of a reward from winning escritoire game(does not affect mutation notes)")
+				.comment("Multiplies the chance of a reward from winning escritoire game (does not affect mutation notes)")
 				.defineInRange("escritoire_bounty_multiplier", 1f, 0.0f, 1000f);
+			this.bogEarthMaturationChance = builder
+				.comment("The chance of Bog Earth maturing on a random tick. Bog Earth becomes Peat on maturity=3. Default value is 13 (meaning 1 in 13 chance per random tick), set to 1 to mature on every random tick.")
+				.defineInRange("bog_earth_maturation_chance", 13, 1, 1000000);
 
 			// Solar Engine
 			builder.push("solar_engine");
