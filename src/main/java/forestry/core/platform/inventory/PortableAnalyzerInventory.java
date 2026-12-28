@@ -8,6 +8,7 @@ import forestry.api.core.genetics.IBreedingTracker;
 import forestry.api.core.genetics.IIndividual;
 import forestry.api.core.genetics.capability.IIndividualHandlerItem;
 import forestry.core.features.CoreDataComponents;
+import forestry.core.features.CoreItems;
 import forestry.core.platform.util.GeneticsUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -23,9 +24,19 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 	public static final int SLOT_ANALYZE_4 = 5;
 	public static final int SLOT_ANALYZE_5 = 6;
 
-	public PortableAnalyzerInventory(Player player, ItemStack itemstack) {
-		super(player, 7, itemstack);
+	private boolean isCreative;
+
+	public PortableAnalyzerInventory(Player player, ItemStack parent) {
+		super(player, 7, parent);
 		updateChargesComponent();
+
+		this.isCreative = parent.getItem() == CoreItems.CREATIVE_PORTABLE_ANALYZER.item();
+	}
+
+	@Override
+	protected void setParent(ItemStack parent) {
+		super.setParent(parent);
+		this.isCreative = parent.getItem() == CoreItems.CREATIVE_PORTABLE_ANALYZER.item();
 	}
 
 	@Override
@@ -45,7 +56,7 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 	@Override
 	public boolean canSlotAccept(int slotIndex, ItemStack stack) {
 		if (slotIndex == SLOT_ENERGY) {
-			return isAlyzingFuel(stack);
+			return !this.isCreative && isAlyzingFuel(stack);
 		}
 
 		// only allow one slot to be used at a time
@@ -55,7 +66,7 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 
 		stack = GeneticsUtil.convertToGeneticEquivalent(stack);
 		return IIndividualHandlerItem.filter(stack, individual -> {
-			if (slotIndex == SLOT_SPECIMEN) {
+			if (slotIndex == SLOT_SPECIMEN || this.isCreative) {
 				return true;
 			} else {
 				return individual.isAnalyzed();
@@ -64,15 +75,15 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 	}
 
 	@Override
-	public void setItem(int index, ItemStack itemStack) {
-		super.setItem(index, itemStack);
+	public void setItem(int index, ItemStack stack) {
+		super.setItem(index, stack);
 		if (index == SLOT_SPECIMEN) {
-			analyzeSpecimen(itemStack);
+			analyzeSpecimen(index, stack);
 		} else if (index == SLOT_ENERGY) {
-			analyzeSpecimen(getItem(SLOT_SPECIMEN));
-		}
-		if (index == SLOT_ENERGY) {
+			analyzeSpecimen(SLOT_SPECIMEN, getItem(SLOT_SPECIMEN));
 			updateChargesComponent();
+		} else if (this.isCreative) {
+			analyzeSpecimen(index, stack);
 		}
 	}
 
@@ -85,14 +96,15 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 		return removed;
 	}
 
-	private void analyzeSpecimen(ItemStack specimen) {
+	private void analyzeSpecimen(int index, ItemStack specimen) {
 		if (specimen.isEmpty()) {
 			return;
 		}
 
 		ItemStack convertedSpecimen = GeneticsUtil.convertToGeneticEquivalent(specimen);
 		if (!ItemStack.matches(specimen, convertedSpecimen)) {
-			setItem(SLOT_SPECIMEN, convertedSpecimen);
+			// track index to avoid a StackOverflow where non-specimen slot repeatedly tries to write to the specimen slot
+			super.setItem(index, convertedSpecimen);
 			specimen = convertedSpecimen;
 		}
 
@@ -102,7 +114,7 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 		if (individual != null) {
 			if (!individual.isAnalyzed()) {
 				// Requires energy
-				if (!isAlyzingFuel(getItem(SLOT_ENERGY))) {
+				if (!isAlyzingFuel(getItem(SLOT_ENERGY)) && !this.isCreative) {
 					return;
 				}
 
@@ -114,14 +126,20 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 					individual.saveToStack(specimen);
 
 					// Decrease energy
-					removeItem(SLOT_ENERGY, 1);
-					updateChargesComponent();
+					if (!this.isCreative) {
+						removeItem(SLOT_ENERGY, 1);
+						updateChargesComponent();
+					}
 				}
 			}
 		}
 
-		setItem(SLOT_ANALYZE_1, specimen);
-		setItem(SLOT_SPECIMEN, ItemStack.EMPTY);
+		if (index == SLOT_SPECIMEN) {
+			super.setItem(SLOT_ANALYZE_1, specimen);
+			super.setItem(SLOT_SPECIMEN, ItemStack.EMPTY);
+		} else {
+			super.setItem(index, specimen);
+		}
 	}
 
 	@Override
@@ -131,7 +149,7 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 		if (specimen.isEmpty()) {
 			return Set.of(ForestryError.NO_SPECIMEN);
 		} else {
-			if (IIndividualHandlerItem.isIndividual(specimen) && !isAlyzingFuel(getItem(SLOT_ENERGY))) {
+			if (!this.isCreative && IIndividualHandlerItem.isIndividual(specimen) && !isAlyzingFuel(getItem(SLOT_ENERGY))) {
 				return Set.of(ForestryError.NO_HONEY);
 			}
 		}
@@ -147,6 +165,10 @@ public class PortableAnalyzerInventory extends ItemInventory implements IErrorSo
 			}
 		}
 		return ItemStack.EMPTY;
+	}
+
+	public boolean isCreative() {
+		return this.isCreative;
 	}
 
 	public boolean hasSpecimen() {

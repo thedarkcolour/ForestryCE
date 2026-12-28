@@ -71,8 +71,8 @@ public class LetterInventory extends ItemInventory implements IErrorSource {
 	}
 
 	@Override
-	public void setItem(int index, ItemStack itemstack) {
-        this.letter.setItem(index, itemstack);
+	public void setItem(int index, ItemStack stack) {
+        this.letter.setItem(index, stack);
 		LetterUtils.setLetterData(getParent(), this.letter);
 	}
 

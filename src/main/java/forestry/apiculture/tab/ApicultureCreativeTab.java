@@ -94,12 +94,15 @@ public class ApicultureCreativeTab {
 		items.accept(ApicultureItems.AMBROSIA);
 
 		// Misc items
+		items.accept(CoreItems.HONEY_DROP);
+		items.accept(CoreItems.HONEYDEW);
+		items.accept(ApicultureItems.EXPERIENCE_DROP);
+		items.accept(ApicultureItems.MAGMATIC_DROP);
 		ApicultureItems.BEE_COMBS.getItems().forEach(items::accept);
 		ApicultureBlocks.COMB_BLOCK.getItems().forEach(items::accept);
 		ApicultureItems.PROPOLIS.getItems().forEach(items::accept);
 		ApicultureItems.POLLEN_CLUSTER.getItems().forEach(items::accept);
 		items.accept(ApicultureItems.ROYAL_JELLY);
-		items.accept(ApicultureItems.EXPERIENCE_DROP);
 		items.accept(ApicultureItems.AMBER_DRONE);
 
 		SpeciesUtil.addTypeToCreativeTab(items, ForestrySpeciesTypes.BEE);

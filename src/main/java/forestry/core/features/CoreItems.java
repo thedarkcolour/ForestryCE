@@ -17,13 +17,7 @@ import forestry.core.content.tools.ToolTier;
 import forestry.core.platform.registration.*;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.StandingAndWallBlockItem;
-import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 @FeatureProvider
@@ -51,6 +45,11 @@ public class CoreItems {
 		.stacksTo(1)
 		.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
 		.component(CoreDataComponents.ALYZER_CHARGES.get(), 0), "portable_analyzer");
+	public static final FeatureItem<PortableAnalyzerItem> CREATIVE_PORTABLE_ANALYZER = REGISTRY.item(PortableAnalyzerItem::new, () -> new Item.Properties()
+		.rarity(Rarity.EPIC)
+		.stacksTo(1)
+		.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+		.component(CoreDataComponents.ALYZER_CHARGES.get(), 0), "creative_portable_analyzer");
 
 	/* Ingots */
 	public static final FeatureItem<ItemForestry> TIN_INGOT = REGISTRY.item(ItemForestry::new, "tin_ingot");

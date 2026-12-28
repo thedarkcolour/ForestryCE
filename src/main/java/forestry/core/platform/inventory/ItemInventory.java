@@ -29,12 +29,10 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 	private final IItemHandler itemHandler = new InvWrapper(this);
 
 	protected final Player player;
-	private ItemStack parent;    //TODO not final any more. Is this a problem
+	private ItemStack parent;
 	protected final NonNullList<ItemStack> inventoryStacks;
 
 	public ItemInventory(Player player, int size, ItemStack parent) {
-		Preconditions.checkArgument(!parent.isEmpty(), "Parent cannot be empty.");
-
 		this.player = player;
 		this.parent = parent;
 		this.inventoryStacks = NonNullList.withSize(size, ItemStack.EMPTY);
@@ -250,11 +248,11 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 	}
 
 	@Override
-	public void setItem(int index, ItemStack itemstack) {
-		this.inventoryStacks.set(index, itemstack);
+	public void setItem(int index, ItemStack stack) {
+		this.inventoryStacks.set(index, stack);
 
 		ItemStack parent = getParent();
-		writeSlotToParent(parent, index, itemstack);
+		writeSlotToParent(parent, index, stack);
 	}
 
 	protected void writeSlotToParent(ItemStack parent, int index, ItemStack itemstack) {
