@@ -7,6 +7,7 @@
   - Slot icons now hide themselves when an item is in the slot, instead of always showing
   - Hints ledger in GUI no longer requires a bee already present in the slot before opening the GUI to display
   - Add IBeeJubilance.getDescription to display Jubilance Condition descriptions in the Portable Analyzer
+  - Products and specialties now have proper tooltips and can be used to show JEI usages/recipes
 - Fix Worktable being unable to craft most recipes
 - Fix enchanted items being deleted from Forestry inventories upon world reload
 - Fix bees/saplings crashing crafting grids when Butterflies mod is installed

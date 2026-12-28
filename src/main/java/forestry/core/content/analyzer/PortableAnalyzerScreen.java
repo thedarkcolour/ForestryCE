@@ -70,8 +70,10 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 
 	@Override
 	protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
-		super.renderBg(graphics, partialTicks, mouseX, mouseY);
+		// clear out widgets from previous frame to avoid overlapping
 		this.widgetManager.clear();
+
+		super.renderBg(graphics, partialTicks, mouseX, mouseY);
 
 		int specimenSlot = getSpecimenSlot();
 		if (specimenSlot < PortableAnalyzerInventory.SLOT_ANALYZE_1) {

@@ -14,6 +14,8 @@ import forestry.api.core.genetics.alleles.*;
 import forestry.core.platform.client.ForestryColors;
 import forestry.core.engine.genetics.mutations.EnumMutateChance;
 import forestry.core.platform.gui.GuiUtil;
+import forestry.core.platform.gui.widgets.ItemStackWidget;
+import forestry.core.platform.gui.widgets.WidgetManager;
 import forestry.core.content.analyzer.PortableAnalyzerScreen;
 import forestry.core.platform.util.GeneticsUtil;
 import forestry.core.platform.util.Translator;
@@ -40,6 +42,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 	public static final int COLUMN_1 = 78;
 	public static final int COLUMN_2 = 143;
 
+	private final PortableAnalyzerScreen parent;
 	private final GuiGraphics graphics;
 	private final Font font;
 	private final int mouseX;
@@ -53,6 +56,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 	private int currentY;
 
 	public AnalyzerScreenGraphics(GuiGraphics graphics, PortableAnalyzerScreen parent, int mouseX, int mouseY, I individual) {
+		this.parent = parent;
 		this.graphics = graphics;
 		this.font = parent.getMinecraft().font;
 		this.currentX = parent.getGuiLeft() + 12;
@@ -84,6 +88,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 		drawSplitLine(GeneticsUtil.getChromosomeName(chromosome), GeneticsUtil.getName(chromosome, active.value()), GeneticsUtil.getName(chromosome, inactive.value()), !this.haploid, newOptions);
 	}
 
+	@Override
 	public void drawSplitLine(Component label, Component left, Component right, boolean showRight, @Nullable ISplitLineOptions options) {
 		drawText(label);
 
@@ -244,8 +249,11 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 		// draw the list
 		int x = 0;
 		int y = 0;
+		WidgetManager widgets = this.parent.getWidgetManager();
 		for (ItemStack stack : stacks) {
 			drawItemStack(x, y, stack);
+			// required for item tooltip and JEI usages/recipes
+			widgets.add(new ItemStackWidget(widgets, this.currentX + x - this.parent.getGuiLeft(), this.currentY + y - this.parent.getGuiTop(), stack));
 
 			x += 18;
 			if (x > 208) {

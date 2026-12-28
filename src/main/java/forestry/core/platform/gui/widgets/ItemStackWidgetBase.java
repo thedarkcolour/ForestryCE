@@ -2,8 +2,8 @@ package forestry.core.platform.gui.widgets;
 
 import forestry.api.core.tooltips.ToolTip;
 import forestry.core.platform.gui.GuiUtil;
-import forestry.core.platform.util.ItemTooltipUtil;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -29,7 +29,7 @@ public abstract class ItemStackWidgetBase extends Widget {
 		ItemStack itemStack = getItemStack();
 		ToolTip tip = new ToolTip();
 		if (!itemStack.isEmpty()) {
-			tip.addAll(ItemTooltipUtil.getInformation(itemStack));
+			tip.addAll(Screen.getTooltipFromItem(this.manager.minecraft, itemStack));
 		}
 		return tip;
 	}

@@ -6,10 +6,10 @@ import forestry.core.engine.circuits.ISolderingIron;
 import forestry.core.engine.circuits.ItemCircuitBoard;
 import forestry.core.platform.gui.GuiUtil;
 import forestry.core.platform.gui.IContainerSocketed;
-import forestry.core.platform.util.ItemTooltipUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
@@ -50,7 +50,7 @@ public class SocketWidget extends Widget {
             SocketWidget.this.toolTip.clear();
 			ItemStack stack = SocketWidget.this.tile.getSocket(SocketWidget.this.slot);
 			if (!stack.isEmpty()) {
-                SocketWidget.this.toolTip.addAll(ItemTooltipUtil.getInformation(stack));
+                SocketWidget.this.toolTip.addAll(Screen.getTooltipFromItem(SocketWidget.this.manager.minecraft, stack));
                 SocketWidget.this.toolTip.add(Component.translatable("for.gui.socket.remove").withStyle(ChatFormatting.ITALIC));
 			} else {
                 SocketWidget.this.toolTip.add(Component.translatable("for.gui.emptysocket"));
