@@ -947,7 +947,7 @@ publishing {
 // one entry per CurseForge/Modrinth project
 var publishTargets = [[
 		module      : 'core',
-		title       : 'Forestry: Community Edition',
+		title       : 'Forestry: CE',
 		jar         : tasks.named('jar', Jar),
 		curseforgeId: project.curseforgeId,
 		modrinthId  : project.modrinthId,
@@ -967,7 +967,7 @@ if (System.getenv('CURSEFORGE_TOKEN')) {
 			dependsOn target.jar
 
 			upload(target.curseforgeId, target.jar.flatMap { it.archiveFile }).with {
-				displayName = "${target.title} ${project.version}"
+				displayName = "${target.title} ${project.minecraftVersion}-${project.version}"
 
 				releaseType = 'release'
 				changelog = getChangelog(project.version)
