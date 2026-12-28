@@ -18,6 +18,8 @@ public class ForestryClientEventJS implements KubeEvent {
 		this.wrapped.setDefaultBeeModel(stage, modelLocation);
 	}
 
+	// use a model at models/item/bees/(species)/(stage).json instead
+	@Deprecated
 	public void setCustomBeeModel(ResourceLocation speciesId, ILifeStage stage, ResourceLocation model) {
 		this.wrapped.setCustomBeeModel(speciesId, stage, model);
 	}

@@ -1,13 +1,20 @@
 package forestry.gametest;
 
+import java.util.List;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import forestry.api.ForestryConstants;
 import forestry.api.apiculture.ForestryBeeJubilances;
+import forestry.api.apiculture.ForestryBeeSpecies;
 import forestry.api.apiculture.IBeeJubilance;
+import forestry.api.apiculture.IJubilanceFactory;
 import forestry.api.apiculture.genetics.IBeeSpeciesType;
 import forestry.apiculture.bees.genetics.DefaultBeeJubilance;
 import forestry.apiculture.bees.genetics.HermitBeeJubilance;
@@ -54,5 +61,27 @@ public class BeeJubilanceTest {
 		}
 
 		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void jubilanceDescriptions(GameTestHelper helper) {
+		IBeeSpeciesType type = SpeciesUtil.BEE_TYPE.get();
+		IJubilanceFactory factory = type.getJubilanceFactory();
+
+		assertDescription(helper, type, factory.getDefault(), "Requires exact climate preferences: Normal temperature, Normal humidity.");
+		assertDescription(helper, type, factory.getHermit(), "Requires the surrounding area to be completely free of mobs except for players.");
+		assertDescription(helper, type, factory.getRequiresResource(BlockTags.DIRT), "Requires #minecraft:dirt directly below the hive.");
+		assertDescription(helper, type, factory.getRequiresResource(Blocks.STONE.defaultBlockState()), "Requires Stone directly below the hive.");
+		assertDescription(helper, type, factory.getRequiresResource(Blocks.STONE.defaultBlockState(), Blocks.GOLD_BLOCK.defaultBlockState()),
+			"Requires any of the following directly below the hive:", "Stone", "Block of Gold");
+		// a jubilance from another mod might not have a description
+		assertDescription(helper, type, (species, genome, housing) -> true);
+		helper.succeed();
+	}
+
+	private static void assertDescription(GameTestHelper helper, IBeeSpeciesType type, IBeeJubilance jubilance, String... expected) {
+		// forest bee, Normal temperature and Normal humidity
+		List<String> actual = jubilance.getDescription(type.getSpecies(ForestryBeeSpecies.FOREST)).stream().map(Component::getString).toList();
+		helper.assertTrue(actual.equals(List.of(expected)), "expected " + List.of(expected) + ", got " + actual);
 	}
 }

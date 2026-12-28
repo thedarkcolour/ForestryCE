@@ -16,9 +16,15 @@ import java.util.List;
 public interface IBeeClientManager {
 	/**
 	 * Retrieves the model location used to display a bee of the given species and life stage.
-	 * To add a custom model for your bee, use {@link forestry.api.client.plugin.IClientRegistration#setCustomBeeModel}.
+	 * To add a custom model for your bee, add an item model at
+	 * "assets/(namespace)/models/item/bees/(species)/(stage).json".
+	 * Ex. "assets/forestry/models/item/bees/vanilla/drone.json" -> drones of "forestry:vanilla"
+	 *
 	 * If no custom model is set for the species, then the default model for the given life stage will be used instead, which is set by
 	 * {@link forestry.api.client.plugin.IClientRegistration#setDefaultBeeModel}.
+	 *
+	 * These models take priority over models set by the deprecated
+	 * {@link forestry.api.client.plugin.IClientRegistration#setCustomBeeModel}.
 	 *
 	 * @param stage     The life stage to retrieve the bee model for.
 	 * @param speciesId The id of the bee species to retrieve the model for.
@@ -37,9 +43,10 @@ public interface IBeeClientManager {
 
 	/**
 	 * Retrieves every distinct model location used to display bees with the given life stage, including the
-	 * default model and all custom models registered for that stage. Unlike {@link #getModelLocation}, this does
-	 * not require knowledge of the (possibly datapack-driven) species list, since it is derived entirely from the
-	 * models registered by {@link forestry.api.client.plugin.IClientRegistration}.
+	 * default model, all custom models registered for that stage, and all models found in resource packs.
+	 * Unlike {@link #getModelLocation}, this does not require knowledge of the (possibly datapack-driven) species
+	 * list, since it is derived entirely from the models registered by
+	 * {@link forestry.api.client.plugin.IClientRegistration} and the loaded resource packs.
 	 *
 	 * @param stage The life stage to retrieve bee model locations for.
 	 * @return All distinct model locations for the given life stage. (Ex. all drone models)

@@ -4,7 +4,10 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import forestry.core.platform.models.ClientManager;
 import forestry.apiculture.features.ApicultureItems;
 import forestry.api.ForestryConstants;
+import forestry.api.apiculture.genetics.BeeLifeStage;
 import forestry.api.client.IClientModuleHandler;
+import forestry.api.client.IForestryClientApi;
+import forestry.apiculture.client.BeeClientManager;
 import forestry.apiculture.features.ApicultureBlocks;
 import forestry.apiculture.features.ApicultureCrates;
 import forestry.apiculture.features.ApicultureMenuTypes;
@@ -15,9 +18,12 @@ import forestry.apiculture.alveary.AlvearySwarmerScreen;
 import forestry.apiculture.bees.BeeHousingScreen;
 import forestry.apiculture.models.ModelBee;
 import forestry.apiculture.particles.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -25,6 +31,8 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+import java.util.List;
 
 public class ApicultureClientHandler implements IClientModuleHandler {
 	@Override
@@ -36,6 +44,7 @@ public class ApicultureClientHandler implements IClientModuleHandler {
 		modBus.addListener(ApicultureClientHandler::registerParticleFactory);
 		modBus.addListener(ApicultureClientHandler::handleSprites);
 		modBus.addListener(ApicultureClientHandler::registerModelLoaders);
+		modBus.addListener(ApicultureClientHandler::registerCustomBeeModels);
 	}
 
 	private static void setupClient(FMLClientSetupEvent event) {
@@ -71,6 +80,25 @@ public class ApicultureClientHandler implements IClientModuleHandler {
 
 	private static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
 		event.register(ForestryConstants.forestry("bee_ge"), new ModelBee.Loader());
+	}
+
+	private static void registerCustomBeeModels(ModelEvent.RegisterAdditional event) {
+		BeeClientManager manager = (BeeClientManager) IForestryClientApi.INSTANCE.getBeeManager();
+
+		List<ResourceLocation> customModels = BeeClientManager.CUSTOM_MODEL_LISTER.listMatchingResources(Minecraft.getInstance().getResourceManager())
+			.keySet()
+			.stream()
+			.map(BeeClientManager.CUSTOM_MODEL_LISTER::fileToId)
+			.toList();
+
+		manager.setPackCustomModels(customModels);
+
+		// CoreClientHandler may have registered the bee models before the pack models were found
+		for (BeeLifeStage stage : BeeLifeStage.values()) {
+			for (ResourceLocation location : manager.getAllModelLocations(stage)) {
+				event.register(ModelResourceLocation.standalone(location));
+			}
+		}
 	}
 
 	private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {

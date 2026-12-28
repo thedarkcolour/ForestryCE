@@ -1,6 +1,9 @@
 ## Forestry 3.1.0
 - Add `bog_earth_maturation_chance` config option to `forestry-server.toml` speed up Bog Earth to Peat maturation.
 - Add the Creative Portable Analyzer, which does not require Honey Drops.
+- Resource packs can now override the item model of a single bee species with `assets/<namespace>/models/item/bees/<species>/<stage>.json`, where the stage is `drone`, `princess`, `queen`, or `larvae`
+  - Bumble species models now use this format, moved from `bee_<stage>_cube.json` to `bees/vanilla/<stage>.json`
+  - Deprecated `IClientRegistration.setCustomBeeModel` and its KubeJS equivalent, use resource packs instead
 - Reorganized Honey Drop items to only show up in the Apiculture tab.
 - Changes to Portable Analyzer:
   - GUI texture now has dark blue striped lines in the background, like the item texture (Creative version has pink stripes)

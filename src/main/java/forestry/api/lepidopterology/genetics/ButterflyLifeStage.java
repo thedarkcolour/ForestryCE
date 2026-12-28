@@ -32,6 +32,7 @@ public enum ButterflyLifeStage implements ILifeStage {
 		return this.itemId;
 	}
 
+	@Override
 	public String getSerializedName() {
 		return this.name;
 	}
