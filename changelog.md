@@ -4,6 +4,8 @@
 - Reorganized Honey Drop items to only show up in the Apiculture tab.
 - Changes to Portable Analyzer:
   - GUI texture now has dark blue striped lines in the background, like the item texture (Creative version has pink stripes)
+  - Slot icons now hide themselves when an item is in the slot, instead of always showing
+  - Hints ledger in GUI no longer requires a bee already present in the slot before opening the GUI to display
 - Fix Worktable being unable to craft most recipes
 - Fix enchanted items being deleted from Forestry inventories upon world reload
 - Fix bees/saplings crashing crafting grids when Butterflies mod is installed
