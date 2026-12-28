@@ -1,5 +1,6 @@
 package forestry.api.apiculture.genetics;
 
+import forestry.api.apiculture.IBeeJubilance;
 import forestry.api.apiculture.IBeeHousing;
 import forestry.api.core.IClimateSensitive;
 import forestry.api.core.IProductProducer;
@@ -25,6 +26,11 @@ public interface IBeeSpecies extends ISpecies<IBee>, IProductProducer, ISpecialt
 	 * @see forestry.api.apiculture.IBeeJubilance
 	 */
 	boolean isJubilant(IGenome genome, IBeeHousing housing);
+
+	/**
+	 * @return The jubilance that determines when this species produces its specialty products
+	 */
+	IBeeJubilance getJubilance();
 
 	/**
 	 * @return The color of the bee's body. Used for tintIndex = 1 and is usually a shade of yellow, {@code 0xffdc16}.

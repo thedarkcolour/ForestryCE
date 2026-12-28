@@ -16,14 +16,14 @@ import forestry.api.core.genetics.ILifeStage;
 import forestry.api.core.genetics.ISpecies;
 import forestry.api.core.genetics.alleles.BeeChromosomes;
 import forestry.api.core.genetics.alleles.IChromosome;
+import forestry.core.content.analyzer.PortableAnalyzerScreen;
 import forestry.core.engine.genetics.flowers.TagFlowerType;
 import forestry.core.platform.client.ForestryColors;
-import forestry.core.platform.util.TranslationKeys;
 import forestry.core.platform.config.ForestryConfig;
 import forestry.core.platform.gui.ForestryScreen;
-import forestry.core.content.analyzer.PortableAnalyzerScreen;
 import forestry.core.platform.util.GeneticsUtil;
 import forestry.core.platform.util.SpeciesUtil;
+import forestry.core.platform.util.TranslationKeys;
 import forestry.core.platform.util.Translator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -36,6 +36,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntFunction;
 
 public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 	private final Map<ISpecies<?>, ItemStack> iconStacks = GeneticsUtil.getIconStacks(BeeLifeStage.DRONE, SpeciesUtil.BEE_TYPE.get());
@@ -63,19 +64,7 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 				if (Screen.hasShiftDown()) {
 					ClientLevel level = Minecraft.getInstance().level;
 					level.registryAccess().registryOrThrow(Registries.BLOCK).getTag(type.acceptableFlowers()).ifPresent(list -> {
-						int length = list.size();
-						int entries = Math.min(5, length);
-						boolean cycle = length > 5;
-						int offset = cycle ? (int) (level.getGameTime() / 40L) % length : 0;
-
-						for (int i = 0; i < entries; i++) {
-							lines.add(list.get((offset + i) % length).value().getName());
-							lineOptions.add(gray);
-						}
-						if (cycle) {
-							lines.add(Component.literal("..."));
-							lineOptions.add(gray);
-						}
+						addScrollingLines(lines, lineOptions, list.size(), i -> list.get(i).value().getName());
 					});
 				} else {
 					lines.add(Component.translatable(TranslationKeys.HOLD_SHIFT_FOR_DETAILS));
@@ -90,6 +79,41 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 		}
 
 		return text;
+	}
+
+	private static void addScrollingLines(List<Component> lines, List<TextOptions> lineOptions, int length, IntFunction<Component> getLine) {
+		TextOptions gray = new TextOptions().setColor(ForestryColors.GRAY);
+		int entries = Math.min(5, length);
+		boolean cycle = length > 5;
+		int offset = cycle ? (int) (Minecraft.getInstance().level.getGameTime() / 40L) % length : 0;
+
+		for (int i = 0; i < entries; i++) {
+			lines.add(getLine.apply((offset + i) % length));
+			lineOptions.add(gray);
+		}
+		if (cycle) {
+			lines.add(Component.literal("..."));
+			lineOptions.add(gray);
+		}
+	}
+
+	private static InteractableTextOptions createSpecialtyOptions(IAnalyzerGraphics<?, ?> graphics, IBeeSpecies species) {
+		InteractableTextOptions options = new InteractableTextOptions().setColor(ForestryColors.YELLOW);
+		List<Component> description = species.getJubilance().getDescription(species);
+
+		if (!description.isEmpty()) {
+			options.setOnHover((x, y) -> {
+				ArrayList<Component> lines = Lists.newArrayList(description.getFirst());
+				ArrayList<TextOptions> lineOptions = new ArrayList<>();
+				lineOptions.add(null);
+				addScrollingLines(lines, lineOptions, description.size() - 1, i -> description.get(i + 1));
+
+				graphics.drawTooltip(x, y, lines, lineOptions);
+				options.setUnderlined(true);
+			});
+		}
+
+		return options;
 	}
 
 	@Override
@@ -149,7 +173,7 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 
 		// set as haploid to exclude inactive specialties
 		graphics.setHaploid(true);
-		graphics.drawText(Component.translatable("for.gui.beealyzer.specialty").append(Component.literal(":")));
+		graphics.drawText(Component.translatable("for.gui.beealyzer.specialty").append(Component.literal(":")), 0, createSpecialtyOptions(graphics, individual.getSpecies()));
 		graphics.addLineSpacing(1);
 		graphics.drawProductList(ISpecialtyProducer::getSpecialties);
 

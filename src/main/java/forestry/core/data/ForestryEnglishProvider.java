@@ -6,6 +6,7 @@ import forestry.core.content.decorative.JumboCandleBlockType;
 import forestry.core.content.decorative.MetalPlatingBlockType;
 import forestry.core.features.CoreBlocks;
 import forestry.core.features.CoreItems;
+import forestry.core.platform.util.TranslationKeys;
 
 import thedarkcolour.modkit.data.MKEnglishProvider;
 
@@ -59,6 +60,11 @@ public class ForestryEnglishProvider {
 		for (BigCandleBlockType type : BigCandleBlockType.values()) {
 			lang.add(CoreBlocks.BIG_CANDLES.get(type).item(), candleName("Big", type.getSerializedName()));
 		}
+
+		lang.add(TranslationKeys.JUBILANCE_DEFAULT, "Requires exact climate preferences: %s temperature, %s humidity.");
+		lang.add(TranslationKeys.JUBILANCE_HERMIT, "Requires the surrounding area to be completely free of mobs except for players.");
+		lang.add(TranslationKeys.JUBILANCE_REQUIRES_RESOURCE, "Requires %s directly below the hive.");
+		lang.add(TranslationKeys.JUBILANCE_REQUIRES_ANY_RESOURCE, "Requires any of the following directly below the hive:");
 
 		// The denomination is part of the id, so a generated name reads "Stamp 1n"
 		lang.add("item." + ForestryConstants.MOD_ID + ".stamp_1n", "Stamp (1n)");

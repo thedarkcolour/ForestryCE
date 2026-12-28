@@ -1,5 +1,7 @@
 package forestry.apiculture.bees.genetics;
 
+import forestry.core.platform.util.TranslationKeys;
+import net.minecraft.network.chat.Component;
 import forestry.api.apiculture.IBeeHousing;
 import forestry.api.apiculture.IBeeJubilance;
 import forestry.api.apiculture.genetics.IBeeSpecies;
@@ -19,5 +21,10 @@ public enum HermitBeeJubilance implements IBeeJubilance {
 	public boolean isJubilant(IBeeSpecies species, IGenome genome, IBeeHousing housing) {
 		List<Mob> list = ThrottledBeeEffect.getEntitiesInRange(genome, housing, Mob.class);
 		return list.isEmpty();
+	}
+
+	@Override
+	public List<Component> getDescription(IBeeSpecies species) {
+		return List.of(Component.translatable(TranslationKeys.JUBILANCE_HERMIT));
 	}
 }

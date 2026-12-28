@@ -74,6 +74,11 @@ public class BeeSpecies extends Species<IBeeSpeciesType, IBee> implements IBeeSp
 	}
 
 	@Override
+	public IBeeJubilance getJubilance() {
+		return this.jubilance;
+	}
+
+	@Override
 	public IBee createIndividual(IGenome genome) {
 		Preconditions.checkArgument(genome.getKaryotype() == getKaryotype());
 

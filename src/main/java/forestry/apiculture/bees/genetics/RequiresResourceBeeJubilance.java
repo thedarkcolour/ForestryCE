@@ -1,5 +1,11 @@
 package forestry.apiculture.bees.genetics;
 
+import net.minecraft.world.level.block.Block;
+import net.minecraft.tags.TagKey;
+import forestry.core.platform.util.TranslationKeys;
+import net.minecraft.network.chat.Component;
+import java.util.ArrayList;
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import forestry.api.apiculture.IBeeHousing;
 import forestry.api.apiculture.IBeeJubilance;
@@ -39,4 +45,19 @@ public class RequiresResourceBeeJubilance implements IBeeJubilance {
 		return this.blocks.matches(level.getBlockState(pos));
 	}
 
+	@Override
+	public List<Component> getDescription(IBeeSpecies species) {
+		return switch (this.blocks) {
+			case BlockMatcher.Tag(TagKey<Block> tag) -> List.of(Component.translatable(TranslationKeys.JUBILANCE_REQUIRES_RESOURCE, "#" + tag.location()));
+			case BlockMatcher.Direct(List<Block> blocks) when blocks.size() == 1 -> List.of(Component.translatable(TranslationKeys.JUBILANCE_REQUIRES_RESOURCE, blocks.getFirst().getName()));
+			case BlockMatcher.Direct(List<Block> blocks) -> {
+				List<Component> lines = new ArrayList<>();
+				lines.add(Component.translatable(TranslationKeys.JUBILANCE_REQUIRES_ANY_RESOURCE));
+				for (Block block : blocks) {
+					lines.add(block.getName());
+				}
+				yield lines;
+			}
+		};
+	}
 }
