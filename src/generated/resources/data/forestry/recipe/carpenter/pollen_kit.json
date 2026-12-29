@@ -1,0 +1,34 @@
+{
+  "type": "forestry:carpenter",
+  "fluid_ingredient": {
+    "amount": 250,
+    "ingredient": {
+      "fluid": "forestry:seed_oil"
+    }
+  },
+  "processing_steps": 20,
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+      "I": {
+        "tag": "c:ingots/iron"
+      },
+      "S": {
+        "item": "forestry:silk_wisp"
+      },
+      "W": {
+        "item": "forestry:woven_silk"
+      }
+    },
+    "pattern": [
+      "I",
+      "S",
+      "W"
+    ],
+    "result": {
+      "count": 1,
+      "id": "forestry:pollen_kit"
+    }
+  }
+}

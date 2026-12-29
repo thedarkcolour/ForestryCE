@@ -1,6 +1,6 @@
 package forestry.core.data.recipe;
 
-import forestry.Forestry;
+import forestry.api.ForestryConstants;
 import forestry.api.ForestryTags;
 import forestry.api.IForestryApi;
 import forestry.api.apiculture.ForestryBeeSpecies;
@@ -11,62 +11,57 @@ import forestry.api.arboriculture.IWoodType;
 import forestry.api.arboriculture.WoodBlockKind;
 import forestry.api.arboriculture.genetics.TreeLifeStage;
 import forestry.api.core.circuits.ICircuit;
-import forestry.apiculture.features.ApicultureCrates;
 import forestry.apiculture.alveary.AlvearyBlock;
 import forestry.apiculture.apiary.ApicultureBlockType;
-import forestry.core.content.machines.recipes.StillRecipe;
-import forestry.core.platform.block.NaturalistChestBlockType;
-import forestry.apiculture.features.ApicultureBlocks;
-import forestry.apiculture.features.ApicultureItems;
 import forestry.apiculture.bees.EnumHoneyComb;
 import forestry.apiculture.bees.EnumPollenCluster;
 import forestry.apiculture.bees.EnumPropolis;
-import forestry.arboriculture.wood.ForestryWoodType;
-import forestry.arboriculture.wood.VanillaWoodType;
-import forestry.arboriculture.wood.WoodAccess;
+import forestry.apiculture.features.ApicultureBlocks;
+import forestry.apiculture.features.ApicultureCrates;
+import forestry.apiculture.features.ApicultureItems;
 import forestry.arboriculture.features.ArboricultureBlocks;
 import forestry.arboriculture.features.ArboricultureItems;
 import forestry.arboriculture.features.CharcoalBlocks;
-import forestry.core.platform.block.CoreMachineBlockType;
+import forestry.arboriculture.wood.ForestryWoodType;
+import forestry.arboriculture.wood.VanillaWoodType;
+import forestry.arboriculture.wood.WoodAccess;
+import forestry.core.content.backpacks.features.BackpackItems;
+import forestry.core.content.backpacks.features.CrateItems;
+import forestry.core.content.backpacks.items.CratedItem;
 import forestry.core.content.decorative.BigCandleBlockType;
 import forestry.core.content.decorative.JumboCandleBlockType;
 import forestry.core.content.decorative.MetalPlatingBlockType;
-import forestry.core.content.resources.ResourceStorageBlockType;
-import forestry.core.engine.circuits.EnumCircuitBoardType;
-import forestry.core.engine.circuits.ItemCircuitBoard;
-import forestry.core.platform.config.Constants;
-import forestry.core.platform.config.Preference;
-import forestry.core.data.builder.*;
-import forestry.core.features.CoreBlocks;
-import forestry.core.features.CoreItems;
-import forestry.core.features.FluidsItems;
-import forestry.core.platform.fluids.ForestryFluids;
-import forestry.core.platform.item.FluidContainerType;
-import forestry.core.content.resources.EnumCraftingMaterial;
-import forestry.core.content.resources.EnumElectronTube;
-import forestry.core.platform.item.FluidHandlerItemForestry;
-import forestry.core.platform.util.ModUtil;
-import forestry.core.platform.util.SpeciesUtil;
 import forestry.core.content.energy.blocks.EngineBlockType;
 import forestry.core.content.energy.features.EnergyBlocks;
 import forestry.core.content.machines.blocks.FactoryBlockType;
 import forestry.core.content.machines.blocks.SpecialFactoryBlockType;
 import forestry.core.content.machines.features.FactoryBlocks;
-import forestry.core.platform.registration.FeatureItem;
+import forestry.core.content.machines.recipes.StillRecipe;
+import forestry.core.content.resources.EnumCraftingMaterial;
+import forestry.core.content.resources.EnumElectronTube;
+import forestry.core.content.resources.ResourceStorageBlockType;
 import forestry.core.content.sorting.features.SortingBlocks;
-import forestry.core.content.backpacks.features.BackpackItems;
-import forestry.core.content.backpacks.features.CrateItems;
-import forestry.core.content.backpacks.items.CratedItem;
 import forestry.core.content.worktable.features.WorktableBlocks;
+import forestry.core.data.builder.*;
+import forestry.core.engine.circuits.EnumCircuitBoardType;
+import forestry.core.engine.circuits.ItemCircuitBoard;
+import forestry.core.features.CoreBlocks;
+import forestry.core.features.CoreItems;
+import forestry.core.features.FluidsItems;
+import forestry.core.platform.block.CoreMachineBlockType;
+import forestry.core.platform.block.NaturalistChestBlockType;
+import forestry.core.platform.config.Constants;
+import forestry.core.platform.config.Preference;
+import forestry.core.platform.fluids.ForestryFluids;
+import forestry.core.platform.item.FluidContainerType;
+import forestry.core.platform.item.FluidHandlerItemForestry;
+import forestry.core.platform.registration.FeatureItem;
+import forestry.core.platform.util.ModUtil;
+import forestry.core.platform.util.SpeciesUtil;
 import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.Util;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
-import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -77,7 +72,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -88,12 +82,10 @@ import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import forestry.api.ForestryConstants;
 import thedarkcolour.modkit.data.MKRecipeProvider;
 
 import java.util.List;
@@ -201,8 +193,10 @@ public class ForestryRecipeProvider {
 			recipe.group("alveary");
 		});
 
+		ItemLike wovenSilk = CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.WOVEN_SILK);
+
 		recipes.shapedCrafting(RecipeCategory.BUILDING_BLOCKS, ApicultureBlocks.ALVEARY.get(AlvearyBlock.Type.SIEVE).block(), recipe -> {
-			recipe.define('W', CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.WOVEN_SILK));
+			recipe.define('W', wovenSilk);
 			recipe.define('X', plain);
 			recipe.define('I', Tags.Items.INGOTS_IRON);
 			recipe.pattern("III");
@@ -229,8 +223,6 @@ public class ForestryRecipeProvider {
 			recipe.pattern("#G#");
 			recipe.group("alveary");
 		});
-
-		ItemLike wovenSilk = CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.WOVEN_SILK);
 
 		recipes.shapedCrafting(RecipeCategory.COMBAT, ApicultureItems.APIARIST_HELMET, recipe -> {
 			recipe.define('#', wovenSilk);
@@ -1104,7 +1096,7 @@ public class ForestryRecipeProvider {
 			recipe.pattern("#Y#");
 		});
 
-		recipes.shapedCrafting("bog_earth_mud_" + name, RecipeCategory.BUILDING_BLOCKS, CoreBlocks.BOG_EARTH, (int)(amount * 1.5), recipe -> {
+		recipes.shapedCrafting("bog_earth_mud_" + name, RecipeCategory.BUILDING_BLOCKS, CoreBlocks.BOG_EARTH, (int) (amount * 1.5), recipe -> {
 			recipe.define('#', Blocks.DIRT);
 			recipe.define('X', DataComponentIngredient.of(true, container));
 			recipe.define('Y', Blocks.MUD);
@@ -1349,9 +1341,19 @@ public class ForestryRecipeProvider {
 
 	private static void registerCarpenter(RecipeOutput consumer) {
 		new CarpenterRecipeBuilder()
+			.setPackagingTime(20)
+			.setLiquid(ForestryFluids.SEED_OIL.getFluid(250))
+			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArboricultureItems.POLLEN_KIT)
+				.pattern("I")
+				.pattern("S")
+				.pattern("W")
+				.define('I', Tags.Items.INGOTS_IRON)
+				.define('S', CoreItems.CRAFTING_MATERIALS.item(EnumCraftingMaterial.SILK_WISP))
+				.define('W', CoreItems.CRAFTING_MATERIALS.item(EnumCraftingMaterial.WOVEN_SILK)))
+			.build(consumer, id("carpenter", "pollen_kit"));
+		new CarpenterRecipeBuilder()
 			.setPackagingTime(50)
 			.setLiquid(ForestryFluids.SEED_OIL.getFluid(250))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.IMPREGNATED_CASING)
 				.pattern("###")
 				.pattern("# #")
@@ -1361,7 +1363,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(50)
 			.setLiquid(ForestryFluids.SEED_OIL.getFluid(500))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BASE.get(CoreMachineBlockType.ESCRITOIRE).item())
 				.pattern("#  ")
 				.pattern("###")
@@ -1371,7 +1372,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(50)
 			.setLiquid(ForestryFluids.SEED_OIL.getFluid(100))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CRAFTING_MATERIALS.item(EnumCraftingMaterial.IMPREGNATED_STICK), 2)
 				.pattern("#")
 				.pattern("#")
@@ -1379,13 +1379,11 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "impregnated_stick"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 250))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.CRAFTING_MATERIALS.item(EnumCraftingMaterial.WOOD_PULP), 4)
 				.requires(ItemTags.LOGS))
 			.build(consumer, id("carpenter", "wood_pulp"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.HUMUS, 9)
 				.pattern("###")
 				.pattern("#X#")
@@ -1395,7 +1393,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "humus"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 12)
 				.pattern("#X#")
 				.pattern("XYX")
@@ -1406,7 +1403,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "bog_earth"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreBlocks.BOG_EARTH, 16)
 				.pattern("#X#")
 				.pattern("XYX")
@@ -1418,7 +1414,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(75)
 			.setLiquid(new FluidStack(Fluids.WATER, 5000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.HARDENED_CASING)
 				.pattern("X X")
 				.pattern(" Y ")
@@ -1428,7 +1423,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "hardened_casing"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.IODINE_CHARGE)
 				.pattern("Z#Z")
 				.pattern("#Y#")
@@ -1440,7 +1434,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "iodine_charge"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.DISSIPATION_CHARGE)
 				.pattern("Z#Z")
 				.pattern("#Y#")
@@ -1452,7 +1445,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "dissipation_charge"));
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(100)
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ENDER_PEARL)
 				.pattern(" # ")
 				.pattern("###")
@@ -1462,34 +1454,28 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(10)
 			.setLiquid(new FluidStack(Fluids.WATER, 500))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.WOVEN_SILK))
 				.pattern("XX")
 				.pattern("XX")
 				.define('X', CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.SILK_WISP)))
 			.build(consumer, id("carpenter", "woven_silk"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 2)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_PICKAXE))
 			.build(consumer, id("carpenter", "reclaim_bronze_pickaxe"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_SHOVEL))
 			.build(consumer, id("carpenter", "reclaim_bronze_shovel"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 2)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_AXE))
 			.build(consumer, id("carpenter", "reclaim_bronze_axe"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_SWORD))
 			.build(consumer, id("carpenter", "reclaim_bronze_sword"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreItems.BRONZE_INGOT, 1)
 				.requires(CoreItems.BROKEN_SURVIVALISTS_HOE))
 			.build(consumer, id("carpenter", "reclaim_bronze_hoe"));
@@ -1497,7 +1483,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(50)
 			.setLiquid(ForestryFluids.HONEY.getFluid(500))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.SCENTED_PANELING))
 				.pattern(" J ")
 				.pattern("###")
@@ -1510,7 +1495,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(100)
 			.setLiquid(new FluidStack(Fluids.WATER, 2000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreItems.PORTABLE_ANALYZER)
 				.pattern("X#X")
 				.pattern("X#X")
@@ -1573,7 +1557,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(40)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreItems.SOLDERING_IRON)
 				.pattern(" # ")
 				.pattern("# #")
@@ -1583,7 +1566,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "soldering_iron"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 250))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PAPER)
 				.pattern("#")
 				.pattern("#")
@@ -1591,7 +1573,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "paper"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.CARTON, 2)
 				.pattern(" # ")
 				.pattern("# #")
@@ -1601,7 +1582,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(5)
 			.setLiquid(new FluidStack(Fluids.WATER, 50))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CoreItems.ASH_BRICK, 1)
 				.pattern("##")
 				.define('#', CoreItems.ASH.item()))
@@ -1615,7 +1595,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(20)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, basic)
 				.pattern("R R")
 				.pattern("R#R")
@@ -1626,7 +1605,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(40)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, enhanced)
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1637,7 +1615,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, refined)
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1648,7 +1625,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(80)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, intricate)
 				.pattern("R#R")
 				.pattern("R#R")
@@ -1657,7 +1633,6 @@ public class ForestryRecipeProvider {
 				.define('R', Tags.Items.DUSTS_REDSTONE))
 			.build(consumer, id("carpenter", "circuits", "intricate"));
 		new CarpenterRecipeBuilder()
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CANDLE, 4)
 				.pattern("# #")
 				.pattern(" X ")
@@ -1669,7 +1644,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(20)
 			.setLiquid(new FluidStack(Fluids.WATER, 100))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CoreBlocks.TURF_BLOCK, 4)
 				.pattern("XX")
 				.pattern("XX")
@@ -1677,7 +1651,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "turf_blocks"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 100))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.PLYWOOD_SHEET, 24)
 				.pattern("___")
 				.pattern("^^^")
@@ -1686,7 +1659,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "plywood"));
 		new CarpenterRecipeBuilder()
 			.setLiquid(new FluidStack(Fluids.WATER, 200))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, CoreBlocks.CORK, 4)
 				.pattern("**")
 				.pattern("**")
@@ -1697,7 +1669,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(20)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CrateItems.CRATE, 24)
 				.pattern(" # ")
 				.pattern("# #")
@@ -1794,7 +1765,6 @@ public class ForestryRecipeProvider {
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(200)
 			.setLiquid(new FluidStack(Fluids.WATER, 1000))
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, tier2)
 				.pattern("WXW")
 				.pattern("WTW")
@@ -1821,7 +1791,6 @@ public class ForestryRecipeProvider {
 			.build(consumer, id("carpenter", "crates", "pack", name.getNamespace(), name.getPath()));
 		new CarpenterRecipeBuilder()
 			.setPackagingTime(Constants.CARPENTER_UNCRATING_CYCLES)
-			.setBox(Ingredient.EMPTY)
 			.recipe(ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, contained.getItem(), 9).requires(crated))
 			.build(consumer, id("carpenter", "crates", "unpack", name.getNamespace(), name.getPath()));
 	}

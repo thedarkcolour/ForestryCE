@@ -42,7 +42,7 @@ public class ForestryItemModels {
 		models.generic2d(CoreItems.FERTILIZER_COMPOUND);
 		models.generic2d(CoreItems.FLEXIBLE_CASING);
 		models.generic2d(CoreItems.FORESTERS_MANUAL);
-		models.generic2d(ArboricultureItems.GRAFTER);
+		models.handheld(ArboricultureItems.GRAFTER);
 		models.generic2d(CoreItems.HARDENED_CASING);
 		models.generic2d(CoreItems.IMPREGNATED_CASING);
 		models.generic2d(ApicultureItems.FRAME_IMPREGNATED);
@@ -53,7 +53,8 @@ public class ForestryItemModels {
 		models.generic2d(CoreItems.PORTABLE_ANALYZER);
 		models.generic2d(CoreItems.CREATIVE_PORTABLE_ANALYZER);
 		models.generic2d(ApicultureItems.FRAME_PROVEN);
-		models.generic2d(ArboricultureItems.PROVEN_GRAFTER);
+		models.handheld(ArboricultureItems.PROVEN_GRAFTER);
+		models.generic2d(ArboricultureItems.POLLEN_KIT);
 		models.generic2d(CoreItems.PROVEN_SCOOP);
 		models.generic2d(CoreItems.REFRACTORY_WAX);
 		models.generic2d(CoreItems.REFRACTORY_WAX_BRICK);

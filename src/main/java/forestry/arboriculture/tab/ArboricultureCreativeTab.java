@@ -58,6 +58,7 @@ public class ArboricultureCreativeTab {
 		items.accept(CoreItems.SPECTACLES);
 		items.accept(ArboricultureItems.GRAFTER);
 		items.accept(ArboricultureItems.PROVEN_GRAFTER);
+		items.accept(ArboricultureItems.POLLEN_KIT);
 
 		// Fruits
 		CoreItems.FRUITS.getItems().forEach(items::accept);
@@ -124,6 +125,7 @@ public class ArboricultureCreativeTab {
 		if (event.getTabKey() == tabKey("forestry")) {
 			event.accept(ArboricultureItems.GRAFTER);
 			event.accept(ArboricultureItems.PROVEN_GRAFTER);
+			event.accept(ArboricultureItems.POLLEN_KIT);
 			event.accept(ArboricultureItems.AMBER_SAPLING_FOSSIL);
 			event.accept(CharcoalBlocks.CHARCOAL);
 			// Deviation from 1.20.1: that tree listed the ash block in its building blocks tab,

@@ -2,6 +2,7 @@ package forestry.arboriculture.features;
 
 import forestry.api.arboriculture.genetics.TreeLifeStage;
 import forestry.api.modules.ForestryModuleIds;
+import forestry.arboriculture.trees.PollenKitItem;
 import forestry.arboriculture.wood.ForestryWoodType;
 import forestry.arboriculture.wood.ForestryBoatItem;
 import forestry.arboriculture.trees.TreeItem;
@@ -19,6 +20,7 @@ public class ArboricultureItems {
 	public static final FeatureItem<TreeItem> TREE_POLLEN = REGISTRY.item(() -> new TreeItem(TreeLifeStage.POLLEN), TreeLifeStage.POLLEN.itemId().getPath());
 	public static final FeatureItem<GrafterItem> GRAFTER = REGISTRY.item(() -> new GrafterItem(10), "grafter");
 	public static final FeatureItem<GrafterItem> PROVEN_GRAFTER = REGISTRY.item(() -> new GrafterItem(150), "proven_grafter");
+	public static final FeatureItem<PollenKitItem> POLLEN_KIT = REGISTRY.item(PollenKitItem::new, "pollen_kit");
 	// If you want to implement boats in your addon, look at ItemForestryBoat, ForestryBoat, ForestryChestBoat, and ForestryBoatRenderer
 	public static final FeatureItemGroup<ForestryBoatItem, ForestryWoodType> BOAT = REGISTRY.itemGroup(type -> new ForestryBoatItem(type, false), ForestryWoodType.VALUES).identifier("boat", FeatureGroup.IdentifierType.SUFFIX).create();
 	public static final FeatureItemGroup<ForestryBoatItem, ForestryWoodType> CHEST_BOAT = REGISTRY.itemGroup(type -> new ForestryBoatItem(type, true), ForestryWoodType.VALUES).identifier("chest_boat", FeatureGroup.IdentifierType.SUFFIX).create();

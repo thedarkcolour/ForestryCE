@@ -1,3 +1,6 @@
+## Forestry 3.1.1
+- Add Pollen Kit item, originally from Gendustry: CE. Right-click on a leaf block to gather its pollen
+
 ## Forestry 3.1.0
 - Add `bog_earth_maturation_chance` config option to `forestry-server.toml` speed up Bog Earth to Peat maturation.
 - Add the Creative Portable Analyzer, which does not require Honey Drops.

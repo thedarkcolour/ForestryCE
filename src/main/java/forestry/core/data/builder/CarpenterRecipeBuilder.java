@@ -20,10 +20,9 @@ public class CarpenterRecipeBuilder {
 	private static final Criterion<ImpossibleTrigger.TriggerInstance> IMPOSSIBLE = new Criterion<>(CriteriaTriggers.IMPOSSIBLE, new ImpossibleTrigger.TriggerInstance());
 
 	private int packagingTime = 5;
-	@Nullable
-	private FluidStack liquid;
-	private Ingredient box;
+	private Ingredient box = Ingredient.EMPTY;
 	private CraftingRecipe recipe;
+	private Optional<SizedFluidIngredient> fluidIngredient = Optional.empty();
 
 	public CarpenterRecipeBuilder setPackagingTime(int packagingTime) {
 		this.packagingTime = packagingTime;
@@ -31,7 +30,12 @@ public class CarpenterRecipeBuilder {
 	}
 
 	public CarpenterRecipeBuilder setLiquid(@Nullable FluidStack liquid) {
-		this.liquid = liquid;
+		this.fluidIngredient = Optional.ofNullable(liquid).map(SizedFluidIngredient::of);
+		return this;
+	}
+
+	public CarpenterRecipeBuilder setLiquid(SizedFluidIngredient fluidIngredient) {
+		this.fluidIngredient = Optional.of(fluidIngredient);
 		return this;
 	}
 
@@ -55,6 +59,6 @@ public class CarpenterRecipeBuilder {
 	}
 
 	public void build(RecipeOutput output, ResourceLocation id) {
-		output.accept(id, new CarpenterRecipe(this.packagingTime, Optional.ofNullable(this.liquid).map(SizedFluidIngredient::of), this.box, this.recipe), null);
+		output.accept(id, new CarpenterRecipe(this.packagingTime, this.fluidIngredient, this.box, this.recipe), null);
 	}
 }

@@ -99,7 +99,6 @@ public class MailRecipeProvider {
 
 			new CarpenterRecipeBuilder()
 				.setLiquid(ForestryFluids.SEED_OIL.getFluid(300))
-				.setBox(Ingredient.EMPTY)
 				.recipe(ShapedRecipeBuilder.shaped(RecipeCategory.MISC, item, 9)
 					.pattern("###")
 					.pattern("PPP")
