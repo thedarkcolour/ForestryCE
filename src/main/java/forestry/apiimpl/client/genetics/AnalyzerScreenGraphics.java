@@ -1,5 +1,6 @@
 package forestry.apiimpl.client.genetics;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import forestry.api.client.ForestrySprites;
 import forestry.api.client.IForestryClientApi;
 import forestry.api.client.InteractableTextOptions;
@@ -267,17 +268,19 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 	public void drawText(FormattedCharSequence text, int x, @Nullable InteractableTextOptions options) {
 		int color = 0xffffff;
 		boolean dropShadow = false;
+		float scale = 1f;
 
 		int minX = this.currentX + x;
 		int minY = this.currentY;
 
 		if (options != null) {
+			scale = options.scale();
 			InteractableTextOptions.OnHover hover = options.onHover();
 			if (hover != null) {
-				int maxX = minX + this.font.width(text) - 1;
+				float maxX = minX + (this.font.width(text) - 1) * scale;
 
 				if (minX <= this.mouseX && this.mouseX < maxX) {
-					int maxY = minY + this.font.lineHeight;
+					float maxY = minY + this.font.lineHeight * scale;
 
 					if (minY <= this.mouseY && this.mouseY < maxY) {
 						hover.onHover(this.mouseX, this.mouseY);
@@ -290,15 +293,25 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			text = withStyle(text, options.applyStyle(Style.EMPTY));
 		}
 
-		this.graphics.drawString(this.font, text, minX, minY, color, dropShadow);
+		if (scale == 1f) {
+			this.graphics.drawString(this.font, text, minX, minY, color, dropShadow);
+		} else {
+			PoseStack pose = this.graphics.pose();
+			pose.pushPose();
+			pose.translate(minX, minY, 0);
+			pose.scale(scale, scale, 1f);
+			this.graphics.drawString(this.font, text, 0, 0, color, dropShadow);
+			pose.popPose();
+		}
 	}
 
 	@Override
 	public void drawTextWrapped(Component text, @Nullable InteractableTextOptions options) {
+		float scale = options == null ? 1f : options.scale();
 		// todo account for currentX
-		for (FormattedCharSequence line : this.font.split(text, 200)) {
+		for (FormattedCharSequence line : this.font.split(text, (int) (200 / scale))) {
 			drawText(line, 0, options);
-			addVerticalSpacing(9);
+			addVerticalSpacing(Math.round(9 * scale));
 		}
 	}
 
@@ -437,8 +450,8 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			}
 
 			String name = Character.toUpperCase(group.name().charAt(0)) + group.name().substring(1);
-			drawText(Component.literal(name), x, new InteractableTextOptions().setColor(group.rank().getColour()));
-			drawText(Component.literal(group.rank().name()), 158, new InteractableTextOptions().setColor(group.rank().getColour()));
+			drawText(Component.literal(name), x, new InteractableTextOptions().setColor(group.rank().getColour()).setScale(0.8f));
+			drawText(Component.literal(group.rank().name()), 158, new InteractableTextOptions().setColor(group.rank().getColour()).setScale(0.8f));
 			addLineSpacing(1, true);
 
 			x += 12;
@@ -449,8 +462,8 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			binomial = Character.toUpperCase(species.getGenusName().charAt(0)) + ". " + species.getSpeciesName();
 		}
 
-		drawText(Component.literal(binomial), x, new InteractableTextOptions().setColor(ForestryColors.GREEN));
-		drawText(Component.literal("SPECIES"), 158, new InteractableTextOptions().setColor(ForestryColors.GREEN));
+		drawText(Component.literal(binomial), x, new InteractableTextOptions().setColor(ForestryColors.GREEN).setScale(0.8f));
+		drawText(Component.literal("SPECIES"), 158, new InteractableTextOptions().setColor(ForestryColors.GREEN).setScale(0.8f));
 		addLineSpacing(1);
 
 		drawText(Component.translatable("for.gui.alyzer.authority").append(": ").append(species.getAuthority()));
@@ -460,17 +473,17 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 		if (Translator.canTranslateToLocal(description)) {
 			String[] tokens = Component.translatable(description).getString().split("\\|");
 			// draw the description split lines
-			drawTextWrapped(Component.literal(tokens[0]), new InteractableTextOptions().setColor(ForestryColors.GRAY));
+			drawTextWrapped(Component.literal(tokens[0]), new InteractableTextOptions().setColor(ForestryColors.GRAY).setScale(0.8f));
 
 			if (tokens.length > 1) {
 				addVerticalSpacing(1);
 				String signature = "- " + tokens[1];
 				// todo left aligned method
-				drawText(Component.literal(signature), 210 - 12 - this.font.width(signature), new InteractableTextOptions().setColor(ForestryColors.YELLOW_GREEN).setDropShadow(true));
+				drawText(Component.literal(signature), 210 - 12 - this.font.width(signature), new InteractableTextOptions().setColor(ForestryColors.YELLOW_GREEN).setDropShadow(true).setScale(0.8f));
 			}
 		} else {
 			// todo anchor to bottom of view
-			drawTextWrapped(Component.translatable("for.gui.alyzer.nodescription"), new InteractableTextOptions().setColor(ForestryColors.GRAY));
+			drawTextWrapped(Component.translatable("for.gui.alyzer.nodescription"), new InteractableTextOptions().setColor(ForestryColors.GRAY).setScale(0.8f));
 		}
 	}
 }
