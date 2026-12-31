@@ -1,6 +1,7 @@
 package forestry.lepidopterology.client.plugin;
 
 import forestry.api.client.ForestrySprites;
+import forestry.api.client.InteractableTextOptions;
 import forestry.api.client.genetics.IAnalyzerGraphics;
 import forestry.api.client.genetics.IAnalyzerPlugin;
 import forestry.api.core.genetics.ILifeStage;
@@ -10,6 +11,7 @@ import forestry.api.lepidopterology.IButterflyCocoon;
 import forestry.api.lepidopterology.genetics.ButterflyLifeStage;
 import forestry.api.lepidopterology.genetics.IButterfly;
 import forestry.api.lepidopterology.genetics.IButterflySpecies;
+import forestry.core.platform.client.ForestryColors;
 import forestry.core.platform.util.GeneticsUtil;
 import forestry.core.platform.util.SpeciesUtil;
 import net.minecraft.network.chat.Component;
@@ -40,6 +42,8 @@ public class ButterflyAnalyzerPlugin implements IAnalyzerPlugin<IButterflySpecie
 		graphics.drawChromosomeRow(ButterflyChromosomes.NEVER_SLEEPS);
 		graphics.drawChromosomeRow(ButterflyChromosomes.TOLERATES_RAIN);
 		graphics.drawChromosomeRow(ButterflyChromosomes.FIREPROOF);
+
+		graphics.drawText(Component.translatable("for.gui.analyzer.key"), 41, new InteractableTextOptions().setColor(ForestryColors.LIGHT_GRAY).setItalic(true));
 	}
 
 	@Override

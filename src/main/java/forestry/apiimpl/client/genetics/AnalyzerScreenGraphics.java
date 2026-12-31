@@ -40,8 +40,8 @@ import java.util.Optional;
 import java.util.function.Function;
 
 public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual> implements IAnalyzerGraphics<S, I> {
-	public static final int COLUMN_1 = 78;
-	public static final int COLUMN_2 = 143;
+	public static final int COLUMN_1 = 75;
+	public static final int COLUMN_2 = 141;
 
 	private final PortableAnalyzerScreen parent;
 	private final GuiGraphics graphics;
@@ -82,11 +82,11 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 
 		ISplitLineOptions newOptions = (right, existing, text) -> {
 			Allele<V> allele = right ? inactive : active;
-			existing.setColor(PortableAnalyzerScreen.getColorCoding(allele.dominant()));
+			applyFormatting(existing, allele);
 			return options == null ? text : options.apply(!right, chromosome, allele.value(), existing, text);
 		};
 
-		drawSplitLine(GeneticsUtil.getChromosomeName(chromosome), GeneticsUtil.getName(chromosome, active.value()), GeneticsUtil.getName(chromosome, inactive.value()), !this.haploid, newOptions);
+		drawSplitLine(GeneticsUtil.getChromosomeName(chromosome).withColor(ForestryColors.RECESSIVE_BLUE), GeneticsUtil.getName(chromosome, active.value()), GeneticsUtil.getName(chromosome, inactive.value()), !this.haploid, newOptions);
 	}
 
 	@Override
@@ -174,8 +174,8 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			Component activeText = preference.apply(active);
 			Component inactiveText = preference.apply(inactive);
 
-			drawSplitLine(GeneticsUtil.getChromosomeName(tolerance), activeText, inactiveText, !this.haploid, (right, options, text) -> {
-				options.setColor(ForestryColors.RECESSIVE_BLUE);
+			drawSplitLine(GeneticsUtil.getChromosomeName(tolerance).withColor(ForestryColors.RECESSIVE_BLUE), activeText, inactiveText, !this.haploid, (right, options, text) -> {
+				options.setColor(ForestryColors.WHITE);
 				return text;
 			});
 		}
@@ -188,7 +188,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			Component activeText = GeneticsUtil.getName(tolerance, activeTolerance.value());
 			Component inactiveText = GeneticsUtil.getName(tolerance, inactiveTolerance.value());
 
-			drawSplitLine(Component.translatable("for.gui.tolerance"), activeText, inactiveText, !this.haploid, (right, options, text) -> {
+			drawSplitLine(Component.translatable("for.gui.tolerance").withColor(ForestryColors.RECESSIVE_BLUE), activeText, inactiveText, !this.haploid, (right, options, text) -> {
 				if (!right) {
 					this.currentX += 6;
 				}
@@ -206,7 +206,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 				this.graphics.blit(x, y, 0, 16, 16, sprite);
 
 				// format text
-				options.setColor(PortableAnalyzerScreen.getColorCoding(allele.dominant()));
+				applyFormatting(options, allele);
 				return Component.literal("(").append(text).append(")");
 			});
 
@@ -486,4 +486,18 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			drawTextWrapped(Component.translatable("for.gui.alyzer.nodescription"), new InteractableTextOptions().setColor(ForestryColors.GRAY).setScale(0.8f));
 		}
 	}
+
+	public static void applyFormatting(InteractableTextOptions t, Allele<?> a){
+
+		if (a.dominant()){
+			t.setColor(ForestryColors.WHITE);
+			t.setBold(true);
+		}
+		else{
+			t.setColor(ForestryColors.LIGHT_GRAY);
+			t.setItalic(true);
+		}
+
+	}
+
 }

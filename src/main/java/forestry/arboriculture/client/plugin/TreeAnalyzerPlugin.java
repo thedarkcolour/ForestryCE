@@ -3,6 +3,7 @@ package forestry.arboriculture.client.plugin;
 import forestry.api.arboriculture.ITreeSpecies;
 import forestry.api.arboriculture.genetics.ITree;
 import forestry.api.arboriculture.genetics.TreeLifeStage;
+import forestry.api.client.InteractableTextOptions;
 import forestry.api.client.genetics.IAnalyzerGraphics;
 import forestry.api.client.genetics.IAnalyzerPlugin;
 import forestry.api.core.IProductProducer;
@@ -10,6 +11,7 @@ import forestry.api.core.ISpecialtyProducer;
 import forestry.api.core.genetics.ILifeStage;
 import forestry.api.core.genetics.ISpecies;
 import forestry.api.core.genetics.alleles.TreeChromosomes;
+import forestry.core.platform.client.ForestryColors;
 import forestry.core.platform.util.GeneticsUtil;
 import forestry.core.platform.util.SpeciesUtil;
 import net.minecraft.network.chat.Component;
@@ -40,6 +42,8 @@ public class TreeAnalyzerPlugin implements IAnalyzerPlugin<ITreeSpecies, ITree> 
 		graphics.drawSpeciesIconsRow(null);
 		graphics.drawChromosomeRow(TreeChromosomes.FIREPROOF);
 		graphics.drawChromosomeRow(TreeChromosomes.FRUIT);
+
+		graphics.drawText(Component.translatable("for.gui.analyzer.key"), 41, new InteractableTextOptions().setColor(ForestryColors.LIGHT_GRAY).setItalic(true));
 	}
 
 	@Override
