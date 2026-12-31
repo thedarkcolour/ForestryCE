@@ -128,12 +128,11 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 	public void drawAnalyticsOverview(GuiGraphics graphics) {
 		this.textLayout.startPage(graphics);
 
-		this.textLayout.newLine();
 		Component title = Component.translatable("for.gui.portablealyzer");
 		this.textLayout.drawCenteredLine(graphics, title, 8, 208, ColourProperties.INSTANCE.get("gui.screen"));
 		this.textLayout.newLine();
 
-		graphics.drawWordWrap(this.font, Component.translatable("for.gui.portablealyzer.help"), this.leftPos + 0 + 16, this.topPos + 42, 200, ColourProperties.INSTANCE.get("gui.screen"));
+		graphics.drawWordWrap(this.font, Component.translatable("for.gui.portablealyzer.help"), this.leftPos + 0 + 16, this.topPos + 32, 200, ColourProperties.INSTANCE.get("gui.screen"));
 		this.textLayout.newLine();
 		this.textLayout.newLine();
 		this.textLayout.newLine();
@@ -148,6 +147,8 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		this.textLayout.drawLine(graphics, Component.literal("III: ").append(Component.translatable("for.gui.produce")), 16);
 		this.textLayout.newLine();
 		this.textLayout.drawLine(graphics, Component.literal("IV : ").append(Component.translatable("for.gui.evolution")), 16);
+		this.textLayout.newLine();
+		this.textLayout.drawLine(graphics, Component.literal("V : ").append(Component.translatable("for.gui.classification")), 16);
 
 		this.textLayout.endPage(graphics);
 	}

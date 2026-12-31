@@ -138,11 +138,11 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 		graphics.drawClimatePreferences(BeeChromosomes.TEMPERATURE_TOLERANCE, BeeChromosomes.HUMIDITY_TOLERANCE);
 		graphics.drawChromosomeRow(BeeChromosomes.ACTIVITY);
 		graphics.drawChromosomeRow(BeeChromosomes.TOLERATES_RAIN, (active, c, a, options, text) -> {
-			options.setColor(PortableAnalyzerScreen.getColorCoding(false));
+			options.setColor(ForestryColors.WHITE);
 			return text;
 		});
 		graphics.drawChromosomeRow(BeeChromosomes.CAVE_DWELLING, (active, c, a, options, text) -> {
-			options.setColor(PortableAnalyzerScreen.getColorCoding(false));
+			options.setColor(ForestryColors.WHITE);
 			return text;
 		});
 
@@ -160,6 +160,8 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 				graphics.addLineSpacing(1);
 			}
 		}
+
+		graphics.drawText(Component.translatable("for.gui.analyzer.key"), 41, new InteractableTextOptions().setColor(ForestryColors.LIGHT_GRAY).setItalic(true));
 	}
 
 	@Override
