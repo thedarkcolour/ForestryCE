@@ -8,6 +8,7 @@ import forestry.api.apiculture.ForestryBeeSpecies;
 import forestry.api.apiculture.genetics.BeeLifeStage;
 import forestry.api.arboriculture.ForestryTreeSpecies;
 import forestry.api.arboriculture.genetics.TreeLifeStage;
+import forestry.apiculture.bees.EnumHoneyComb;
 import forestry.apiculture.features.ApicultureItems;
 import forestry.arboriculture.features.ArboricultureItems;
 import forestry.core.features.CoreItems;
@@ -230,12 +231,11 @@ public class LootTableHelper {
 				.add(EmptyLootItem.emptyItem().setWeight(3))
 			));
 		add(BuiltInLootTables.PIGLIN_BARTERING, "apiculture",
-			LootTable.lootTable().
-				withPool(LootPool.lootPool()
-					.name("piglin_bartering")
-					.setRolls(ConstantValue.exactly(1))
-					.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(20).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
-					.add(EmptyLootItem.emptyitem().setweight(80))
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("piglin_bartering")
+				.setRolls(ConstantValue.exactly(1))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(20).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
+				.add(EmptyLootItem.emptyItem().setWeight(80))
 				));
 	}
 
