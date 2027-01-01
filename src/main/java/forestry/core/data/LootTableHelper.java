@@ -230,12 +230,20 @@ public class LootTableHelper {
 				.add(beeLoot(ForestryBeeSpecies.PIRATE).setWeight(12).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
 				.add(EmptyLootItem.emptyItem().setWeight(3))
 			));
+		add(BuiltInLootTables.BASTION_OTHER, "apiculture",
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("forestry_apiculture_bees")
+				.setRolls(ConstantValue.exactly(2))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(4, 20))))
+                .add(beeLoot(ForestryBeeSpecies.EMBITTERED).setWeight(5).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+				.add(EmptyLootItem.emptyItem().setWeight(25))
+			));
 		add(BuiltInLootTables.PIGLIN_BARTERING, "apiculture",
 			LootTable.lootTable().withPool(LootPool.lootPool()
 				.name("piglin_bartering")
 				.setRolls(ConstantValue.exactly(1))
-				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(20).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
-				.add(EmptyLootItem.emptyItem().setWeight(80))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
+				.add(EmptyLootItem.emptyItem().setWeight(90))
 				));
 	}
 
