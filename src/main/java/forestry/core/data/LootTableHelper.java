@@ -229,6 +229,14 @@ public class LootTableHelper {
 				.add(beeLoot(ForestryBeeSpecies.PIRATE).setWeight(12).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
 				.add(EmptyLootItem.emptyItem().setWeight(3))
 			));
+		add(BuiltInLootTables.PIGLIN_BARTERING, "apiculture",
+			LootTable.lootTable().
+				withPool(LootPool.lootPool()
+					.name("piglin_bartering")
+					.setRolls(ConstantValue.exactly(1))
+					.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(20).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
+					.add(EmptyLootItem.emptyitem().setweight(80))
+				));
 	}
 
 	private LootPoolSingletonContainer.Builder<?> saplingLoot(ResourceLocation species) {
