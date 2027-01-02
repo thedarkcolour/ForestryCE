@@ -1,0 +1,13 @@
+{
+  "type": "forestry:condition_modifier",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:gameplay/piglin_bartering"
+    }
+  ],
+  "extensions": [
+    "apiculture"
+  ],
+  "table": "minecraft:gameplay/piglin_bartering"
+}

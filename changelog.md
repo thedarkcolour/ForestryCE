@@ -1,6 +1,8 @@
 ## Forestry 3.1.1
 - Add Pollen Kit item, originally from Gendustry: CE. Right-click on a leaf block to gather its pollen
 - Shrink flavor text on page 5 of the Analyzer GUI
+- Simmering combs and embittered drones now show up in bastion remnant chests
+- Piglins may give simmering combs during bartering
 
 ## Forestry 3.1.0
 - Add `bog_earth_maturation_chance` config option to `forestry-server.toml` speed up Bog Earth to Peat maturation.

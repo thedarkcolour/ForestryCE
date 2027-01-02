@@ -8,6 +8,7 @@ import forestry.api.apiculture.ForestryBeeSpecies;
 import forestry.api.apiculture.genetics.BeeLifeStage;
 import forestry.api.arboriculture.ForestryTreeSpecies;
 import forestry.api.arboriculture.genetics.TreeLifeStage;
+import forestry.apiculture.bees.EnumHoneyComb;
 import forestry.apiculture.features.ApicultureItems;
 import forestry.arboriculture.features.ArboricultureItems;
 import forestry.core.features.CoreItems;
@@ -229,6 +230,28 @@ public class LootTableHelper {
 				.add(beeLoot(ForestryBeeSpecies.PIRATE).setWeight(12).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
 				.add(EmptyLootItem.emptyItem().setWeight(3))
 			));
+		add(BuiltInLootTables.BASTION_OTHER, "apiculture",
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("forestry_apiculture_bees")
+				.setRolls(ConstantValue.exactly(2))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(4, 12))))
+                .add(beeLoot(ForestryBeeSpecies.EMBITTERED).setWeight(5).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+				.add(EmptyLootItem.emptyItem().setWeight(25))
+			));
+		add(BuiltInLootTables.BASTION_TREASURE, "apiculture",
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("forestry_apiculture_bees")
+				.setRolls(ConstantValue.exactly(1))
+				.add(beeLoot(ForestryBeeSpecies.STEADFAST).setWeight(12))
+				.add(EmptyLootItem.emptyItem().setWeight(6))
+			));
+		add(BuiltInLootTables.PIGLIN_BARTERING, "apiculture",
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("forestry/gameplay/piglin_bartering")
+				.setRolls(ConstantValue.exactly(1))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(5).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 5))))
+				.add(EmptyLootItem.emptyItem().setWeight(95))
+				));
 	}
 
 	private LootPoolSingletonContainer.Builder<?> saplingLoot(ResourceLocation species) {
