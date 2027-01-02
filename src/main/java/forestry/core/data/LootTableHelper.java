@@ -234,16 +234,23 @@ public class LootTableHelper {
 			LootTable.lootTable().withPool(LootPool.lootPool()
 				.name("forestry_apiculture_bees")
 				.setRolls(ConstantValue.exactly(2))
-				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(4, 20))))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(4, 12))))
                 .add(beeLoot(ForestryBeeSpecies.EMBITTERED).setWeight(5).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
 				.add(EmptyLootItem.emptyItem().setWeight(25))
 			));
+		add(BuiltInLootTables.BASTION_TREASURE, "apiculture",
+			LootTable.lootTable().withPool(LootPool.lootPool()
+				.name("forestry_apiculture_bees")
+				.setRolls(ConstantValue.exactly(1))
+				.add(beeLoot(ForestryBeeSpecies.STEADFAST).setWeight(12))
+				.add(EmptyLootItem.emptyItem().setWeight(6))
+			));
 		add(BuiltInLootTables.PIGLIN_BARTERING, "apiculture",
 			LootTable.lootTable().withPool(LootPool.lootPool()
-				.name("piglin_bartering")
+				.name("forestry/gameplay/piglin_bartering")
 				.setRolls(ConstantValue.exactly(1))
-				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(10).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 8))))
-				.add(EmptyLootItem.emptyItem().setWeight(90))
+				.add(LootItem.lootTableItem(ApicultureItems.BEE_COMBS.get(EnumHoneyComb.SIMMERING)).setWeight(5).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 5))))
+				.add(EmptyLootItem.emptyItem().setWeight(95))
 				));
 	}
 

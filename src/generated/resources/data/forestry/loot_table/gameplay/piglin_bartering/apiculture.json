@@ -11,21 +11,21 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
+                "max": 5.0,
                 "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "forestry:simmering_comb",
-          "weight": 10
+          "weight": 5
         },
         {
           "type": "minecraft:empty",
-          "weight": 90
+          "weight": 95
         }
       ],
-      "name": "piglin_bartering",
+      "name": "forestry/gameplay/piglin_bartering",
       "rolls": 1.0
     }
   ],
