@@ -33,6 +33,7 @@ public class DataComponentRegistrationTest {
 		check(broken, "letter_data", MailDataComponents.LETTER_DATA.get());
 		check(broken, "genome", CoreDataComponents.GENOME.get());
 		check(broken, "mate_genome", CoreDataComponents.MATE_GENOME.get());
+		check(broken, "backpack_mode", CoreDataComponents.BACKPACK_MODE.get());
 
 		if (!broken.isEmpty()) {
 			helper.fail(broken.size() + " data component(s) are not registered as expected:\n  "
